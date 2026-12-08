@@ -35,23 +35,33 @@ Extra tools only where a workstream needs them, never added to `requirements.txt
 
 ## 3. Who does what, and where
 
-| Person | Workstream | Branch | Writes in |
-|---|---|---|---|
-| Felix | WS-A Requirements conformance + coordination | `qa/felix-conformance` | `qa/matrix/`, `qa/notes/` |
-| Nhan | WS-B Behavioural and scenario testing | `qa/nhan-scenarios` | `qa/probes/scenarios/` |
-| Phuc | WS-C API, UI and robustness | `qa/phuc-api` | `qa/probes/api/` |
-| Cuong | WS-D Test-suite and SQA audit | `qa/cuong-sqa-audit` | `qa/probes/mutation/`, `qa/results/mutation.md`, `qa/results/coverage.md` |
-| Giap | WS-E Reproducibility and claims audit | `qa/giap-repro` | `qa/probes/repro/`, `qa/results/reproduction.md` |
-| Hien | WS-F Report, presentation, evidence; register owner, PR reviewer | `docs/...` | `qa/findings/register.md`, `qa/report/` |
+Everyone tests; nobody only collects. Each person files and evidences their own findings, writes
+their own section of the collective report and presents it.
 
-Everyone also writes their own `qa/findings/F-xx-*.md` (IDs from your block: Felix F-01–19,
-Nhan F-20–39, Phuc F-40–59, Cuong F-60–79, Giap F-80–99) and `qa/evidence/` files.
+| Person | Workstream | Branch | Writes in | Report section |
+|---|---|---|---|---|
+| Felix | WS-A Requirements conformance + coordination | `qa/felix-conformance` | `qa/matrix/`, `qa/notes/` | `A-conformance.md` |
+| Hien | WS-B Behavioural and scenario testing | `qa/hien-scenarios` | `qa/probes/scenarios/` | `B-scenarios.md` |
+| Phuc | WS-C1 Access control and input validation (+ slide deck) | `qa/phuc-api` | `qa/probes/api/` | `C1-access-input.md` |
+| Nhan | WS-C2 Lifecycle, live stream and UI | `qa/nhan-lifecycle-ui` | `qa/probes/lifecycle/` | `C2-lifecycle-ui.md` |
+| Cuong | WS-D Test-suite and SQA audit | `qa/cuong-sqa-audit` | `qa/probes/mutation/`, `qa/results/mutation.md`, `qa/results/coverage.md` | `D-test-quality.md` |
+| Giap | WS-E Reproducibility and claims audit | `qa/giap-repro` | `qa/probes/repro/`, `qa/results/reproduction.md` | `E-reproducibility.md` |
+
+Everyone also writes:
+- their own `qa/findings/F-xx-*.md`, with IDs from their block: Felix F-01–19, Hien F-20–39,
+  Phuc F-40–49, Nhan F-50–59, Cuong F-60–79, Giap F-80–99;
+- their own rows in `qa/findings/register.md`;
+- their own `qa/evidence/` files;
+- their report section in `qa/report/sections/`, copied from
+  [`report/sections/TEMPLATE.md`](report/sections/TEMPLATE.md) and kept up to date as they test.
+
+Phuc turns the finished report into the slide deck (`qa/report/`) on Thursday.
 
 ```bash
 git checkout main && git pull
 git checkout -b <your-branch>
 # work, commit small, only under qa/
-git push -u origin <your-branch>     # open a PR into main; Hien reviews; merge at least daily
+git push -u origin <your-branch>     # open a PR into main; your checker reviews; merge at least daily
 ```
 
 ## 4. Rules
@@ -69,9 +79,11 @@ git push -u origin <your-branch>     # open a PR into main; Hien reviews; merge 
    `python -m app.headless --scenario AT-03 --trace qa/evidence/F-xx-trace.jsonl --log qa/evidence/F-xx-log.jsonl`,
    and save the output under `qa/evidence/F-xx-*`.
 3. Pick a severity from the rubric in `phase3_plan.md` (not by feel).
-4. Your checker (Felix → Nhan → Phuc → Cuong → Giap → Felix) re-runs the command and signs *Checked by*.
-5. Add the row to [`findings/register.md`](findings/register.md) in your PR. Hien files it and, after the
-   freeze, sends the list to Team 3 and records their response.
+4. Your checker (Felix → Hien → Phuc → Nhan → Cuong → Giap → Felix) re-runs the command, signs
+   *Checked by*, and sends it back if it lacks a reproduction command or a requirement ID.
+5. Add your row to [`findings/register.md`](findings/register.md) in your PR, and add the finding to
+   your report section. After the freeze Felix sends the filed list to Team 3 and records their
+   response.
 
 ## 6. Commands that would change Team 3's files — use these forms
 

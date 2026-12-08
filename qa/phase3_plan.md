@@ -7,6 +7,12 @@ How to get set up: [`SETUP.md`](SETUP.md).
 > evaluation) is **not** required for the Friday 11 Dec deadline. This plan replaces the earlier
 > draft (commit `9b4a458`), whose workstreams 4–6 and the `adaptive/`, `evaluation/`, `tests_g4/`
 > folders are dropped. Phase 3 is now purely independent review and debugging.
+>
+> **Task-split change (8 Dec):** everyone tests. There is no separate report/presentation role: each
+> person tests their own stream, keeps their own evidence, writes their own section of one collective
+> report and presents it. Hien takes WS-B (behavioural and scenario testing); WS-C is split between
+> Phuc (C1: access control and input) and Nhan (C2: lifecycle, live stream and UI). Phuc turns the
+> finished report into the slide deck by default.
 
 ## What this phase is
 
@@ -84,27 +90,43 @@ Finding template: [`findings/TEMPLATE.md`](findings/TEMPLATE.md). Register:
 | Path | What | Owner |
 |---|---|---|
 | `qa/findings/F-xx-<slug>.md` | one file per finding | whoever found it |
-| `qa/findings/register.md` | ID, title, severity, requirement, owner, checker, status | Hien |
+| `qa/findings/register.md` | ID, title, severity, requirement, owner, checker, status | everyone adds their own rows |
 | `qa/matrix/traceability.md` | 89 rows, one per SRS ID | Felix |
 | `qa/notes/srs-reading.md` | what the SRS says, in our words, per section | Felix (all read) |
-| `qa/probes/scenarios/` | scenario probes, each runnable alone | Nhan |
-| `qa/probes/api/` | curl / httpx probes | Phuc |
+| `qa/probes/scenarios/` | scenario probes, each runnable alone | Hien |
+| `qa/probes/api/` | curl / httpx probes for roles and malformed input | Phuc |
+| `qa/probes/lifecycle/` | lifecycle, WebSocket stream and UI probes | Nhan |
 | `qa/probes/mutation/` | mutation scripts / diffs to apply | Cuong |
 | `qa/probes/repro/` | reproduction scripts for the studies and replay | Giap |
 | `qa/results/` | mutation table, coverage summary, reproduction table | Cuong, Giap |
 | `qa/evidence/` | traces, logs, screenshots, command output, named `F-xx-*` or `<task>-*` | everyone |
-| `qa/report/` | `Phase3-Review-Report.pdf` and the slide deck | Hien |
+| `qa/report/sections/<ws>.md` | each stream's section of the collective report | each owner |
+| `qa/report/` | assembled `Phase3-Review-Report` and the slide deck | all (deck: Phuc) |
 
-**Finding IDs are allocated in blocks** so nobody collides: Felix F-01–F-19, Nhan F-20–F-39,
-Phuc F-40–F-59, Cuong F-60–F-79, Giap F-80–F-99. Gaps are fine. If two streams find the same issue,
-the day-2 sync keeps one and marks the other `Duplicate of F-xx` in the register.
+**Finding IDs are allocated in blocks** so nobody collides: Felix F-01–F-19, Hien F-20–F-39,
+Phuc F-40–F-49, Nhan F-50–F-59, Cuong F-60–F-79, Giap F-80–F-99. Gaps are fine. If two streams find
+the same issue, the day-2 sync keeps one and marks the other `Duplicate of F-xx` in the register.
 
-**Checker rota** (who re-runs your command before it is filed): Felix → Nhan → Phuc → Cuong → Giap →
-Felix (each person checks the next one's findings; Hien spot-checks all).
+**Checker rota** (who re-runs your command before it is filed, and reviews your PR): Felix → Hien →
+Phuc → Nhan → Cuong → Giap → Felix (each person checks the next one's findings). The checker is also
+the one who sends a finding back if it lacks a reproduction command or a requirement ID.
 
 ---
 
 ## Workstreams
+
+Six streams, one owner each, and **every owner does the same three things**: test their stream, file
+and evidence their own findings, and write + present their own section of the collective report
+(see [Collective report and presentation](#collective-report-and-presentation)).
+
+| Stream | Owner | Focus |
+|---|---|---|
+| WS-A | Felix | Requirements conformance (traceability matrix) + coordination |
+| WS-B | Hien | Behavioural and scenario testing |
+| WS-C1 | Phuc | Access control and input validation (+ default slide generation) |
+| WS-C2 | Nhan | Lifecycle, live stream and UI |
+| WS-D | Cuong | Test-suite and SQA audit |
+| WS-E | Giap | Reproducibility and claims audit |
 
 ### WS-A — Felix: Requirements conformance (and overall coordination)
 
@@ -124,15 +146,16 @@ This matrix is the spine of the report.
   the behaviour were wrong?* Where the answer is no, that is a finding: named, not verified.
 - **A-4 Cross-check `DECISIONS.md` (D-01…D-79).** Flag every decision that changes observable
   behaviour against the SRS. D-76 is the clearest; find the rest.
-- **A-0 Coordination.** Chair the day-2 sync; kill duplicate findings early; confirm the dates below.
+- **A-0 Coordination.** Chair the day-2 sync; kill duplicate findings early; confirm the dates
+  below; after the freeze, send the filed list to Team 3 and record their response in the register.
 
 | | |
 |---|---|
-| Deliverable | `qa/matrix/traceability.md` (89 rows) + the conformance section of the report |
+| Deliverable | `qa/matrix/traceability.md` (89 rows) + `qa/report/sections/A-conformance.md` |
 | Done when | Every one of the 89 IDs has a verdict, and every Partially / Not verified / Not implemented row points at a filed finding |
 | Be ready to answer | Which requirements are not verified by their suite, and how do you know? Where does the implementation leave the SRS, documented or silent? How did you judge "named" vs "verified"? |
 
-### WS-B — Nhan: Behavioural and scenario testing
+### WS-B — Hien: Behavioural and scenario testing
 
 **In one sentence:** run the system the way a user would, then push it into the situations its
 authors did not write scenarios for — and judge each one against the SRS.
@@ -152,14 +175,18 @@ authors did not write scenarios for — and judge each one against the SRS.
 
 | | |
 |---|---|
-| Deliverable | `qa/probes/scenarios/`, one file per case, plus one filed finding per deviation |
+| Deliverable | `qa/probes/scenarios/`, one file per case, one filed finding per deviation, `qa/report/sections/B-scenarios.md` |
 | Done when | At least 12 new scenarios run, each with an SRS-derived expectation recorded before the run |
 | Be ready to answer | Which scenario did you expect to break the system, and what happened? How did you decide the correct behaviour? Which is most serious, and why that severity? |
 
-### WS-C — Phuc: API, UI and robustness
+### WS-C — API, UI and robustness (split between Phuc and Nhan)
 
 **In one sentence:** attack the layer between the browser and the simulation: roles, malformed
-input, lifecycle abuse, the live stream, and the UI itself.
+input, lifecycle abuse, the live stream, and the UI itself. Phuc owns C-1 and C-2 (WS-C1), Nhan owns
+C-3 to C-5 (WS-C2). Both work against the same running server, so agree early which endpoints each
+of you has covered.
+
+#### WS-C1 — Phuc: Access control and input validation
 
 - **C-1 Roles and access control — start here.** The role is read from the request body
   (`api/commands.py`, `ROLE_KEY`); no authentication. Send commands with somebody else's role, no
@@ -168,6 +195,15 @@ input, lifecycle abuse, the live stream, and the UI itself.
 - **C-2 Malformed input on every POST.** Wrong types, out-of-range floors, missing / unknown extra
   fields, empty, very large, deeply nested bodies. They already refuse NaN/Infinity and check plain
   types — look for what that misses: enums, nested objects, string lengths, duplicate keys.
+
+| | |
+|---|---|
+| Deliverable | Findings for roles and input validation + `qa/probes/api/` with the curl / httpx calls that reproduce them + `qa/report/sections/C1-access-input.md`; also the slide deck (see below) |
+| Done when | Every POST endpoint has been sent at least one malformed request and one wrong-role request |
+| Be ready to answer | What exactly can an unauthorised caller do, and what does the SRS say? Which input does their validation miss? |
+
+#### WS-C2 — Nhan: Lifecycle, live stream and UI
+
 - **C-3 Lifecycle abuse.** `/sim/reset` twice; start while running; commands while STOPPED;
   `/sim/replay` with a truncated, edited or foreign trace; two `/optimization/run` at once (D-68
   claims the second is refused — check it).
@@ -178,9 +214,9 @@ input, lifecycle abuse, the live stream, and the UI itself.
 
 | | |
 |---|---|
-| Deliverable | Findings for the API layer + `qa/probes/api/` with the curl / httpx calls that reproduce them |
-| Done when | Every POST endpoint has been sent at least one malformed request and one wrong-role request |
-| Be ready to answer | What exactly can an unauthorised caller do, and what does the SRS say? Which input does their validation miss? Did any request leave the simulation unrecoverable? |
+| Deliverable | Findings for lifecycle, stream and UI + `qa/probes/lifecycle/` (scripts, WebSocket clients) + screenshots in `qa/evidence/` + `qa/report/sections/C2-lifecycle-ui.md` |
+| Done when | Every lifecycle command tested in every simulation state, the slow-client claim tested, and every UI issue documented with a screenshot |
+| Be ready to answer | Did any request leave the simulation in a state it could not recover from? Does a slow client really only fall behind itself? Which UI state lets you do something it should not? |
 
 ### WS-D — Cuong: Test-suite and SQA audit
 
@@ -201,7 +237,7 @@ input, lifecycle abuse, the live stream, and the UI itself.
 
 | | |
 |---|---|
-| Deliverable | `qa/results/mutation.md`, `qa/results/coverage.md`, and the test-quality section of the report |
+| Deliverable | `qa/results/mutation.md`, `qa/results/coverage.md`, `qa/report/sections/D-test-quality.md` |
 | Done when | At least 8 mutations run and recorded, and every surviving mutation filed as a finding |
 | Be ready to answer | Which constants can change without a test failing? What does their suite prove vs only appear to prove? Is it a good suite? |
 
@@ -225,35 +261,49 @@ input, lifecycle abuse, the live stream, and the UI itself.
 
 | | |
 |---|---|
-| Deliverable | `qa/results/reproduction.md` (claim, their number, our number, verdict) + findings for every gap |
+| Deliverable | `qa/results/reproduction.md` (claim, their number, our number, verdict) + findings for every gap + `qa/report/sections/E-reproducibility.md` |
 | Done when | Both studies re-run, replay checked on two Python versions, every README "done" row given a verdict |
 | Be ready to answer | Which published numbers did not reproduce, and why? Is the system deterministic as claimed? What exactly does their wear-leveling requirement fail to do? |
 
-### WS-F — Hien: Report, presentation and evidence
+---
 
-**In one sentence:** turn five people's findings into one professional document and a presentation
-that survives the Q&A. Start on day 1, not the last evening.
+## Collective report and presentation
 
-- **F-1 Own the issue register.** `qa/findings/register.md`; enforce the template; send back any
-  finding without a reproduction command or a requirement ID; collect evidence as findings arrive.
-  After the freeze, send the filed list to Team 3 and record their response in the register.
-- **F-2 Write the report.** Scope and method → environment and what we verified → severity rubric →
-  requirements conformance (Felix's matrix, summarised) → findings by severity → what we could not
-  test and why → overall assessment. Constructive and specific: this is a strong implementation; say
-  so, then show exactly where it stops.
-- **F-3 Build the presentation.** ~3 min on method, then the five strongest findings, one slide each,
-  evidence on screen, severity visible; close with the overall assessment and what we would test next.
-  Everybody presents their own stream — Hien owns the deck, not the talking.
-- **F-4 Run two rehearsals.** The second with interruptions: someone plays the professor and attacks
-  a severity rating. Everyone reproduces their own top finding live from a clean terminal.
+There is no separate report writer. Each owner tests, evidences and writes up their own stream; the
+report is the six sections put together, and the deck is made from the report.
+
+**Your section** — `qa/report/sections/<ws>.md`, from
+[`report/sections/TEMPLATE.md`](report/sections/TEMPLATE.md), written as you go, not after the freeze:
+scope of the stream → method (what you ran and why, with the commands) → results (your table:
+matrix / scenarios / probes / mutations / reproduction) → findings (IDs, severity, one line each,
+linking `qa/findings/`) → what you could not test and why → a short verdict on your area.
+
+**Shared parts** — introduction, environment and what we verified, the severity rubric, overall
+assessment, and what we would test next. Drafted together at the Thursday session (Felix chairs);
+most of it already exists in this plan and the baseline table above. Tone: constructive and specific.
+This is a strong implementation; say so, then show exactly where it stops.
+
+**Report structure** — scope and method → environment and what we verified → severity rubric →
+requirements conformance (WS-A) → behaviour and scenarios (WS-B) → API, lifecycle and UI (WS-C1,
+WS-C2) → test-suite quality (WS-D) → reproducibility and claims (WS-E) → all findings by severity
+(from the register) → what we could not test → overall assessment.
+
+**Slides** — Phuc generates the deck from the finished report by default; it is a quick job, not a
+workstream. Each stream gets its own slides with its own evidence on screen and severity visible:
+about 3 minutes on method overall, then each owner presents their strongest finding(s), then the
+overall assessment and what we would test next.
+
+**Rehearsals** — two, everyone. The second with interruptions: someone plays the professor and
+attacks a severity rating. Everyone reproduces their own top finding live from a clean terminal.
+
+**The register** — `qa/findings/register.md`; each owner adds their own rows in their PR. Duplicates
+are resolved at the syncs; Felix sends the filed list to Team 3 after the freeze.
 
 | | |
 |---|---|
 | Deliverable | `qa/report/Phase3-Review-Report.pdf`, the slide deck, a complete `qa/evidence/` |
-| Done when | Report finished one day before submission, two rehearsals done, every finding reproducible live |
-| Be ready to answer | How did you decide the severity of the top finding? What did the team not test, and why? Overall assessment? |
-
----
+| Done when | Every section in by Thu morning, report assembled Thu, two rehearsals done, every finding reproducible live by its owner |
+| Everyone ready to answer | How did you decide the severity of your top finding? What did you not test, and why? What is your verdict on your area? |
 
 ## Order of work and sync points (pinned to Friday 11 Dec)
 
@@ -263,9 +313,9 @@ Felix (A-0) to confirm or adjust.
 | Date | What happens | Who |
 |---|---|---|
 | Mon 7 Dec (Day 1) | Everyone reads the SRS end to end and sets up (SETUP.md). Repo, template, rubric in place. 30-min SRS walkthrough. | all |
-| Tue 8 Dec (Day 2) | Testing starts in parallel: B, C, D, E. Felix begins the matrix. Hien opens the register. **Sync at end of day** — compare findings, kill duplicates, agree severities. | all |
-| Wed 9 Dec (Day 3–4) | Testing continues; findings filed as found, not collected on a laptop. Hien chases anything missing a reproduction command. **Finding freeze at end of day**; Felix closes the matrix. Later finds go into "what we could not test". | all |
-| Thu 10 Dec (Day 5) | Report finished. Deck built. Filed list sent to Team 3. Two rehearsals, the second with interruptions. | Hien + all |
+| Tue 8 Dec (Day 2) | Testing starts in parallel: B, C1, C2, D, E. Felix begins the matrix. Everyone starts their report section. **Sync at end of day** — compare findings, kill duplicates, agree severities. | all |
+| Wed 9 Dec (Day 3–4) | Testing continues; findings filed as found, not collected on a laptop; checkers send back anything missing a reproduction command. **Finding freeze at end of day**; Felix closes the matrix. Later finds go into "what we could not test". | all |
+| Thu 10 Dec (Day 5) | Every section in by morning. Shared parts drafted together, report assembled. Phuc generates the deck. Felix sends the filed list to Team 3. Two rehearsals, the second with interruptions. | all |
 | Fri 11 Dec (Day 6) | Submit / present. Everyone able to reproduce their own top finding live, from a clean terminal. | all |
 
 ## What would make this phase fail
@@ -275,5 +325,6 @@ Felix (A-0) to confirm or adjust.
 | We click the UI and file cosmetic bugs | No requirement ID or claim behind a finding means Low, by definition. The matrix and the mutation probing carry the report. |
 | Somebody fixes a bug instead of reporting it | Evaluate, do not modify. No commit touches anything outside `qa/`; mutation runs happen in a scratch worktree. |
 | A finding cannot be reproduced in the Q&A | One command per finding, checked by a second person before it is filed. |
-| Everything lands on the last evening | Finding freeze Wed 9 Dec. Hien collects evidence continuously from day 2. |
+| Everything lands on the last evening | Finding freeze Wed 9 Dec. Each owner writes their section and saves evidence as they test, from day 2. |
+| Six sections read like six reports | One section template, one rubric, one register; shared parts and the overall assessment written together on Thursday. |
 | The report is thin because the system is good | Then we say so, with evidence; the contribution is the conformance matrix and the mutation probing. A rigorous method that finds little beats a padded list. |
