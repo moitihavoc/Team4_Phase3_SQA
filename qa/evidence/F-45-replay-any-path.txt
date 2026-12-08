@@ -1,0 +1,11 @@
+# F-45 /sim/replay opens any server path
+# repo HEAD dcdeb70 (system under review pinned to b05f50b) | Python 3.12.6 | Darwin 27.0.0
+
+expected: only saved traces are replayed; every request answers
+
+trace=<tmp>/copied-trace.jsonl: HTTP 200 {'ok': True, 'id': 'IDENTICAL', 'reason': None}
+trace=/etc/hosts: HTTP 409 {'ok': False, 'id': None, 'reason': 'UNKNOWN_ID'}
+trace=<repo>/README.md: HTTP 409 {'ok': False, 'id': None, 'reason': 'UNKNOWN_ID'}
+trace=<tmp>/pipe (a named pipe): answered within 5 s: False
+    the endpoint is `async def` and opens the file synchronously, so on a uvicorn
+    server this request also blocks the event loop that serves every other client

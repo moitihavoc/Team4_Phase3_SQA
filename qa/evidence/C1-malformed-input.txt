@@ -1,0 +1,170 @@
+# C-2 malformed input: every POST endpoint
+# repo HEAD dcdeb70 (system under review pinned to b05f50b) | Python 3.12.6 | Darwin 27.0.0
+
+## Sweep: every POST endpoint
+endpoint           case             HTTP reached detail
+/hall-call         empty body        422 no      missing field: floor
+/hall-call         JSON array        422 no      the body must be a JSON object
+/hall-call         invalid JSON      422 no      the body is not valid JSON
+/hall-call         NaN literal       422 no      NaN is not allowed
+/hall-call         1e400 (inf)       422 no      number out of range: 1e400
+/hall-call         wrong type        422 no      floor: expected int, got str
+/hall-call         missing field     422 no      missing field: floor
+/hall-call         unknown enum      422 no      HallCallPressed: 'SIDEWAYS' is not a valid Direc
+/destination       empty body        403 no      UNAUTHORIZED_ROLE
+/destination       JSON array        422 no      the body must be a JSON object
+/destination       invalid JSON      422 no      the body is not valid JSON
+/destination       NaN literal       422 no      NaN is not allowed
+/destination       1e400 (inf)       422 no      number out of range: 1e400
+/destination       wrong type        422 no      car_id: expected str, got list
+/destination       missing field     422 no      missing field: car_id
+/passenger/board   empty body        403 no      UNAUTHORIZED_ROLE
+/passenger/board   JSON array        422 no      the body must be a JSON object
+/passenger/board   invalid JSON      422 no      the body is not valid JSON
+/passenger/board   NaN literal       422 no      NaN is not allowed
+/passenger/board   1e400 (inf)       422 no      number out of range: 1e400
+/passenger/board   wrong type        422 no      car_id: expected str, got list
+/passenger/board   missing field     422 no      missing field: car_id
+/passenger/exit    empty body        403 no      UNAUTHORIZED_ROLE
+/passenger/exit    JSON array        422 no      the body must be a JSON object
+/passenger/exit    invalid JSON      422 no      the body is not valid JSON
+/passenger/exit    NaN literal       422 no      NaN is not allowed
+/passenger/exit    1e400 (inf)       422 no      number out of range: 1e400
+/passenger/exit    wrong type        422 no      car_id: expected str, got list
+/passenger/exit    missing field     422 no      missing field: car_id
+/door              empty body        403 no      UNAUTHORIZED_ROLE
+/door              JSON array        422 no      the body must be a JSON object
+/door              invalid JSON      422 no      the body is not valid JSON
+/door              NaN literal       422 no      NaN is not allowed
+/door              1e400 (inf)       422 no      number out of range: 1e400
+/door              wrong type        422 no      car_id: expected str, got list
+/door              missing field     422 no      missing field: car_id
+/alarm             empty body        422 no      missing field: car_id
+/alarm             JSON array        422 no      the body must be a JSON object
+/alarm             invalid JSON      422 no      the body is not valid JSON
+/alarm             NaN literal       422 no      NaN is not allowed
+/alarm             1e400 (inf)       422 no      number out of range: 1e400
+/alarm             wrong type        422 no      car_id: expected str, got list
+/alarm             missing field     422 no      missing field: car_id
+/mission           empty body        403 no      UNAUTHORIZED_ROLE
+/mission           JSON array        422 no      the body must be a JSON object
+/mission           invalid JSON      422 no      the body is not valid JSON
+/mission           NaN literal       422 no      NaN is not allowed
+/mission           1e400 (inf)       422 no      number out of range: 1e400
+/mission           wrong type        422 no      MissionRequest: ['a', 'list'] is not a valid Mis
+/mission           missing field     422 no      missing field: mission_type
+/mission           unknown enum      422 no      MissionRequest: 'SIDEWAYS' is not a valid Missio
+/mission/confirm   empty body        403 no      UNAUTHORIZED_ROLE
+/mission/confirm   JSON array        422 no      the body must be a JSON object
+/mission/confirm   invalid JSON      422 no      the body is not valid JSON
+/mission/confirm   NaN literal       422 no      NaN is not allowed
+/mission/confirm   1e400 (inf)       422 no      number out of range: 1e400
+/mission/confirm   wrong type        422 no      mission_id: expected str, got list
+/mission/confirm   missing field     422 no      missing field: mission_id
+/mission/confirm   unknown enum      422 no      MissionLoadConfirmed: 'SIDEWAYS' is not a valid 
+/fault             empty body        403 no      UNAUTHORIZED_ROLE
+/fault             JSON array        422 no      the body must be a JSON object
+/fault             invalid JSON      422 no      the body is not valid JSON
+/fault             NaN literal       422 no      NaN is not allowed
+/fault             1e400 (inf)       422 no      number out of range: 1e400
+/fault             wrong type        422 no      car_id: expected str, got list
+/fault             missing field     422 no      missing field: car_id
+/fault             unknown enum      422 no      FaultInjected: 'SIDEWAYS' is not a valid FaultKi
+/fault/clear       empty body        403 no      UNAUTHORIZED_ROLE
+/fault/clear       JSON array        422 no      the body must be a JSON object
+/fault/clear       invalid JSON      422 no      the body is not valid JSON
+/fault/clear       NaN literal       422 no      NaN is not allowed
+/fault/clear       1e400 (inf)       422 no      number out of range: 1e400
+/fault/clear       wrong type        422 no      car_id: expected str, got list
+/fault/clear       missing field     422 no      missing field: car_id
+/fault/clear       unknown enum      422 no      FaultCleared: 'SIDEWAYS' is not a valid FaultKin
+/fire              empty body        403 no      UNAUTHORIZED_ROLE
+/fire              JSON array        422 no      the body must be a JSON object
+/fire              invalid JSON      422 no      the body is not valid JSON
+/fire              NaN literal       422 no      NaN is not allowed
+/fire              1e400 (inf)       422 no      number out of range: 1e400
+/fire              wrong type        422 no      active: expected bool, got int
+/fire              missing field     422 no      missing field: active
+/maintenance       empty body        403 no      UNAUTHORIZED_ROLE
+/maintenance       JSON array        422 no      the body must be a JSON object
+/maintenance       invalid JSON      422 no      the body is not valid JSON
+/maintenance       NaN literal       422 no      NaN is not allowed
+/maintenance       1e400 (inf)       422 no      number out of range: 1e400
+/maintenance       wrong type        422 no      car_id: expected str, got list
+/maintenance       missing field     422 no      missing field: car_id
+/recovery          empty body        403 no      UNAUTHORIZED_ROLE
+/recovery          JSON array        422 no      the body must be a JSON object
+/recovery          invalid JSON      422 no      the body is not valid JSON
+/recovery          NaN literal       422 no      NaN is not allowed
+/recovery          1e400 (inf)       422 no      number out of range: 1e400
+/recovery          wrong type        422 no      car_id: expected str, got list
+/recovery          missing field     422 no      missing field: car_id
+/alert/ack         empty body        403 no      UNAUTHORIZED_ROLE
+/alert/ack         JSON array        422 no      the body must be a JSON object
+/alert/ack         invalid JSON      422 no      the body is not valid JSON
+/alert/ack         NaN literal       422 no      NaN is not allowed
+/alert/ack         1e400 (inf)       422 no      number out of range: 1e400
+/alert/ack         wrong type        422 no      alert_id: expected str, got list
+/alert/ack         missing field     422 no      missing field: alert_id
+/policy/approve    empty body        403 no      UNAUTHORIZED_ROLE
+/policy/approve    JSON array        422 no      the body must be a JSON object
+/policy/approve    invalid JSON      422 no      the body is not valid JSON
+/policy/approve    NaN literal       422 no      NaN is not allowed
+/policy/approve    1e400 (inf)       422 no      number out of range: 1e400
+/policy/approve    wrong type        422 no      run_id: expected str, got list
+/policy/approve    missing field     422 no      missing field: run_id
+/sim/start         empty body        403 no      UNAUTHORIZED_ROLE
+/sim/start         JSON array        422 no      the body must be a JSON object
+/sim/start         invalid JSON      422 no      the body is not valid JSON
+/sim/start         NaN literal       422 no      NaN is not allowed
+/sim/start         1e400 (inf)       422 no      number out of range: 1e400
+/sim/pause         empty body        403 no      UNAUTHORIZED_ROLE
+/sim/pause         JSON array        422 no      the body must be a JSON object
+/sim/pause         invalid JSON      422 no      the body is not valid JSON
+/sim/pause         NaN literal       422 no      NaN is not allowed
+/sim/pause         1e400 (inf)       422 no      number out of range: 1e400
+/sim/reset         empty body        403 no      UNAUTHORIZED_ROLE
+/sim/reset         JSON array        422 no      the body must be a JSON object
+/sim/reset         invalid JSON      422 no      the body is not valid JSON
+/sim/reset         NaN literal       422 no      NaN is not allowed
+/sim/reset         1e400 (inf)       422 no      number out of range: 1e400
+/sim/reset         wrong type        422 no      scenario: expected str, got list
+/sim/reset         missing field     200 yes     
+/sim/replay        empty body        403 no      UNAUTHORIZED_ROLE
+/sim/replay        JSON array        422 no      the body must be a JSON object
+/sim/replay        invalid JSON      422 no      the body is not valid JSON
+/sim/replay        NaN literal       422 no      NaN is not allowed
+/sim/replay        1e400 (inf)       422 no      number out of range: 1e400
+/sim/replay        wrong type        422 no      trace: expected str, got list
+/sim/replay        missing field     409 yes     UNKNOWN_ID
+/optimization/run  empty body        403 no      UNAUTHORIZED_ROLE
+/optimization/run  JSON array        422 no      the body must be a JSON object
+/optimization/run  invalid JSON      422 no      the body is not valid JSON
+/optimization/run  NaN literal       422 no      NaN is not allowed
+/optimization/run  1e400 (inf)       422 no      number out of range: 1e400
+/optimization/run  wrong type        422 no      method: expected str, got list
+/optimization/run  missing field     200 yes        <-- accepted (no 'method': the runner defaults to SATSA and starts a run)
+/sim/speed         empty body        403 no      UNAUTHORIZED_ROLE
+/sim/speed         JSON array        422 no      the body must be a JSON object
+/sim/speed         invalid JSON      422 no      the body is not valid JSON
+/sim/speed         NaN literal       422 no      NaN is not allowed
+/sim/speed         1e400 (inf)       422 no      number out of range: 1e400
+/sim/speed         wrong type        422 no      factor: expected a number
+/sim/speed         missing field     422 no      factor: expected a number
+
+malformed requests that reached the simulation (unexpected): 1
+
+## Targeted checks
+base fields in the body    expected: ignored | actual: msg_id='' t_sim=0.0 deliver_at=None
+duplicate 'role' keys      expected: one consistent reading | actual: HTTP 403 UNAUTHORIZED_ROLE (last key wins for check and message)
+nesting depth 5000         expected: 422 | actual: HTTP 422 floor: expected int, got list
+nesting depth 100000       expected: 422 | actual: HTTP 422 the body is nested too deeply
+/sim/speed factor 0        expected: clamped to 0.1..50 | actual: speed=0.1
+/sim/speed factor -10      expected: clamped to 0.1..50 | actual: speed=0.1
+/sim/speed factor 1e+300   expected: clamped to 0.1..50 | actual: speed=50.0
+/sim/reset {'seed': 100000000000000 expected: ok or a reason, never 500 | actual: HTTP 200 None
+/sim/reset {'seed': -5}             expected: ok or a reason, never 500 | actual: HTTP 200 None
+/sim/reset {'scenario': 'NOPE'}     expected: ok or a reason, never 500 | actual: HTTP 409 UNKNOWN_ID
+/sim/reset {'seed': 1.5}            expected: ok or a reason, never 500 | actual: HTTP 422 seed: expected int, got float
+20 MB passenger_id         expected: bounded | actual: HTTP 200, no size limit on body or strings
+

@@ -1,0 +1,15 @@
+# F-43 /door accepted for any car
+# repo HEAD dcdeb70 (system under review pinned to b05f50b) | Python 3.12.6 | Darwin 27.0.0
+
+## D  /door on a car with nobody in it
+expected (PROJECT_PLAN REST table: 'passenger in that car'): refused - P2 is empty
+actual: P2 passengers=0 door before=CLOSED
+        /door: HTTP 200 {'ok': True, 'id': 'MSG-000038', 'reason': None}
+        P2 door 3 s later=OPEN; P2 service events: [(1.0, 'DOOR_OPENING'), (2.0, 'DOOR_OPENED')]
+
+## D2 Impact: a remote 'passenger' keeps P1's doors open at floor 27 (AT-01)
+expected: AT-01 oracle - P1 leaves floor 27 at 14 s, destination 5 served at 58.0 s
+          (AT-01 ends at t=80 s)
+actual: no extra requests          : P1 below floor 27 first seen at t=15.0; DEST_SERVED at [58.0]
+actual: /door open=true every 3 s, t=10..70: P1 below floor 27 first seen at t=75.0; DEST_SERVED at not before the scenario ends (80 s)
+
