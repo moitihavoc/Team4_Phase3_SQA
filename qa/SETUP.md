@@ -3,6 +3,7 @@
 We are reviewing Team 3's Smart Elevator System against `docs/SRS-Group2-v1.1.pdf`, pinned to
 commit **`b05f50b`**. Deadline: **Fri 11 Dec** (finding freeze Wed 9 Dec).
 Full plan, rubric and task split: [`phase3_plan.md`](phase3_plan.md).
+Milestones and checklists: [`PROGRESS.md`](PROGRESS.md). Team decisions: [`decisions.md`](decisions.md).
 
 Repo: `git@github.com:moitihavoc/Team4_Phase3_SQA.git`, a fork of
 [nguyencungthanh/SRS-System](https://github.com/nguyencungthanh/SRS-System). Every file **outside

@@ -1,7 +1,8 @@
 # Phase 3 plan and task split – Team 4 reviews Team 3
 
 Adapted from Felix's *Phase 3 — Task Assignment* (issued 30 Nov / 1 Dec 2026) into this repository.
-How to get set up: [`SETUP.md`](SETUP.md).
+How to get set up: [`SETUP.md`](SETUP.md). Milestones and checklists: [`PROGRESS.md`](PROGRESS.md).
+Why things are the way they are: [`decisions.md`](decisions.md).
 
 > **Scope correction (8 Dec):** the adaptive-learning extension (traffic-pattern learner, A/B
 > evaluation) is **not** required for the Friday 11 Dec deadline. This plan replaces the earlier
