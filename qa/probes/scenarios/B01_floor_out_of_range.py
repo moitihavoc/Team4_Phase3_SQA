@@ -16,15 +16,23 @@ from contracts.enums import Direction
 from contracts.messages import CabinInit, HallCallPressed
 from simulation.scenario import Scenario
 
-calls = [(0, Direction.UP), (41, Direction.DOWN), (-1, Direction.UP),
-         (1, Direction.DOWN), (40, Direction.UP), (1, Direction.UP), (40, Direction.DOWN)]
+calls = [
+    (0, Direction.UP),
+    (41, Direction.DOWN),
+    (-1, Direction.UP),
+    (1, Direction.DOWN),
+    (40, Direction.UP),
+    (1, Direction.UP),
+    (40, Direction.DOWN),
+]
 
 scenario = Scenario(
     name="B-01",
     description="Hall Calls at 0, 41, -1, 1/DOWN, 40/UP (reject) and 1/UP, 40/DOWN (accept)",
     fleet=tuple(CabinInit(car_id=c, floor=20) for c in CARS),
-    inputs=tuple(HallCallPressed(t_sim=float(i), floor=f, direction=d)
-                 for i, (f, d) in enumerate(calls)),
+    inputs=tuple(
+        HallCallPressed(t_sim=float(i), floor=f, direction=d) for i, (f, d) in enumerate(calls)
+    ),
     duration_s=120.0,
 )
 

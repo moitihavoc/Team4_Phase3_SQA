@@ -1,7 +1,11 @@
 """Shared runner for WS-B scenario probes. Not a probe itself.
 
 Every probe builds a Scenario, calls run(), and prints a timeline of what happened, the
-metrics and the log sha256. The full event log goes to qa/evidence/<ID>-log.jsonl.
+end state from engine.snapshot() (cars, calls, missions, alerts), the metrics and the
+log sha256. The end state matters: alerts raised by Control Center itself (ALARM, FIRE,
+UNAVAILABLE) and call states such as PENDING exist only in the snapshot, never on the bus
+(Team 3's O-9), so a timeline alone can make a correct run look wrong.
+The full event log goes to qa/evidence/<ID>-log.jsonl.
 The run is deterministic: a checker re-runs the same probe and must get the same sha256.
 (--replay cannot be used: it only knows Team 3's registered scenarios.)
 """
@@ -66,7 +70,39 @@ def report(probe_id: str, engine: Engine, verbose: bool = False) -> None:
         line = describe(msg)
         if line and (verbose or "DOOR_OPENING" not in line and "CAR_DEPARTED" not in line):
             print(line)
+    print_end_state(engine.snapshot())
     m = engine.metrics()
     print("metrics:", ", ".join(f"{k}={v if v is None else round(v, 2)}" for k, v in m.items()))
     print(f"state {engine.state} at t={engine.now:g}; log sha256 {engine.log_sha256()}")
     print(f"event log: {EVIDENCE / (probe_id + '-log.jsonl')}")
+
+
+def print_end_state(snap: dict) -> None:
+    """Print what the snapshot holds at the end of the run: every car, every hall call,
+    any destination not SERVED, every mission and every alert."""
+    print(f"-- end state at t={snap['t_sim']:g}")
+    for c in snap["cars"]:
+        faults = ",".join(c["faults"]) or "-"
+        mission = c["mission_id"] or "-"
+        print(
+            f"car   {c['car_id']:<3} floor {c['floor_display']:<3} {c['mode']:<17}"
+            f" door {c['door']:<8} load {c['load_kg']:g}kg faults {faults}"
+            f" mission {mission} stops {c['stops']}"
+        )
+    for call in snap["calls"]:
+        print(
+            f"call  {call['request_id']} {call['floor']}/{call['direction']} {call['status']}"
+            f" owner {call['owner']} created {call['created_at']:g}"
+        )
+    for d in snap["dests"]:
+        if d["status"] != "SERVED":
+            print(f"dest  {d['passenger_id']} car {d['car_id']} floor {d['floor']} {d['status']}")
+    for m in snap["missions"]:
+        reason = f" ({m['reason']})" if m["reason"] else ""
+        print(
+            f"miss  {m['mission_id']} {m['mission_type']} {m['origin']}->{m['destination']}"
+            f" {m['status']} car {m['car_id']}{reason}"
+        )
+    for a in snap["alerts"]:
+        ack = " acked" if a["acknowledged"] else ""
+        print(f"alert {a['kind']} car={a['car_id']} {a['details']} t={a['t_sim']:g}{ack}")
