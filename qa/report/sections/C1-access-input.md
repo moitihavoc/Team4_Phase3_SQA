@@ -11,6 +11,9 @@ Lifecycle abuse, the WebSocket stream and the UI belong to WS-C2 (Nhan).
 ## Method
 1. Wrote every expected result from the SRS / their claims first:
    [`qa/probes/api/EXPECTED.md`](../../probes/api/EXPECTED.md).
+   **Gen AI use (Q-17):** the probes, `EXPECTED.md` and the finding write-ups were generated with
+   Claude Code (Claude Opus 5.5) in sessions driven by Phuc. Each expectation cites the SRS
+   sentence it comes from and was recorded before the probe ran; Phuc reviews it against the SRS.
 2. Probes run Team 3's real FastAPI app in-process on their real `SimRunner` with the real
    Dispatch, Cabin and Control Center (`qa/probes/api/_harness.py`). Simulated time is advanced
    by the probe, so every run is deterministic; no server and no clock.
@@ -33,14 +36,14 @@ Lifecycle abuse, the WebSocket stream and the UI belong to WS-C2 (Nhan).
 | Targeted | 12 | Pass: base fields ignored, duplicate keys read consistently, deep nesting refused, speed clamped to 0.1..50, odd seeds handled, UI escapes all rendered text. Fail: no size limit (F-44), range of weights (F-40, F-41), car_id (F-44), replay path (F-45) |
 
 ## Findings
-| ID | Title | Severity | Requirement |
-|---|---|---|---|
-| [F-40](../../findings/F-40-negative-weight-hides-overload.md) | Negative passenger weight hides an overload; car departs with 1120 kg | Critical | SRS 7.5, SEN-03, CB-02, SEN-06 |
-| [F-41](../../findings/F-41-infinite-load-breaks-snapshot.md) | Finite weights sum to inf; /snapshot 500, UI stops | Medium | `api/commands.py` claim; UI-01/05 |
-| [F-42](../../findings/F-42-self-declared-role.md) | Role is a body string; anyone acts as any role | Medium | 2.3, FRT-01, 7.1, CC-04 |
-| [F-43](../../findings/F-43-door-any-car.md) | /door accepted for any car from any client | Medium | PROJECT_PLAN REST table; DOOR-03 |
-| [F-44](../../findings/F-44-unknown-car-accepted.md) | Unknown car_id accepted; anonymous alarm for "P9" | Medium | 7.7, SEN-01 |
-| [F-45](../../findings/F-45-replay-any-path.md) | /sim/replay opens any path; a named pipe hangs it | Medium | D-59, SIM-03 |
+| ID | Title | Severity | Requirement | Location | Derivation | Team 3 verdict |
+|---|---|---|---|---|---|---|
+| [F-40](../../findings/F-40-negative-weight-hides-overload.md) | Negative passenger weight hides an overload; car departs with 1120 kg | Critical | SRS 7.5, SEN-03, CB-02, SEN-06 | `cabin/cabin.py:654`, `:227` | Claude Code (Claude Opus 5.5) | Not sent |
+| [F-41](../../findings/F-41-infinite-load-breaks-snapshot.md) | Finite weights sum to inf; /snapshot 500, UI stops | Medium | `api/commands.py` claim; UI-01/05 | `cabin/cabin.py:227`; `api/app.py:96`, `:120` | Claude Code (Claude Opus 5.5) | Not sent |
+| [F-42](../../findings/F-42-self-declared-role.md) | Role is a body string; anyone acts as any role | Medium | 2.3, FRT-01, 7.1, CC-04 | `api/commands.py:76`, `:95` | Claude Code (Claude Opus 5.5) | Not sent |
+| [F-43](../../findings/F-43-door-any-car.md) | /door accepted for any car from any client | Medium | PROJECT_PLAN REST table; DOOR-03 | `contracts/ui.py:249`; `contracts/messages.py:185` | Claude Code (Claude Opus 5.5) | Not sent |
+| [F-44](../../findings/F-44-unknown-car-accepted.md) | Unknown car_id accepted; anonymous alarm for "P9" | Medium | 7.7, SEN-01 | `api/commands.py:118`; `app/runner.py:110` | Claude Code (Claude Opus 5.5) | Not sent |
+| [F-45](../../findings/F-45-replay-any-path.md) | /sim/replay opens any path; a named pipe hangs it | Medium | D-59, SIM-03 | `app/runner.py:138`; `app/replay.py:13`; `api/app.py:197` | Claude Code (Claude Opus 5.5) | Not sent |
 
 Full write-ups in `qa/findings/`; evidence in `qa/evidence/`.
 
