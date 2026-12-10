@@ -31,10 +31,10 @@ Each person: baseline reproduced (`pytest` 671 passed / 1 skipped, `ruff` clean,
 
 | | Felix | Hien | Phuc | Nhan | Cuong | Giap |
 |---|---|---|---|---|---|---|
-| Baseline reproduced | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Baseline reproduced | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
 | SRS read | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| Own branch created | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| Report section file started | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Own branch created | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
+| Report section file started | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
 
 - [ ] Felix: `qa/notes/srs-reading.md` written and 30-min walkthrough held
 - [ ] Open points O-1 (dates) and O-2 (Team 3 confirmation) in `decisions.md` settled
@@ -52,7 +52,7 @@ Each person: baseline reproduced (`pytest` 671 passed / 1 skipped, `ruff` clean,
 Every stream's *Done when* from the plan:
 - [ ] WS-A Felix: all 89 IDs have a verdict; every non-Verified row links a finding; D-01..D-79 cross-checked
 - [ ] WS-B Hien: ≥ 12 new scenarios in `qa/probes/scenarios/`, each with an SRS expectation written before the run
-- [ ] WS-C1 Phuc: every POST endpoint sent ≥ 1 malformed and ≥ 1 wrong-role request
+- [x] WS-C1 Phuc: every POST endpoint sent ≥ 1 malformed and ≥ 1 wrong-role request
 - [ ] WS-C2 Nhan: lifecycle commands tried in every sim state; slow-client claim tested; UI issues screenshotted
 - [ ] WS-D Cuong: ≥ 8 mutations in `qa/results/mutation.md`; coverage summary; every surviving mutation filed
 - [ ] WS-E Giap: both studies compared; replay checked on Python 3.12 and 3.13; every README "done" row has a verdict
@@ -87,7 +87,7 @@ Every stream's *Done when* from the plan:
 
 | Severity | Felix | Hien | Phuc | Nhan | Cuong | Giap | Total |
 |---|---|---|---|---|---|---|---|
-| Critical | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Critical | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
 | High | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Medium | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Medium | 0 | 0 | 5 | 0 | 0 | 0 | 5 |
 | Low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

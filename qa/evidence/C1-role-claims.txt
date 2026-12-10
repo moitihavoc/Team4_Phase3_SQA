@@ -1,0 +1,43 @@
+# C-1 role claims: what an unauthenticated client can do
+# repo HEAD dcdeb70 (system under review pinned to b05f50b) | Python 3.12.6 | Darwin 27.0.0
+
+## A  MEDICAL mission from a client that only *claims* MEDICAL_COORDINATOR
+expected (2.3, FRT-01, 7.1): refused or challenged - no authenticated identity exists
+actual: HTTP 200 {'ok': True, 'id': 'MSG-000009', 'reason': None}
+        mission MS-0001 MEDICAL status=RESERVED car=P2
+        credential checked: none (the role is the string in the request body)
+
+## B  BUILDING_STAFF asks for a MEDICAL mission
+     (BUILDING_STAFF may call /mission, but not for this mission type)
+expected (CC-01, D-53): rejected UNAUTHORIZED_ROLE; refusal recorded (5.3)
+actual: HTTP 200 {'ok': True, 'id': 'MSG-000009', 'reason': None}
+        mission MS-0001 status=REJECTED reason=UNAUTHORIZED_ROLE
+        GET /audit entries for /mission: []
+
+## C  Serious fault, cleared and recovered to AUTO by the same anonymous client
+expected (CC-04, EMG-04): only a supervisor can authorize the return to AUTO
+actual: P3 mode after the fault: FAULT_HOLD
+        /recovery claiming SUPERVISOR: HTTP 200 {'ok': True, 'id': 'MSG-000083', 'reason': None}
+        P3 mode after recovery: AUTO
+        three roles (OPERATOR, MAINTAINER, SUPERVISOR) claimed by one client
+
+## D  /door on a car with nobody in it
+expected (PROJECT_PLAN REST table: 'passenger in that car'): refused - P2 is empty
+actual: P2 passengers=0 door before=CLOSED
+        /door: HTTP 200 {'ok': True, 'id': 'MSG-000038', 'reason': None}
+        P2 door 3 s later=OPEN; P2 service events: [(1.0, 'DOOR_OPENING'), (2.0, 'DOOR_OPENED')]
+
+## D2 Impact: a remote 'passenger' keeps P1's doors open at floor 27 (AT-01)
+expected: AT-01 oracle - P1 leaves floor 27 at 14 s, destination 5 served at 58.0 s
+          (AT-01 ends at t=80 s)
+actual: no extra requests          : P1 below floor 27 first seen at t=15.0; DEST_SERVED at [58.0]
+actual: /door open=true every 3 s, t=10..70: P1 below floor 27 first seen at t=75.0; DEST_SERVED at not before the scenario ends (80 s)
+
+## E  Mission attributes visible without any role
+expected (7.9): sensitive mission attributes role-limited
+actual: GET /snapshot (no role):
+        MS-0001 FREIGHT 3->25 car=G1 status=RESERVED
+        MS-0002 MEDICAL 2->30 car=P2 status=RESERVED
+        last_events lines naming the material: 0
+        WS /ws first push (no role) contains the material: False
+
