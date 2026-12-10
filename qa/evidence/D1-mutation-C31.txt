@@ -1,0 +1,17 @@
+C31  FRT-01, D-54: rated payload 1000 kg
+commit b05f50b, Python 3.12.6, win32, 257 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -68,3 +68,3 @@
+ FREIGHT_FIRST_CHOICE = "G1"  # tried first; otherwise a capable P-car
+-FREIGHT_MAX_KG = MAX_LOAD_KG
++FREIGHT_MAX_KG = 2000.0
+ 
+
+$ pytest -q
+2 failed, 669 passed, 1 skipped, 2 warnings in 254.21s (0:04:14)
+
+RESULT: KILLED
+FAILED tests/cabin/test_system_scenarios.py::test_SY_09b_CC_01_FRT_01_bad_mission_requests_change_nothing[overweight]
+FAILED tests/contract/test_control_center.py::test_CC_03_FRT_01_D_54_invalid_requests_rejected[1001kg]

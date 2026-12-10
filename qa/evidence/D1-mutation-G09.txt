@@ -1,0 +1,16 @@
+G09  EMG-04: return to AUTO only after ALL readiness checks pass
+commit b05f50b, Python 3.12.6, win32, 241 s
+
+--- a/cabin/cabin.py
++++ b/cabin/cabin.py
+@@ -736,3 +736,3 @@
+         if self.hold == CabinMode.FAULT_HOLD:
+-            if FaultKind.MOTION_SERIOUS not in self.faults and not (self.faults & STOPPING_FAULTS):
++            if FaultKind.MOTION_SERIOUS not in self.faults:
+                 self.hold = None
+
+$ pytest -q
+1 failed, 670 passed, 1 skipped, 2 warnings in 237.92s (0:03:57)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_behaviour.py::test_EMG_04_recovery_refused_while_a_fault_is_active

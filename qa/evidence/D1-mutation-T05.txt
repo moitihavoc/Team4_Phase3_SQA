@@ -1,0 +1,15 @@
+T05  LOG-03, NFR-03: record the P95 Hall Call pickup wait
+commit b05f50b, Python 3.12.6, win32, 240 s
+
+--- a/simulation/metrics.py
++++ b/simulation/metrics.py
+@@ -234,3 +234,3 @@
+             "median_wait": nearest_rank(waits, 0.50),
+-            "p95_wait": nearest_rank(waits, 0.95),
++            "p95_wait": nearest_rank(waits, 0.50),
+             "max_wait": waits[-1] if waits else None,
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 237.24s (0:03:57)
+
+RESULT: SURVIVED - no test noticed

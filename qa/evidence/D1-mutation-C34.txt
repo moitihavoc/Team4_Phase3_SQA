@@ -1,0 +1,20 @@
+C34  OPT-02, D-33: R in 1..5
+commit b05f50b, Python 3.12.6, win32, 290 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -74,3 +74,3 @@
+ MU_S = 100.0  # weight of the unserved fraction in J(theta), seconds
+-R_DOMAIN = (1, 2, 3, 4, 5)
++R_DOMAIN = (1, 2, 3, 4)
+ W_DOMAIN = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+
+$ pytest -q
+5 failed, 666 passed, 1 skipped, 2 warnings in 287.71s (0:04:47)
+
+RESULT: KILLED
+FAILED tests/contract/test_contracts.py::test_D_33_default_policy_inside_search_domain
+FAILED tests/optimization/test_evaluator.py::test_AT_06_compare_writes_the_report_and_the_run_log
+FAILED tests/optimization/test_evaluator.py::test_D_65_optimize_returns_a_recommendation_and_reports_progress
+FAILED tests/optimization/test_search.py::test_D_33_grid_covers_all_55_pairs_and_skips_rejected
+FAILED tests/optimization/test_search.py::test_OPT_02_projection_clamps_and_rounds_to_valid_pairs

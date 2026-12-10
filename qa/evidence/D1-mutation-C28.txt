@@ -1,0 +1,31 @@
+C28  MED-01, D-20: G1 may not serve MEDICAL
+commit b05f50b, Python 3.12.6, win32, 260 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -65,3 +65,3 @@
+ 
+-MEDICAL_CAPABLE = frozenset({"P1", "P2", "P3", "P4"})
++MEDICAL_CAPABLE = frozenset({"P1", "P2", "P3", "P4", "G1"})
+ FREIGHT_CAPABLE = frozenset({"G1", "P1", "P2", "P3", "P4"})
+
+$ pytest -q
+16 failed, 653 passed, 1 skipped, 2 warnings, 2 errors in 257.57s (0:04:17)
+
+RESULT: KILLED
+FAILED tests/cabin/test_system_missions_ops.py::test_SY_21_MED_02_medical_goes_to_the_lowest_eta_during_traffic
+FAILED tests/cabin/test_system_missions_ops.py::test_SY_24a_EMG_05_medical_car_breaks_down_on_the_way_the_operator_is_told
+FAILED tests/cabin/test_system_scenarios.py::test_SY_07_MED_01_MED_03_medical_emergency_during_busy_traffic
+FAILED tests/cabin/test_system_scenarios.py::test_SY_08_MED_04_EMG_05_no_medical_car_then_one_recovers
+FAILED tests/contract/test_contracts.py::test_AT_03_config_reproduces_medical_etas
+FAILED tests/contract/test_control_center.py::test_CC_03_D_20_D_21_approval_lists_capable_cars
+FAILED tests/contract/test_dispatch.py::test_AT_03_medical_picks_P2_by_eta_and_reports_every_car
+FAILED tests/contract/test_dispatch.py::test_MED_02_nack_from_best_car_moves_to_next_and_keeps_onboard_drop
+FAILED tests/contract/test_dispatch.py::test_MED_04_unavailable_then_reevaluated_when_fleet_changes
+FAILED tests/contract/test_fakes.py::test_AT_03_mission_flow_with_fakes
+FAILED tests/contract/test_fakes.py::test_MED_04_no_eligible_car_gives_one_unavailable_and_an_alert
+FAILED tests/dispatch/test_integration.py::test_AT_03_real_dispatch_explains_fleetwide_medical_selection
+FAILED tests/dispatch/test_missions.py::test_D_62_MED_04_mission_released_by_a_faulted_car_goes_to_another_car
+FAILED tests/dispatch/test_missions.py::test_D_62_failed_loading_is_not_offered_again
+FAILED tests/dispatch/test_missions.py::test_MED_01_capability_config_and_approval_both_restrict_selection
+FAILED tests/engine/test_requirements.py::test_LOG_03_the_run_records_every_metric_listed

@@ -1,0 +1,16 @@
+C11  CB-02, SEN-03: FULL_LOAD = 900 kg
+commit b05f50b, Python 3.12.6, win32, 264 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -43,3 +43,3 @@
+ 
+-FULL_LOAD_KG = 900.0  # at or above: bypass new ordinary pickups
++FULL_LOAD_KG = 850.0  # at or above: bypass new ordinary pickups
+ MAX_LOAD_KG = 1000.0  # above: no motion
+
+$ pytest -q
+1 failed, 670 passed, 1 skipped, 2 warnings in 260.29s (0:04:20)
+
+RESULT: KILLED
+FAILED tests/contract/test_cabin.py::test_CB_02_SEN_03_full_load_bypasses_new_pickups[899kg]

@@ -1,0 +1,15 @@
+C21  REQ-04, D-10: proposal expires after 2 s
+commit b05f50b, Python 3.12.6, win32, 282 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -55,3 +55,3 @@
+ AGE_LIMIT_S = 60.0  # DC-06
+-ACK_TIMEOUT_S = 2.0  # D-10: RouteProposal.expiry_ts = t_sim + ACK_TIMEOUT_S
++ACK_TIMEOUT_S = 3.0  # D-10: RouteProposal.expiry_ts = t_sim + ACK_TIMEOUT_S
+ 
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 279.71s (0:04:39)
+
+RESULT: SURVIVED - no test noticed

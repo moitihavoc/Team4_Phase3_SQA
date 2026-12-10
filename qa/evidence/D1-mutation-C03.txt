@@ -1,0 +1,25 @@
+C03  SYS-01, SYS-03: floors end at 40
+commit b05f50b, Python 3.12.6, win32, 259 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -26,3 +26,3 @@
+ MIN_FLOOR = 1
+-MAX_FLOOR = 40
++MAX_FLOOR = 41
+ CARS = ("P1", "P2", "P3", "P4", "G1")
+
+$ pytest -q
+10 failed, 661 passed, 1 skipped, 2 warnings in 255.81s (0:04:15)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_05d_SYS_03_buttons_outside_the_building_are_rejected[41]
+FAILED tests/cabin/test_cabin_rules.py::test_SYS_03_floor_out_of_range[stops0]
+FAILED tests/cabin/test_system_missions_ops.py::test_SY_21_MED_02_medical_goes_to_the_lowest_eta_during_traffic
+FAILED tests/cabin/test_system_scenarios.py::test_SY_15_SYS_03_invalid_hall_buttons_are_rejected_with_a_reason
+FAILED tests/contract/test_dispatch.py::test_DC_01_SYS_03_invalid_hall_calls_rejected_with_reason
+FAILED tests/contract/test_fakes.py::test_SYS_03_invalid_hall_calls_are_rejected_with_reason
+FAILED tests/control_center/test_api.py::test_UI_02_D_18_impossible_hall_call_is_refused_at_once[body3-TERMINAL_DIRECTION]
+FAILED tests/engine/test_passengers.py::test_D_56_invalid_trip_is_dropped_without_a_hall_call
+FAILED tests/engine/test_requirements.py::test_SYS_01_forty_floors_and_five_separately_identified_cabins
+FAILED tests/engine/test_requirements.py::test_UI_03_destinations_show_pending_then_served

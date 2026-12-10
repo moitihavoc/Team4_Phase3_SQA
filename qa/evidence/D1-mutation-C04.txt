@@ -1,0 +1,88 @@
+C04  2.4, eq. (1): 2 s per floor
+commit b05f50b, Python 3.12.6, win32, 271 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -34,3 +34,3 @@
+ 
+-SECONDS_PER_FLOOR = 2.0  # eq. (1)
++SECONDS_PER_FLOOR = 2.5  # eq. (1)
+ DWELL_S = 6.0  # per served stop
+
+$ pytest -q
+73 failed, 596 passed, 1 skipped, 2 warnings, 2 errors in 267.75s (0:04:27)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_behaviour.py::test_MED_05_medical_leg_from_an_empty_idle_car
+FAILED tests/cabin/test_cabin_behaviour.py::test_Q3_sensor_fault_stops_the_car_and_clearing_resumes_it
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_01a_CB_02_full_car_passes_new_calls_but_keeps_dropping_off
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_01b_SEN_03_CB_05_last_boarder_overloads_the_car
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_02c_D_51_close_button_shortens_the_stop
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_03_EMG_02_EMG_04_trapped_between_floors_full_story
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_04a_SEN_02_position_sensor_glitch_mid_trip
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_04c_SEN_02_two_faults_need_both_cleared
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_05a_CB_03_passenger_changes_destination
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_05e_MOVE_06_destination_pressed_too_late_for_the_next_floor
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_05f_MOVE_06_destination_exactly_one_floor_ahead_is_served_on_the_way
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_06_REQ_05_three_passengers_and_a_hall_call_share_one_stop
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_07a_D_24_fire_while_doors_open_still_delivers_the_passenger
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08a_SEN_05_passenger_who_stays_on_blocks_the_mission_until_they_leave
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08b_D_52_loading_never_confirmed_holds_the_car_at_the_pickup
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08c_D_52_loading_confirmed_too_early_is_ignored
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08d_FRT_03_measured_freight_over_the_rated_load_blocks_the_leg
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08e_FRT_04_cancelled_while_draining_keeps_the_passenger_trip
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08f_D_52_confirmation_for_another_mission_is_ignored
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08g_FRT_02_dispatch_putting_the_pickup_before_a_passenger_stop_is_refused
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08h_D_52_last_passenger_leaves_at_the_freight_pickup_itself
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_09d_D_55_dispatch_withdraws_the_only_call_while_moving
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_10a_MOVE_03_full_height_run[1-40-DOWN]
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_10a_MOVE_03_full_height_run[40-1-UP]
+FAILED tests/cabin/test_cabin_rules.py::test_MOVE_03_continuous_position
+FAILED tests/contract/test_cabin.py::test_AT_01_cabin_timeline
+FAILED tests/contract/test_cabin.py::test_AT_04_freight_timeline_with_drain_and_exclusive_leg
+FAILED tests/contract/test_cabin.py::test_CB_03_CB_04_REQ_05_destination_committed_and_separate_events
+FAILED tests/contract/test_cabin.py::test_DOOR_03_open_button_restarts_the_open_period
+FAILED tests/contract/test_cabin.py::test_DOOR_04_D_04_obstruction_while_closing_reopens
+FAILED tests/contract/test_cabin.py::test_DOOR_05_open_button_ignored_while_moving
+FAILED tests/contract/test_cabin.py::test_D_03_door_cycle_inside_the_6s_dwell
+FAILED tests/contract/test_cabin.py::test_D_24_fire_finishes_the_leg_and_refuses_new_pickups
+FAILED tests/contract/test_cabin.py::test_EMG_02_SAF_03_serious_fault_between_floors
+FAILED tests/contract/test_cabin.py::test_F4_snapshot_shape
+FAILED tests/contract/test_cabin.py::test_MOVE_03_position_is_continuous
+FAILED tests/contract/test_cabin.py::test_MOVE_06_insertion_exactly_one_floor_ahead_accepted
+FAILED tests/contract/test_cabin.py::test_MOVE_06_late_insertion_under_one_floor_rejected
+FAILED tests/contract/test_cabin.py::test_SIM_04_obstruction_beats_door_close_at_the_same_instant
+FAILED tests/contract/test_contracts.py::test_AT_01_config_reproduces_oracle
+FAILED tests/contract/test_contracts.py::test_AT_02_config_reproduces_oracle
+FAILED tests/contract/test_contracts.py::test_AT_03_config_reproduces_medical_etas
+FAILED tests/contract/test_contracts.py::test_AT_04_config_reproduces_freight_timeline
+FAILED tests/contract/test_dispatch.py::test_AT_01_proposes_to_P1_at_once_and_pickup_at_8s
+FAILED tests/contract/test_dispatch.py::test_AT_02_groups_29_then_27_without_waiting
+FAILED tests/contract/test_dispatch.py::test_AT_03_medical_picks_P2_by_eta_and_reports_every_car
+FAILED tests/contract/test_dispatch.py::test_AT_04_freight_waits_for_onboard_drop_then_direct_leg
+FAILED tests/contract/test_dispatch.py::test_TC_DELAY_01_cap_measured_against_the_fixed_reference
+FAILED tests/contract/test_fakes.py::test_AT_01_timeline_with_all_fakes
+FAILED tests/contract/test_fakes.py::test_AT_03_mission_flow_with_fakes
+FAILED tests/contract/test_fakes.py::test_SIM_05_call_stays_pending_while_the_only_car_is_busy
+FAILED tests/dispatch/test_integration.py::test_AT_01_real_dispatch_preserves_end_to_end_passenger_timeline
+FAILED tests/dispatch/test_integration.py::test_AT_02_real_dispatch_groups_pickups_with_virtual_passengers
+FAILED tests/dispatch/test_integration.py::test_AT_03_real_dispatch_explains_fleetwide_medical_selection
+FAILED tests/dispatch/test_integration.py::test_AT_04_real_dispatch_preserves_drain_and_freight_timeline
+FAILED tests/dispatch/test_integration.py::test_AT_05_lost_ack_reconciles_and_never_duplicates_actual_ownership
+FAILED tests/dispatch/test_missions.py::test_MED_01_eta_uses_current_position_of_a_recent_motion_sample
+FAILED tests/dispatch/test_missions.py::test_MED_01_full_car_remains_eligible_after_onboard_drain
+FAILED tests/dispatch/test_missions.py::test_MED_01_same_floor_drops_share_dwell_and_hall_pickups_are_removed
+FAILED tests/dispatch/test_planning.py::test_DC_02_residual_dwell_is_an_absolute_departure_deadline
+FAILED tests/dispatch/test_planning.py::test_DC_04_eta_charges_one_dwell_for_coincident_physical_stops
+FAILED tests/dispatch/test_planning.py::test_DC_04_fixed_reference_delay_cap_is_inclusive[4.0-True]
+FAILED tests/dispatch/test_planning.py::test_TH_06_first_idle_and_sweep_have_distinct_assignment_rules
+FAILED tests/engine/test_app.py::test_AT_01_headless_prints_the_oracle_times
+FAILED tests/engine/test_engine.py::test_AT_01_engine_with_virtual_passengers_and_fakes
+FAILED tests/engine/test_engine.py::test_AT_04_completes_with_fakes
+FAILED tests/engine/test_metrics.py::test_D_63_eta_model_matches_the_srs_examples
+FAILED tests/engine/test_metrics.py::test_D_63_one_dwell_per_floor_and_a_running_door_counts_once
+FAILED tests/engine/test_passengers.py::test_D_56_riders_already_on_board_exit_at_their_floor
+FAILED tests/engine/test_passengers.py::test_D_56_two_passengers_same_call_board_together
+FAILED tests/engine/test_requirements.py::test_LOG_03_the_run_records_every_metric_listed
+FAILED tests/engine/test_requirements.py::test_UI_05_console_shows_session_state_time_ownership_and_route_versions
+FAILED tests/engine/test_wear.py::test_D_77_a_starting_value_and_the_six_monthly_reset

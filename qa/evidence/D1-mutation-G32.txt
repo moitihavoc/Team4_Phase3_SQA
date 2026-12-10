@@ -1,0 +1,18 @@
+G32  CC-04: recovery applies to a held car only
+commit b05f50b, Python 3.12.6, win32, 175 s
+
+--- a/control_center/center.py
++++ b/control_center/center.py
+@@ -287,3 +287,3 @@
+             reason = RejectReason.UNKNOWN_ID  # no telemetry from this car yet
+-        elif mode not in RECOVERABLE_MODES:
++        elif False:
+             reason = RejectReason.INVALID_STATE  # the car is not held
+
+$ pytest -q
+3 failed, 668 passed, 1 skipped, 2 warnings in 173.31s (0:02:53)
+
+RESULT: KILLED
+FAILED tests/cabin/test_system_scenarios.py::test_SY_16b_CC_04_recovery_for_a_healthy_car_is_refused
+FAILED tests/contract/test_control_center.py::test_CC_04_EMG_04_only_a_supervisor_recovers_a_held_car
+FAILED tests/control_center/test_control_center_unit.py::test_EMG_04_recovery_for_a_car_back_in_auto_is_refused

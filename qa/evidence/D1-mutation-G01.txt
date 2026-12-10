@@ -1,0 +1,39 @@
+G01  EMG-02, SAF-01: no motion in FAULT_HOLD
+commit b05f50b, Python 3.12.6, win32, 231 s
+
+--- a/cabin/cabin.py
++++ b/cabin/cabin.py
+@@ -389,3 +389,3 @@
+         return (
+-            self.hold != CabinMode.FAULT_HOLD
++            True
+             and self._locked()
+
+$ pytest -q
+24 failed, 647 passed, 1 skipped, 2 warnings in 229.28s (0:03:49)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_03_EMG_02_EMG_04_trapped_between_floors_full_story
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[10]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[11]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[13]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[14]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[15]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[16]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[17]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[21]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[22]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[23]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[27]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[28]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[30]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[3]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[4]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[5]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[6]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[9]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases
+FAILED tests/cabin/test_system_scenarios.py::test_SY_05_SAF_03_EMG_03_breakdown_with_a_passenger_inside_and_a_call_assigned
+FAILED tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[16]
+FAILED tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[18]
+FAILED tests/contract/test_cabin.py::test_EMG_02_SAF_03_serious_fault_between_floors

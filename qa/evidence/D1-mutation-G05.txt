@@ -1,0 +1,15 @@
+G05  MOVE-02, SAF-01: no motion with a motion-inhibiting fault
+commit b05f50b, Python 3.12.6, win32, 258 s
+
+--- a/cabin/cabin.py
++++ b/cabin/cabin.py
+@@ -393,3 +393,3 @@
+             and self.load_kg <= MAX_LOAD_KG
+-            and not (self.faults & STOPPING_FAULTS)
++            and True
+         )
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 255.63s (0:04:15)
+
+RESULT: SURVIVED - no test noticed

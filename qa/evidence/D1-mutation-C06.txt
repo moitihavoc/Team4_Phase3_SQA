@@ -1,0 +1,56 @@
+C06  D-03: 1 + 4 + 1 = 6 s door cycle
+commit b05f50b, Python 3.12.6, win32, 264 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -36,3 +36,3 @@
+ DWELL_S = 6.0  # per served stop
+-DOOR_OPENING_S = 1.0  # D-03
++DOOR_OPENING_S = 2.0  # D-03
+ DOOR_OPEN_S = 4.0  # D-03
+
+$ pytest -q
+41 failed, 628 passed, 1 skipped, 2 warnings, 2 errors in 260.99s (0:04:20)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_behaviour.py::test_DOOR_01_obstructed_state_is_reported
+FAILED tests/cabin/test_cabin_behaviour.py::test_MED_05_medical_leg_from_an_empty_idle_car
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_01a_CB_02_full_car_passes_new_calls_but_keeps_dropping_off
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_01b_SEN_03_CB_05_last_boarder_overloads_the_car
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_02a_DOOR_04_door_held_by_repeated_obstruction
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_02b_DOOR_04_obstruction_while_opening_or_open_changes_nothing
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_02c_D_51_close_button_shortens_the_stop
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_02e_D_51_open_button_in_an_idle_car_opens_without_moving
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_05a_CB_03_passenger_changes_destination
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_05b_CB_03_same_button_twice_is_one_destination
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_05c_DOOR_03_pressing_the_current_floor_does_not_start_a_trip
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_05d_SYS_03_buttons_outside_the_building_are_rejected[-3]
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_05d_SYS_03_buttons_outside_the_building_are_rejected[0]
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_05d_SYS_03_buttons_outside_the_building_are_rejected[41]
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_05e_MOVE_06_destination_pressed_too_late_for_the_next_floor
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_05f_MOVE_06_destination_exactly_one_floor_ahead_is_served_on_the_way
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_06_REQ_05_three_passengers_and_a_hall_call_share_one_stop
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_07a_D_24_fire_while_doors_open_still_delivers_the_passenger
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08a_SEN_05_passenger_who_stays_on_blocks_the_mission_until_they_leave
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08b_D_52_loading_never_confirmed_holds_the_car_at_the_pickup
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08c_D_52_loading_confirmed_too_early_is_ignored
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08d_FRT_03_measured_freight_over_the_rated_load_blocks_the_leg
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08f_D_52_confirmation_for_another_mission_is_ignored
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08h_D_52_last_passenger_leaves_at_the_freight_pickup_itself
+FAILED tests/cabin/test_cabin_rules.py::test_D_03_normal_cycle_lasts_one_dwell
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases
+FAILED tests/contract/test_cabin.py::test_AT_01_cabin_timeline
+FAILED tests/contract/test_cabin.py::test_AT_04_freight_timeline_with_drain_and_exclusive_leg
+FAILED tests/contract/test_cabin.py::test_CB_02_SEN_03_full_load_bypasses_new_pickups[900kg]
+FAILED tests/contract/test_cabin.py::test_CB_03_CB_04_REQ_05_destination_committed_and_separate_events
+FAILED tests/contract/test_cabin.py::test_DOOR_03_open_button_restarts_the_open_period
+FAILED tests/contract/test_cabin.py::test_DOOR_04_D_04_obstruction_while_closing_reopens
+FAILED tests/contract/test_cabin.py::test_DOOR_05_open_button_ignored_while_moving
+FAILED tests/contract/test_cabin.py::test_D_03_door_cycle_inside_the_6s_dwell
+FAILED tests/contract/test_cabin.py::test_D_24_fire_finishes_the_leg_and_refuses_new_pickups
+FAILED tests/contract/test_cabin.py::test_EMG_02_SAF_03_serious_fault_between_floors
+FAILED tests/contract/test_cabin.py::test_F4_snapshot_shape
+FAILED tests/contract/test_cabin.py::test_SEN_03_SEN_04_CB_05_overload_holds_until_someone_exits[1000kg]
+FAILED tests/contract/test_cabin.py::test_SEN_03_SEN_04_CB_05_overload_holds_until_someone_exits[1001kg]
+FAILED tests/contract/test_cabin.py::test_SIM_04_obstruction_beats_door_close_at_the_same_instant
+FAILED tests/contract/test_contracts.py::test_D_03_door_cycle_equals_dwell

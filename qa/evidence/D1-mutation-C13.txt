@@ -1,0 +1,19 @@
+C13  CB-02, SEN-03: MAX_LOAD = 1000 kg
+commit b05f50b, Python 3.12.6, win32, 225 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -44,3 +44,3 @@
+ FULL_LOAD_KG = 900.0  # at or above: bypass new ordinary pickups
+-MAX_LOAD_KG = 1000.0  # above: no motion
++MAX_LOAD_KG = 950.0  # above: no motion
+ DEFAULT_PASSENGER_KG = 75.0  # D-07
+
+$ pytest -q
+4 failed, 667 passed, 1 skipped, 2 warnings in 223.09s (0:03:43)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_01b_SEN_03_CB_05_last_boarder_overloads_the_car
+FAILED tests/contract/test_cabin.py::test_SEN_03_SEN_04_CB_05_overload_holds_until_someone_exits[1000kg]
+FAILED tests/contract/test_control_center.py::test_D_54_freight_at_exactly_max_load_is_valid
+FAILED tests/engine/test_demo.py::test_recorded_decisions_match_the_srs_oracles

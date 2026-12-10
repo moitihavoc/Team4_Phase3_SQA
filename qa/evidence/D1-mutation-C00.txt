@@ -1,0 +1,9 @@
+C00  -: CONTROL RUN: nothing changed, the suite must be green
+commit b05f50b, Python 3.12.6, win32, 267 s
+
+
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 263.92s (0:04:23)
+
+RESULT: CONTROL - nothing changed, suite green

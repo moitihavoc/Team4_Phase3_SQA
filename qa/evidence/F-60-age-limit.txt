@@ -1,0 +1,21 @@
+traffic seed 1: 66 calls waited 60 s or more
+    AGE_LIMIT_S = 60           log sha256 06a58aac4b65e71a
+    AGE_LIMIT_S = 0            log sha256 06a58aac4b65e71a
+    AGE_LIMIT_S = 1e+09        log sha256 06a58aac4b65e71a
+traffic seed 2: 55 calls waited 60 s or more
+    AGE_LIMIT_S = 60           log sha256 d07e32313b5311e4
+    AGE_LIMIT_S = 0            log sha256 d07e32313b5311e4
+    AGE_LIMIT_S = 1e+09        log sha256 d07e32313b5311e4
+traffic seed 3: 40 calls waited 60 s or more
+    AGE_LIMIT_S = 60           log sha256 62193cdeaf0da8ed
+    AGE_LIMIT_S = 0            log sha256 62193cdeaf0da8ed
+    AGE_LIMIT_S = 1e+09        log sha256 62193cdeaf0da8ed
+traffic seed 101: 47 calls waited 60 s or more
+    AGE_LIMIT_S = 60           log sha256 a59ad1868b89761a
+    AGE_LIMIT_S = 0            log sha256 a59ad1868b89761a
+    AGE_LIMIT_S = 1e+09        log sha256 a59ad1868b89761a
+traffic seed 102: 32 calls waited 60 s or more
+    AGE_LIMIT_S = 60           log sha256 e7081d00b0bbaab3
+    AGE_LIMIT_S = 0            log sha256 e7081d00b0bbaab3
+    AGE_LIMIT_S = 1e+09        log sha256 e7081d00b0bbaab3
+RESULT: IDENTICAL - AGE_LIMIT has no effect

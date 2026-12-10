@@ -1,0 +1,15 @@
+T10  DC-05, D-13: equal ETAs: the car with fewest committed stops, then car ID
+commit b05f50b, Python 3.12.6, win32, 277 s
+
+--- a/dispatch/controller.py
++++ b/dispatch/controller.py
+@@ -462,3 +462,3 @@
+                 eta = route_etas(telemetry, route, now, ready_at=self._ready_at.get(car_id))[pickup]
+-                rank = (eta, len(telemetry.stops), CAR_ORDER.index(car_id))
++                rank = (eta, 0, CAR_ORDER.index(car_id))
+                 if self.algorithm == DispatchAlgorithm.FIRST_IDLE:
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 274.75s (0:04:34)
+
+RESULT: SURVIVED - no test noticed

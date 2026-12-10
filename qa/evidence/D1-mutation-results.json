@@ -1,0 +1,1515 @@
+[
+ {
+  "id": "C00",
+  "file": "contracts/config.py",
+  "req": "-",
+  "srs": "CONTROL RUN: nothing changed, the suite must be green",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 263.92s (0:04:23)",
+  "failed": []
+ },
+ {
+  "id": "C01",
+  "file": "contracts/config.py",
+  "req": "SYS-01, CC-03",
+  "srs": "40 floors",
+  "exit": 1,
+  "survived": false,
+  "summary": "2 failed, 669 passed, 1 skipped, 2 warnings in 261.20s (0:04:21)",
+  "failed": [
+   "tests/contract/test_control_center.py::test_CC_03_FRT_01_D_54_invalid_requests_rejected[destination_41]",
+   "tests/engine/test_requirements.py::test_SYS_01_forty_floors_and_five_separately_identified_cabins"
+  ]
+ },
+ {
+  "id": "C02",
+  "file": "contracts/config.py",
+  "req": "SYS-01, SYS-03",
+  "srs": "floors start at 1",
+  "exit": 1,
+  "survived": false,
+  "summary": "32 failed, 637 passed, 1 skipped, 2 warnings, 2 errors in 252.04s (0:04:12)",
+  "failed": [
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08a_SEN_05_passenger_who_stays_on_blocks_the_mission_until_they_leave",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08b_D_52_loading_never_confirmed_holds_the_car_at_the_pickup",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08c_D_52_loading_confirmed_too_early_is_ignored",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08d_FRT_03_measured_freight_over_the_rated_load_blocks_the_leg",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08e_FRT_04_cancelled_while_draining_keeps_the_passenger_trip",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08f_D_52_confirmation_for_another_mission_is_ignored",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08g_FRT_02_dispatch_putting_the_pickup_before_a_passenger_stop_is_refused",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08h_D_52_last_passenger_leaves_at_the_freight_pickup_itself",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_10a_MOVE_03_full_height_run[40-1-UP]",
+   "tests/cabin/test_cabin_rules.py::test_D_16_duplicate_or_incomplete_stops_are_invalid",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[28]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases",
+   "tests/cabin/test_system_missions_ops.py::test_SY_23_FRT_02_medical_and_freight_at_the_same_time",
+   "tests/cabin/test_system_missions_ops.py::test_SY_25a_FRT_04_freight_car_breaks_down_with_the_load_on_board",
+   "tests/cabin/test_system_missions_ops.py::test_SY_25b_FRT_04_freight_resumes_after_authorised_recovery",
+   "tests/cabin/test_system_scenarios.py::test_SY_04_SEN_04_crowd_bigger_than_one_car_at_the_lobby",
+   "tests/cabin/test_system_scenarios.py::test_SY_05_SAF_03_EMG_03_breakdown_with_a_passenger_inside_and_a_call_assigned",
+   "tests/cabin/test_system_scenarios.py::test_SY_09a_FRT_02_freight_prefers_the_goods_car",
+   "tests/cabin/test_system_scenarios.py::test_SY_15_SYS_03_invalid_hall_buttons_are_rejected_with_a_reason",
+   "tests/contract/test_cabin.py::test_AT_04_freight_timeline_with_drain_and_exclusive_leg",
+   "tests/contract/test_cabin.py::test_FRT_04_failed_loading_ends_the_mission",
+   "tests/contract/test_cabin.py::test_SEN_05_SEN_06_low_load_with_a_passenger_blocks_the_handoff",
+   "tests/contract/test_dispatch.py::test_DC_01_SYS_03_invalid_hall_calls_rejected_with_reason",
+   "tests/contract/test_dispatch.py::test_EMG_03_faulted_car_releases_calls_with_original_age",
+   "tests/contract/test_fakes.py::test_SYS_03_invalid_hall_calls_are_rejected_with_reason",
+   "tests/control_center/test_api.py::test_UI_02_D_18_impossible_hall_call_is_refused_at_once[body2-TERMINAL_DIRECTION]",
+   "tests/dispatch/test_lifecycle.py::test_EMG_03_fault_release_is_applied_when_delayed_acceptance_is_reconciled[accepted_report]",
+   "tests/dispatch/test_lifecycle.py::test_EMG_03_fault_release_is_applied_when_delayed_acceptance_is_reconciled[delayed_ack]",
+   "tests/dispatch/test_lifecycle.py::test_REQ_04_late_ack_from_rejected_command_cannot_steal_new_reservation",
+   "tests/engine/test_passengers.py::test_SEN_04_D_56_passenger_over_max_load_waits_and_presses_again",
+   "tests/engine/test_requirements.py::test_LOG_03_the_run_records_every_metric_listed",
+   "tests/engine/test_requirements.py::test_SYS_01_forty_floors_and_five_separately_identified_cabins"
+  ]
+ },
+ {
+  "id": "C03",
+  "file": "contracts/config.py",
+  "req": "SYS-01, SYS-03",
+  "srs": "floors end at 40",
+  "exit": 1,
+  "survived": false,
+  "summary": "10 failed, 661 passed, 1 skipped, 2 warnings in 255.81s (0:04:15)",
+  "failed": [
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05d_SYS_03_buttons_outside_the_building_are_rejected[41]",
+   "tests/cabin/test_cabin_rules.py::test_SYS_03_floor_out_of_range[stops0]",
+   "tests/cabin/test_system_missions_ops.py::test_SY_21_MED_02_medical_goes_to_the_lowest_eta_during_traffic",
+   "tests/cabin/test_system_scenarios.py::test_SY_15_SYS_03_invalid_hall_buttons_are_rejected_with_a_reason",
+   "tests/contract/test_dispatch.py::test_DC_01_SYS_03_invalid_hall_calls_rejected_with_reason",
+   "tests/contract/test_fakes.py::test_SYS_03_invalid_hall_calls_are_rejected_with_reason",
+   "tests/control_center/test_api.py::test_UI_02_D_18_impossible_hall_call_is_refused_at_once[body3-TERMINAL_DIRECTION]",
+   "tests/engine/test_passengers.py::test_D_56_invalid_trip_is_dropped_without_a_hall_call",
+   "tests/engine/test_requirements.py::test_SYS_01_forty_floors_and_five_separately_identified_cabins",
+   "tests/engine/test_requirements.py::test_UI_03_destinations_show_pending_then_served"
+  ]
+ },
+ {
+  "id": "C04",
+  "file": "contracts/config.py",
+  "req": "2.4, eq. (1)",
+  "srs": "2 s per floor",
+  "exit": 1,
+  "survived": false,
+  "summary": "73 failed, 596 passed, 1 skipped, 2 warnings, 2 errors in 267.75s (0:04:27)",
+  "failed": [
+   "tests/cabin/test_cabin_behaviour.py::test_MED_05_medical_leg_from_an_empty_idle_car",
+   "tests/cabin/test_cabin_behaviour.py::test_Q3_sensor_fault_stops_the_car_and_clearing_resumes_it",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_01a_CB_02_full_car_passes_new_calls_but_keeps_dropping_off",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_01b_SEN_03_CB_05_last_boarder_overloads_the_car",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_02c_D_51_close_button_shortens_the_stop",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_03_EMG_02_EMG_04_trapped_between_floors_full_story",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_04a_SEN_02_position_sensor_glitch_mid_trip",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_04c_SEN_02_two_faults_need_both_cleared",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05a_CB_03_passenger_changes_destination",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05e_MOVE_06_destination_pressed_too_late_for_the_next_floor",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05f_MOVE_06_destination_exactly_one_floor_ahead_is_served_on_the_way",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_06_REQ_05_three_passengers_and_a_hall_call_share_one_stop",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_07a_D_24_fire_while_doors_open_still_delivers_the_passenger",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08a_SEN_05_passenger_who_stays_on_blocks_the_mission_until_they_leave",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08b_D_52_loading_never_confirmed_holds_the_car_at_the_pickup",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08c_D_52_loading_confirmed_too_early_is_ignored",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08d_FRT_03_measured_freight_over_the_rated_load_blocks_the_leg",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08e_FRT_04_cancelled_while_draining_keeps_the_passenger_trip",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08f_D_52_confirmation_for_another_mission_is_ignored",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08g_FRT_02_dispatch_putting_the_pickup_before_a_passenger_stop_is_refused",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08h_D_52_last_passenger_leaves_at_the_freight_pickup_itself",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_09d_D_55_dispatch_withdraws_the_only_call_while_moving",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_10a_MOVE_03_full_height_run[1-40-DOWN]",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_10a_MOVE_03_full_height_run[40-1-UP]",
+   "tests/cabin/test_cabin_rules.py::test_MOVE_03_continuous_position",
+   "tests/contract/test_cabin.py::test_AT_01_cabin_timeline",
+   "tests/contract/test_cabin.py::test_AT_04_freight_timeline_with_drain_and_exclusive_leg",
+   "tests/contract/test_cabin.py::test_CB_03_CB_04_REQ_05_destination_committed_and_separate_events",
+   "tests/contract/test_cabin.py::test_DOOR_03_open_button_restarts_the_open_period",
+   "tests/contract/test_cabin.py::test_DOOR_04_D_04_obstruction_while_closing_reopens",
+   "tests/contract/test_cabin.py::test_DOOR_05_open_button_ignored_while_moving",
+   "tests/contract/test_cabin.py::test_D_03_door_cycle_inside_the_6s_dwell",
+   "tests/contract/test_cabin.py::test_D_24_fire_finishes_the_leg_and_refuses_new_pickups",
+   "tests/contract/test_cabin.py::test_EMG_02_SAF_03_serious_fault_between_floors",
+   "tests/contract/test_cabin.py::test_F4_snapshot_shape",
+   "tests/contract/test_cabin.py::test_MOVE_03_position_is_continuous",
+   "tests/contract/test_cabin.py::test_MOVE_06_insertion_exactly_one_floor_ahead_accepted",
+   "tests/contract/test_cabin.py::test_MOVE_06_late_insertion_under_one_floor_rejected",
+   "tests/contract/test_cabin.py::test_SIM_04_obstruction_beats_door_close_at_the_same_instant",
+   "tests/contract/test_contracts.py::test_AT_01_config_reproduces_oracle",
+   "tests/contract/test_contracts.py::test_AT_02_config_reproduces_oracle",
+   "tests/contract/test_contracts.py::test_AT_03_config_reproduces_medical_etas",
+   "tests/contract/test_contracts.py::test_AT_04_config_reproduces_freight_timeline",
+   "tests/contract/test_dispatch.py::test_AT_01_proposes_to_P1_at_once_and_pickup_at_8s",
+   "tests/contract/test_dispatch.py::test_AT_02_groups_29_then_27_without_waiting",
+   "tests/contract/test_dispatch.py::test_AT_03_medical_picks_P2_by_eta_and_reports_every_car",
+   "tests/contract/test_dispatch.py::test_AT_04_freight_waits_for_onboard_drop_then_direct_leg",
+   "tests/contract/test_dispatch.py::test_TC_DELAY_01_cap_measured_against_the_fixed_reference",
+   "tests/contract/test_fakes.py::test_AT_01_timeline_with_all_fakes",
+   "tests/contract/test_fakes.py::test_AT_03_mission_flow_with_fakes",
+   "tests/contract/test_fakes.py::test_SIM_05_call_stays_pending_while_the_only_car_is_busy",
+   "tests/dispatch/test_integration.py::test_AT_01_real_dispatch_preserves_end_to_end_passenger_timeline",
+   "tests/dispatch/test_integration.py::test_AT_02_real_dispatch_groups_pickups_with_virtual_passengers",
+   "tests/dispatch/test_integration.py::test_AT_03_real_dispatch_explains_fleetwide_medical_selection",
+   "tests/dispatch/test_integration.py::test_AT_04_real_dispatch_preserves_drain_and_freight_timeline",
+   "tests/dispatch/test_integration.py::test_AT_05_lost_ack_reconciles_and_never_duplicates_actual_ownership",
+   "tests/dispatch/test_missions.py::test_MED_01_eta_uses_current_position_of_a_recent_motion_sample",
+   "tests/dispatch/test_missions.py::test_MED_01_full_car_remains_eligible_after_onboard_drain",
+   "tests/dispatch/test_missions.py::test_MED_01_same_floor_drops_share_dwell_and_hall_pickups_are_removed",
+   "tests/dispatch/test_planning.py::test_DC_02_residual_dwell_is_an_absolute_departure_deadline",
+   "tests/dispatch/test_planning.py::test_DC_04_eta_charges_one_dwell_for_coincident_physical_stops",
+   "tests/dispatch/test_planning.py::test_DC_04_fixed_reference_delay_cap_is_inclusive[4.0-True]",
+   "tests/dispatch/test_planning.py::test_TH_06_first_idle_and_sweep_have_distinct_assignment_rules",
+   "tests/engine/test_app.py::test_AT_01_headless_prints_the_oracle_times",
+   "tests/engine/test_engine.py::test_AT_01_engine_with_virtual_passengers_and_fakes",
+   "tests/engine/test_engine.py::test_AT_04_completes_with_fakes",
+   "tests/engine/test_metrics.py::test_D_63_eta_model_matches_the_srs_examples",
+   "tests/engine/test_metrics.py::test_D_63_one_dwell_per_floor_and_a_running_door_counts_once",
+   "tests/engine/test_passengers.py::test_D_56_riders_already_on_board_exit_at_their_floor",
+   "tests/engine/test_passengers.py::test_D_56_two_passengers_same_call_board_together",
+   "tests/engine/test_requirements.py::test_LOG_03_the_run_records_every_metric_listed",
+   "tests/engine/test_requirements.py::test_UI_05_console_shows_session_state_time_ownership_and_route_versions",
+   "tests/engine/test_wear.py::test_D_77_a_starting_value_and_the_six_monthly_reset"
+  ]
+ },
+ {
+  "id": "C05",
+  "file": "contracts/config.py",
+  "req": "2.4, eq. (2)",
+  "srs": "6 s dwell at each served stop",
+  "exit": 1,
+  "survived": false,
+  "summary": "28 failed, 643 passed, 1 skipped, 2 warnings in 259.93s (0:04:19)",
+  "failed": [
+   "tests/cabin/test_cabin_rules.py::test_D_03_normal_cycle_lasts_one_dwell",
+   "tests/contract/test_contracts.py::test_AT_01_config_reproduces_oracle",
+   "tests/contract/test_contracts.py::test_AT_02_config_reproduces_oracle",
+   "tests/contract/test_contracts.py::test_AT_03_config_reproduces_medical_etas",
+   "tests/contract/test_contracts.py::test_AT_04_config_reproduces_freight_timeline",
+   "tests/contract/test_contracts.py::test_D_03_door_cycle_equals_dwell",
+   "tests/contract/test_dispatch.py::test_AT_02_groups_29_then_27_without_waiting",
+   "tests/contract/test_dispatch.py::test_AT_03_medical_picks_P2_by_eta_and_reports_every_car",
+   "tests/contract/test_dispatch.py::test_AT_04_freight_waits_for_onboard_drop_then_direct_leg",
+   "tests/contract/test_dispatch.py::test_TC_DELAY_01_cap_measured_against_the_fixed_reference",
+   "tests/contract/test_fakes.py::test_AT_01_timeline_with_all_fakes",
+   "tests/contract/test_fakes.py::test_AT_03_mission_flow_with_fakes",
+   "tests/contract/test_fakes.py::test_SIM_05_call_stays_pending_while_the_only_car_is_busy",
+   "tests/dispatch/test_integration.py::test_AT_01_real_dispatch_preserves_end_to_end_passenger_timeline",
+   "tests/dispatch/test_integration.py::test_AT_02_real_dispatch_groups_pickups_with_virtual_passengers",
+   "tests/dispatch/test_integration.py::test_AT_03_real_dispatch_explains_fleetwide_medical_selection",
+   "tests/dispatch/test_integration.py::test_AT_04_real_dispatch_preserves_drain_and_freight_timeline",
+   "tests/dispatch/test_missions.py::test_MED_01_eta_uses_current_position_of_a_recent_motion_sample",
+   "tests/dispatch/test_missions.py::test_MED_01_full_car_remains_eligible_after_onboard_drain",
+   "tests/dispatch/test_missions.py::test_MED_01_same_floor_drops_share_dwell_and_hall_pickups_are_removed",
+   "tests/dispatch/test_planning.py::test_DC_04_eta_charges_one_dwell_for_coincident_physical_stops",
+   "tests/dispatch/test_planning.py::test_DC_04_fixed_reference_delay_cap_is_inclusive[4.0-True]",
+   "tests/engine/test_app.py::test_AT_01_headless_prints_the_oracle_times",
+   "tests/engine/test_demo.py::test_recorded_decisions_match_the_srs_oracles",
+   "tests/engine/test_engine.py::test_AT_01_engine_with_virtual_passengers_and_fakes",
+   "tests/engine/test_engine.py::test_AT_04_completes_with_fakes",
+   "tests/engine/test_metrics.py::test_D_63_eta_model_matches_the_srs_examples",
+   "tests/engine/test_metrics.py::test_D_63_one_dwell_per_floor_and_a_running_door_counts_once"
+  ]
+ },
+ {
+  "id": "C06",
+  "file": "contracts/config.py",
+  "req": "D-03",
+  "srs": "1 + 4 + 1 = 6 s door cycle",
+  "exit": 1,
+  "survived": false,
+  "summary": "41 failed, 628 passed, 1 skipped, 2 warnings, 2 errors in 260.99s (0:04:20)",
+  "failed": [
+   "tests/cabin/test_cabin_behaviour.py::test_DOOR_01_obstructed_state_is_reported",
+   "tests/cabin/test_cabin_behaviour.py::test_MED_05_medical_leg_from_an_empty_idle_car",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_01a_CB_02_full_car_passes_new_calls_but_keeps_dropping_off",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_01b_SEN_03_CB_05_last_boarder_overloads_the_car",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_02a_DOOR_04_door_held_by_repeated_obstruction",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_02b_DOOR_04_obstruction_while_opening_or_open_changes_nothing",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_02c_D_51_close_button_shortens_the_stop",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_02e_D_51_open_button_in_an_idle_car_opens_without_moving",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05a_CB_03_passenger_changes_destination",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05b_CB_03_same_button_twice_is_one_destination",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05c_DOOR_03_pressing_the_current_floor_does_not_start_a_trip",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05d_SYS_03_buttons_outside_the_building_are_rejected[-3]",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05d_SYS_03_buttons_outside_the_building_are_rejected[0]",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05d_SYS_03_buttons_outside_the_building_are_rejected[41]",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05e_MOVE_06_destination_pressed_too_late_for_the_next_floor",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05f_MOVE_06_destination_exactly_one_floor_ahead_is_served_on_the_way",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_06_REQ_05_three_passengers_and_a_hall_call_share_one_stop",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_07a_D_24_fire_while_doors_open_still_delivers_the_passenger",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08a_SEN_05_passenger_who_stays_on_blocks_the_mission_until_they_leave",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08b_D_52_loading_never_confirmed_holds_the_car_at_the_pickup",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08c_D_52_loading_confirmed_too_early_is_ignored",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08d_FRT_03_measured_freight_over_the_rated_load_blocks_the_leg",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08f_D_52_confirmation_for_another_mission_is_ignored",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08h_D_52_last_passenger_leaves_at_the_freight_pickup_itself",
+   "tests/cabin/test_cabin_rules.py::test_D_03_normal_cycle_lasts_one_dwell",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases",
+   "tests/contract/test_cabin.py::test_AT_01_cabin_timeline",
+   "tests/contract/test_cabin.py::test_AT_04_freight_timeline_with_drain_and_exclusive_leg",
+   "tests/contract/test_cabin.py::test_CB_02_SEN_03_full_load_bypasses_new_pickups[900kg]",
+   "tests/contract/test_cabin.py::test_CB_03_CB_04_REQ_05_destination_committed_and_separate_events",
+   "tests/contract/test_cabin.py::test_DOOR_03_open_button_restarts_the_open_period",
+   "tests/contract/test_cabin.py::test_DOOR_04_D_04_obstruction_while_closing_reopens",
+   "tests/contract/test_cabin.py::test_DOOR_05_open_button_ignored_while_moving",
+   "tests/contract/test_cabin.py::test_D_03_door_cycle_inside_the_6s_dwell",
+   "tests/contract/test_cabin.py::test_D_24_fire_finishes_the_leg_and_refuses_new_pickups",
+   "tests/contract/test_cabin.py::test_EMG_02_SAF_03_serious_fault_between_floors",
+   "tests/contract/test_cabin.py::test_F4_snapshot_shape",
+   "tests/contract/test_cabin.py::test_SEN_03_SEN_04_CB_05_overload_holds_until_someone_exits[1000kg]",
+   "tests/contract/test_cabin.py::test_SEN_03_SEN_04_CB_05_overload_holds_until_someone_exits[1001kg]",
+   "tests/contract/test_cabin.py::test_SIM_04_obstruction_beats_door_close_at_the_same_instant",
+   "tests/contract/test_contracts.py::test_D_03_door_cycle_equals_dwell"
+  ]
+ },
+ {
+  "id": "C07",
+  "file": "contracts/config.py",
+  "req": "DOOR-03, D-03",
+  "srs": "1 + 4 + 1 = 6 s door cycle",
+  "exit": 1,
+  "survived": false,
+  "summary": "29 failed, 642 passed, 1 skipped, 2 warnings in 245.44s (0:04:05)",
+  "failed": [
+   "tests/cabin/test_cabin_behaviour.py::test_DOOR_01_obstructed_state_is_reported",
+   "tests/cabin/test_cabin_behaviour.py::test_MED_05_medical_leg_from_an_empty_idle_car",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_01a_CB_02_full_car_passes_new_calls_but_keeps_dropping_off",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_02a_DOOR_04_door_held_by_repeated_obstruction",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_02b_DOOR_04_obstruction_while_opening_or_open_changes_nothing",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_02d_DOOR_03_open_button_held_down_keeps_the_door_open",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_02e_D_51_open_button_in_an_idle_car_opens_without_moving",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05a_CB_03_passenger_changes_destination",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05c_DOOR_03_pressing_the_current_floor_does_not_start_a_trip",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05e_MOVE_06_destination_pressed_too_late_for_the_next_floor",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05f_MOVE_06_destination_exactly_one_floor_ahead_is_served_on_the_way",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_06_REQ_05_three_passengers_and_a_hall_call_share_one_stop",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_07a_D_24_fire_while_doors_open_still_delivers_the_passenger",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08a_SEN_05_passenger_who_stays_on_blocks_the_mission_until_they_leave",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08c_D_52_loading_confirmed_too_early_is_ignored",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08h_D_52_last_passenger_leaves_at_the_freight_pickup_itself",
+   "tests/cabin/test_cabin_rules.py::test_D_03_normal_cycle_lasts_one_dwell",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases",
+   "tests/contract/test_cabin.py::test_AT_01_cabin_timeline",
+   "tests/contract/test_cabin.py::test_AT_04_freight_timeline_with_drain_and_exclusive_leg",
+   "tests/contract/test_cabin.py::test_CB_03_CB_04_REQ_05_destination_committed_and_separate_events",
+   "tests/contract/test_cabin.py::test_DOOR_04_D_04_obstruction_while_closing_reopens",
+   "tests/contract/test_cabin.py::test_DOOR_05_open_button_ignored_while_moving",
+   "tests/contract/test_cabin.py::test_D_03_door_cycle_inside_the_6s_dwell",
+   "tests/contract/test_cabin.py::test_D_24_fire_finishes_the_leg_and_refuses_new_pickups",
+   "tests/contract/test_cabin.py::test_EMG_02_SAF_03_serious_fault_between_floors",
+   "tests/contract/test_cabin.py::test_SIM_04_obstruction_beats_door_close_at_the_same_instant",
+   "tests/contract/test_contracts.py::test_D_03_door_cycle_equals_dwell",
+   "tests/contract/test_dispatch.py::test_TC_DELAY_01_cap_measured_against_the_fixed_reference"
+  ]
+ },
+ {
+  "id": "C08",
+  "file": "contracts/config.py",
+  "req": "MOVE-06",
+  "srs": "one-floor insertion cutoff",
+  "exit": 1,
+  "survived": false,
+  "summary": "3 failed, 668 passed, 1 skipped, 2 warnings in 259.26s (0:04:19)",
+  "failed": [
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05e_MOVE_06_destination_pressed_too_late_for_the_next_floor",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases",
+   "tests/dispatch/test_lifecycle.py::test_MOVE_06_ack_does_not_fabricate_current_position_before_accepted_telemetry"
+  ]
+ },
+ {
+  "id": "C09",
+  "file": "contracts/config.py",
+  "req": "MOVE-06",
+  "srs": "one-floor insertion cutoff",
+  "exit": 1,
+  "survived": false,
+  "summary": "10 failed, 659 passed, 1 skipped, 2 warnings, 2 errors in 256.58s (0:04:16)",
+  "failed": [
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05f_MOVE_06_destination_exactly_one_floor_ahead_is_served_on_the_way",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_09d_D_55_dispatch_withdraws_the_only_call_while_moving",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_10b_MOVE_06_insertion_cutoff_while_moving_down[1.2-floor]",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_10b_MOVE_06_insertion_cutoff_while_moving_down[exactly-1-floor]",
+   "tests/cabin/test_cabin_rules.py::test_MOVE_05_MOVE_06_first_stop_checks[26.0-27-True-None]",
+   "tests/cabin/test_cabin_rules.py::test_MOVE_06_cutoff_mirrors_for_down",
+   "tests/contract/test_cabin.py::test_MOVE_06_insertion_exactly_one_floor_ahead_accepted",
+   "tests/contract/test_dispatch.py::test_AT_02_groups_29_then_27_without_waiting",
+   "tests/contract/test_dispatch.py::test_MOVE_06_insertion_exactly_one_floor_ahead_allowed",
+   "tests/dispatch/test_integration.py::test_AT_02_real_dispatch_groups_pickups_with_virtual_passengers"
+  ]
+ },
+ {
+  "id": "C10",
+  "file": "contracts/config.py",
+  "req": "CB-02, SEN-03",
+  "srs": "FULL_LOAD = 900 kg",
+  "exit": 1,
+  "survived": false,
+  "summary": "5 failed, 666 passed, 1 skipped, 2 warnings in 257.68s (0:04:17)",
+  "failed": [
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_01a_CB_02_full_car_passes_new_calls_but_keeps_dropping_off",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases",
+   "tests/contract/test_cabin.py::test_CB_02_SEN_03_full_load_bypasses_new_pickups[900kg]",
+   "tests/contract/test_dispatch.py::test_DC_06_call_older_than_age_limit_goes_first",
+   "tests/dispatch/test_planning.py::test_DC_02_ordinary_safety_exclusions[changes2-FULL_LOAD]"
+  ]
+ },
+ {
+  "id": "C11",
+  "file": "contracts/config.py",
+  "req": "CB-02, SEN-03",
+  "srs": "FULL_LOAD = 900 kg",
+  "exit": 1,
+  "survived": false,
+  "summary": "1 failed, 670 passed, 1 skipped, 2 warnings in 260.29s (0:04:20)",
+  "failed": [
+   "tests/contract/test_cabin.py::test_CB_02_SEN_03_full_load_bypasses_new_pickups[899kg]"
+  ]
+ },
+ {
+  "id": "C12",
+  "file": "contracts/config.py",
+  "req": "CB-02, SEN-03",
+  "srs": "MAX_LOAD = 1000 kg",
+  "exit": 1,
+  "survived": false,
+  "summary": "5 failed, 666 passed, 1 skipped, 2 warnings in 283.20s (0:04:43)",
+  "failed": [
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_01b_SEN_03_CB_05_last_boarder_overloads_the_car",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases",
+   "tests/cabin/test_system_scenarios.py::test_SY_04_SEN_04_crowd_bigger_than_one_car_at_the_lobby",
+   "tests/contract/test_cabin.py::test_SEN_03_SEN_04_CB_05_overload_holds_until_someone_exits[1001kg]",
+   "tests/contract/test_control_center.py::test_CC_03_FRT_01_D_54_invalid_requests_rejected[1001kg]"
+  ]
+ },
+ {
+  "id": "C13",
+  "file": "contracts/config.py",
+  "req": "CB-02, SEN-03",
+  "srs": "MAX_LOAD = 1000 kg",
+  "exit": 1,
+  "survived": false,
+  "summary": "4 failed, 667 passed, 1 skipped, 2 warnings in 223.09s (0:03:43)",
+  "failed": [
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_01b_SEN_03_CB_05_last_boarder_overloads_the_car",
+   "tests/contract/test_cabin.py::test_SEN_03_SEN_04_CB_05_overload_holds_until_someone_exits[1000kg]",
+   "tests/contract/test_control_center.py::test_D_54_freight_at_exactly_max_load_is_valid",
+   "tests/engine/test_demo.py::test_recorded_decisions_match_the_srs_oracles"
+  ]
+ },
+ {
+  "id": "C14",
+  "file": "contracts/config.py",
+  "req": "D-07",
+  "srs": "75 kg per passenger",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 222.50s (0:03:42)",
+  "failed": []
+ },
+ {
+  "id": "C15",
+  "file": "contracts/config.py",
+  "req": "DC-03",
+  "srs": "R = 3 floors",
+  "exit": 1,
+  "survived": false,
+  "summary": "2 failed, 669 passed, 1 skipped, 2 warnings in 275.97s (0:04:35)",
+  "failed": [
+   "tests/contract/test_dispatch.py::test_DC_03_grouping_bounds_R_and_W[R_plus_1]",
+   "tests/optimization/test_search.py::test_OPT_05_a_tie_keeps_the_reference"
+  ]
+ },
+ {
+  "id": "C16",
+  "file": "contracts/config.py",
+  "req": "DC-03",
+  "srs": "W = 5 s",
+  "exit": 1,
+  "survived": false,
+  "summary": "2 failed, 669 passed, 1 skipped, 2 warnings in 274.39s (0:04:34)",
+  "failed": [
+   "tests/contract/test_dispatch.py::test_DC_03_grouping_bounds_R_and_W[W_plus_1]",
+   "tests/optimization/test_search.py::test_OPT_05_a_tie_keeps_the_reference"
+  ]
+ },
+ {
+  "id": "C17",
+  "file": "contracts/config.py",
+  "req": "DC-04, NFR-02",
+  "srs": "DELAY_CAP = 10 s",
+  "exit": 1,
+  "survived": false,
+  "summary": "4 failed, 667 passed, 1 skipped, 2 warnings in 280.38s (0:04:40)",
+  "failed": [
+   "tests/contract/test_dispatch.py::test_TC_DELAY_01_cap_measured_against_the_fixed_reference",
+   "tests/dispatch/test_planning.py::test_DC_04_fixed_reference_delay_cap_is_inclusive[4.0-True]",
+   "tests/dispatch/test_planning.py::test_DC_04_fixed_reference_delay_cap_is_inclusive[4.001-False]",
+   "tests/engine/test_requirements.py::test_NFR_02_inserted_stops_never_break_a_reference_eta_by_more_than_the_cap"
+  ]
+ },
+ {
+  "id": "C18",
+  "file": "contracts/config.py",
+  "req": "DC-04, NFR-02",
+  "srs": "DELAY_CAP = 10 s",
+  "exit": 1,
+  "survived": false,
+  "summary": "2 failed, 669 passed, 1 skipped, 2 warnings in 221.42s (0:03:41)",
+  "failed": [
+   "tests/dispatch/test_planning.py::test_DC_04_fixed_reference_delay_cap_is_inclusive[4.0-True]",
+   "tests/engine/test_requirements.py::test_NFR_02_inserted_stops_never_break_a_reference_eta_by_more_than_the_cap"
+  ]
+ },
+ {
+  "id": "C19",
+  "file": "contracts/config.py",
+  "req": "DC-06, NFR-03",
+  "srs": "AGE_LIMIT = 60 s",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 270.44s (0:04:30)",
+  "failed": []
+ },
+ {
+  "id": "C20",
+  "file": "contracts/config.py",
+  "req": "DC-06, NFR-03",
+  "srs": "AGE_LIMIT = 60 s",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 278.71s (0:04:38)",
+  "failed": []
+ },
+ {
+  "id": "C21",
+  "file": "contracts/config.py",
+  "req": "REQ-04, D-10",
+  "srs": "proposal expires after 2 s",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 279.71s (0:04:39)",
+  "failed": []
+ },
+ {
+  "id": "C22",
+  "file": "contracts/config.py",
+  "req": "REQ-04, D-10",
+  "srs": "proposal expires after 2 s",
+  "exit": 1,
+  "survived": false,
+  "summary": "1 failed, 670 passed, 1 skipped, 2 warnings in 218.95s (0:03:38)",
+  "failed": [
+   "tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases"
+  ]
+ },
+ {
+  "id": "C23",
+  "file": "contracts/config.py",
+  "req": "SEN-01, D-11",
+  "srs": "heartbeat every 1 s",
+  "exit": 1,
+  "survived": false,
+  "summary": "3 failed, 668 passed, 1 skipped, 2 warnings in 139.25s (0:02:19)",
+  "failed": [
+   "tests/contract/test_cabin.py::test_D_08_D_11_telemetry_on_start_heartbeat_and_loss",
+   "tests/contract/test_cabin.py::test_MOVE_03_position_is_continuous",
+   "tests/contract/test_fakes.py::test_D_11_heartbeat_and_stale_telemetry"
+  ]
+ },
+ {
+  "id": "C24",
+  "file": "contracts/config.py",
+  "req": "DC-02, D-11",
+  "srs": "stale after 3 s",
+  "exit": 1,
+  "survived": false,
+  "summary": "1 failed, 670 passed, 1 skipped, 2 warnings in 308.34s (0:05:08)",
+  "failed": [
+   "tests/contract/test_fakes.py::test_D_11_heartbeat_and_stale_telemetry"
+  ]
+ },
+ {
+  "id": "C25",
+  "file": "contracts/config.py",
+  "req": "DC-02, D-11",
+  "srs": "stale after 3 s",
+  "exit": 1,
+  "survived": false,
+  "summary": "3 failed, 668 passed, 1 skipped, 2 warnings in 260.00s (0:04:19)",
+  "failed": [
+   "tests/cabin/test_system_scenarios.py::test_SY_16a_D_11_car_that_stops_reporting_gets_no_new_calls",
+   "tests/contract/test_dispatch.py::test_DC_02_ineligible_cars_get_nothing",
+   "tests/contract/test_fakes.py::test_D_11_heartbeat_and_stale_telemetry"
+  ]
+ },
+ {
+  "id": "C26",
+  "file": "contracts/config.py",
+  "req": "D-06",
+  "srs": "no delivery delay",
+  "exit": 1,
+  "survived": false,
+  "summary": "99 failed, 570 passed, 1 skipped, 2 warnings, 2 errors in 314.39s (0:05:14)",
+  "failed": [
+   "tests/cabin/test_cabin_behaviour.py::test_DOOR_01_obstructed_state_is_reported",
+   "tests/cabin/test_cabin_behaviour.py::test_MED_05_medical_leg_from_an_empty_idle_car",
+   "tests/cabin/test_cabin_behaviour.py::test_Q3_sensor_fault_stops_the_car_and_clearing_resumes_it",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_01a_CB_02_full_car_passes_new_calls_but_keeps_dropping_off",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_01b_SEN_03_CB_05_last_boarder_overloads_the_car",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_02a_DOOR_04_door_held_by_repeated_obstruction",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_02b_DOOR_04_obstruction_while_opening_or_open_changes_nothing",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_02c_D_51_close_button_shortens_the_stop",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_02d_DOOR_03_open_button_held_down_keeps_the_door_open",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_02e_D_51_open_button_in_an_idle_car_opens_without_moving",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_03_EMG_02_EMG_04_trapped_between_floors_full_story",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_04a_SEN_02_position_sensor_glitch_mid_trip",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_04b_D_11_heartbeat_lost_for_5_seconds",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_04c_SEN_02_two_faults_need_both_cleared",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05a_CB_03_passenger_changes_destination",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05b_CB_03_same_button_twice_is_one_destination",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05c_DOOR_03_pressing_the_current_floor_does_not_start_a_trip",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05e_MOVE_06_destination_pressed_too_late_for_the_next_floor",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_05f_MOVE_06_destination_exactly_one_floor_ahead_is_served_on_the_way",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_06_REQ_05_three_passengers_and_a_hall_call_share_one_stop",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_07a_D_24_fire_while_doors_open_still_delivers_the_passenger",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_07b_D_24_service_resumes_when_the_fire_alarm_ends",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08a_SEN_05_passenger_who_stays_on_blocks_the_mission_until_they_leave",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08c_D_52_loading_confirmed_too_early_is_ignored",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08d_FRT_03_measured_freight_over_the_rated_load_blocks_the_leg",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08e_FRT_04_cancelled_while_draining_keeps_the_passenger_trip",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08f_D_52_confirmation_for_another_mission_is_ignored",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08g_FRT_02_dispatch_putting_the_pickup_before_a_passenger_stop_is_refused",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08h_D_52_last_passenger_leaves_at_the_freight_pickup_itself",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_09c_D_17_query_after_a_refusal",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_09d_D_55_dispatch_withdraws_the_only_call_while_moving",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_10a_MOVE_03_full_height_run[1-40-DOWN]",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_10a_MOVE_03_full_height_run[40-1-UP]",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_10b_MOVE_06_insertion_cutoff_while_moving_down[0.2-floor]",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_10b_MOVE_06_insertion_cutoff_while_moving_down[1.2-floor]",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_10b_MOVE_06_insertion_cutoff_while_moving_down[exactly-1-floor]",
+   "tests/cabin/test_system_scenarios.py::test_SY_05b_EMG_03_reassigned_call_keeps_its_original_age",
+   "tests/contract/test_bus.py::test_D_08_start_sends_start_timer_to_every_module",
+   "tests/contract/test_bus.py::test_D_15_bus_stamps_msg_id_and_deliver_at",
+   "tests/contract/test_bus.py::test_F4_module_must_leave_msg_id_empty",
+   "tests/contract/test_bus.py::test_F4_module_must_use_now_as_t_sim",
+   "tests/contract/test_bus.py::test_F8_module_output_is_routed_and_delivered",
+   "tests/contract/test_bus.py::test_F8_timer_is_delivered_back_at_deliver_at",
+   "tests/contract/test_bus.py::test_SIM_04_equal_priority_keeps_insertion_order",
+   "tests/contract/test_bus.py::test_SIM_04_same_time_runs_safety_physical_control_input",
+   "tests/contract/test_cabin.py::test_AT_01_cabin_timeline",
+   "tests/contract/test_cabin.py::test_AT_04_freight_timeline_with_drain_and_exclusive_leg",
+   "tests/contract/test_cabin.py::test_CB_02_SEN_03_full_load_bypasses_new_pickups[899kg]",
+   "tests/contract/test_cabin.py::test_CB_02_SEN_03_full_load_bypasses_new_pickups[900kg]",
+   "tests/contract/test_cabin.py::test_CB_03_CB_04_REQ_05_destination_committed_and_separate_events",
+   "tests/contract/test_cabin.py::test_DOOR_03_open_button_restarts_the_open_period",
+   "tests/contract/test_cabin.py::test_DOOR_04_D_04_obstruction_while_closing_reopens",
+   "tests/contract/test_cabin.py::test_DOOR_05_open_button_ignored_while_moving",
+   "tests/contract/test_cabin.py::test_D_03_door_cycle_inside_the_6s_dwell",
+   "tests/contract/test_cabin.py::test_D_08_D_11_telemetry_on_start_heartbeat_and_loss",
+   "tests/contract/test_cabin.py::test_D_17_version_query_reports_what_happened",
+   "tests/contract/test_cabin.py::test_D_24_fire_finishes_the_leg_and_refuses_new_pickups",
+   "tests/contract/test_cabin.py::test_FRT_04_failed_loading_ends_the_mission",
+   "tests/contract/test_cabin.py::test_MOVE_03_position_is_continuous",
+   "tests/contract/test_cabin.py::test_MOVE_06_insertion_exactly_one_floor_ahead_accepted",
+   "tests/contract/test_cabin.py::test_SIM_04_obstruction_beats_door_close_at_the_same_instant",
+   "tests/contract/test_cabin.py::test_SYS_02_MOVE_01_initial_telemetry",
+   "tests/contract/test_control_center.py::test_HY_02_status_and_candidates_are_tracked",
+   "tests/contract/test_control_center.py::test_HY_03_module_alert_is_shown_and_can_be_acknowledged",
+   "tests/contract/test_control_center.py::test_OPT_06_only_an_approved_known_run_activates",
+   "tests/contract/test_dispatch.py::test_AT_01_proposes_to_P1_at_once_and_pickup_at_8s",
+   "tests/contract/test_dispatch.py::test_AT_02_groups_29_then_27_without_waiting",
+   "tests/contract/test_dispatch.py::test_AT_03_medical_picks_P2_by_eta_and_reports_every_car",
+   "tests/contract/test_dispatch.py::test_AT_04_freight_waits_for_onboard_drop_then_direct_leg",
+   "tests/contract/test_dispatch.py::test_EMG_03_faulted_car_releases_calls_with_original_age",
+   "tests/contract/test_dispatch.py::test_MED_03_selected_car_returns_unpicked_calls_with_original_age",
+   "tests/contract/test_dispatch.py::test_REQ_02_NFR_01_duplicate_returns_same_request_and_keeps_created_at",
+   "tests/contract/test_dispatch.py::test_TC_DELAY_01_cap_measured_against_the_fixed_reference",
+   "tests/contract/test_fakes.py::test_AT_01_timeline_with_all_fakes",
+   "tests/contract/test_fakes.py::test_AT_03_mission_flow_with_fakes",
+   "tests/contract/test_fakes.py::test_D_14_fake_cabin_is_idempotent_by_command_id",
+   "tests/contract/test_fakes.py::test_EMG_04_recovery_needs_fault_cleared_first",
+   "tests/contract/test_fakes.py::test_OPT_06_only_an_approved_policy_reaches_dispatch",
+   "tests/contract/test_fakes.py::test_REQ_02_duplicate_hall_call_returns_existing_request",
+   "tests/contract/test_fakes.py::test_SIM_05_call_stays_pending_while_the_only_car_is_busy",
+   "tests/contract/test_fakes.py::test_SYS_03_invalid_hall_calls_are_rejected_with_reason",
+   "tests/dispatch/test_commitments.py::test_DC_04_reference_begins_at_actual_commitment_after_delayed_proposal",
+   "tests/dispatch/test_integration.py::test_AT_01_real_dispatch_preserves_end_to_end_passenger_timeline",
+   "tests/dispatch/test_integration.py::test_AT_02_real_dispatch_groups_pickups_with_virtual_passengers",
+   "tests/dispatch/test_integration.py::test_AT_03_real_dispatch_explains_fleetwide_medical_selection",
+   "tests/dispatch/test_integration.py::test_AT_04_real_dispatch_preserves_drain_and_freight_timeline",
+   "tests/dispatch/test_integration.py::test_AT_05_lost_ack_reconciles_and_never_duplicates_actual_ownership",
+   "tests/dispatch/test_missions.py::test_D_62_MED_04_mission_released_by_a_faulted_car_goes_to_another_car",
+   "tests/engine/test_app.py::test_AT_01_headless_prints_the_oracle_times",
+   "tests/engine/test_app.py::test_OPT_06_D_68_ui_run_recommend_approve_activate",
+   "tests/engine/test_engine.py::test_AT_01_engine_with_virtual_passengers_and_fakes",
+   "tests/engine/test_engine.py::test_AT_04_completes_with_fakes",
+   "tests/engine/test_engine.py::test_D_57_delay_rule_delivers_later",
+   "tests/engine/test_engine.py::test_SIM_02_pause_freezes_time_and_queues_inputs",
+   "tests/engine/test_passengers.py::test_D_56_riders_already_on_board_exit_at_their_floor",
+   "tests/engine/test_passengers.py::test_D_56_two_passengers_same_call_board_together",
+   "tests/engine/test_passengers.py::test_SEN_04_D_56_passenger_over_max_load_waits_and_presses_again",
+   "tests/engine/test_requirements.py::test_LOG_03_the_run_records_every_metric_listed",
+   "tests/engine/test_wear.py::test_D_78_a_wear_penalty_shifts_calls_to_the_less_worn_car"
+  ]
+ },
+ {
+  "id": "C27",
+  "file": "contracts/config.py",
+  "req": "MED-01, D-20",
+  "srs": "P1-P4 may serve MEDICAL",
+  "exit": 1,
+  "survived": false,
+  "summary": "6 failed, 665 passed, 1 skipped, 2 warnings in 258.11s (0:04:18)",
+  "failed": [
+   "tests/contract/test_control_center.py::test_CC_03_D_20_D_21_approval_lists_capable_cars",
+   "tests/contract/test_dispatch.py::test_AT_03_medical_picks_P2_by_eta_and_reports_every_car",
+   "tests/contract/test_dispatch.py::test_MED_02_nack_from_best_car_moves_to_next_and_keeps_onboard_drop",
+   "tests/contract/test_dispatch.py::test_MED_04_unavailable_then_reevaluated_when_fleet_changes",
+   "tests/contract/test_fakes.py::test_AT_03_mission_flow_with_fakes",
+   "tests/dispatch/test_integration.py::test_AT_03_real_dispatch_explains_fleetwide_medical_selection"
+  ]
+ },
+ {
+  "id": "C28",
+  "file": "contracts/config.py",
+  "req": "MED-01, D-20",
+  "srs": "G1 may not serve MEDICAL",
+  "exit": 1,
+  "survived": false,
+  "summary": "16 failed, 653 passed, 1 skipped, 2 warnings, 2 errors in 257.57s (0:04:17)",
+  "failed": [
+   "tests/cabin/test_system_missions_ops.py::test_SY_21_MED_02_medical_goes_to_the_lowest_eta_during_traffic",
+   "tests/cabin/test_system_missions_ops.py::test_SY_24a_EMG_05_medical_car_breaks_down_on_the_way_the_operator_is_told",
+   "tests/cabin/test_system_scenarios.py::test_SY_07_MED_01_MED_03_medical_emergency_during_busy_traffic",
+   "tests/cabin/test_system_scenarios.py::test_SY_08_MED_04_EMG_05_no_medical_car_then_one_recovers",
+   "tests/contract/test_contracts.py::test_AT_03_config_reproduces_medical_etas",
+   "tests/contract/test_control_center.py::test_CC_03_D_20_D_21_approval_lists_capable_cars",
+   "tests/contract/test_dispatch.py::test_AT_03_medical_picks_P2_by_eta_and_reports_every_car",
+   "tests/contract/test_dispatch.py::test_MED_02_nack_from_best_car_moves_to_next_and_keeps_onboard_drop",
+   "tests/contract/test_dispatch.py::test_MED_04_unavailable_then_reevaluated_when_fleet_changes",
+   "tests/contract/test_fakes.py::test_AT_03_mission_flow_with_fakes",
+   "tests/contract/test_fakes.py::test_MED_04_no_eligible_car_gives_one_unavailable_and_an_alert",
+   "tests/dispatch/test_integration.py::test_AT_03_real_dispatch_explains_fleetwide_medical_selection",
+   "tests/dispatch/test_missions.py::test_D_62_MED_04_mission_released_by_a_faulted_car_goes_to_another_car",
+   "tests/dispatch/test_missions.py::test_D_62_failed_loading_is_not_offered_again",
+   "tests/dispatch/test_missions.py::test_MED_01_capability_config_and_approval_both_restrict_selection",
+   "tests/engine/test_requirements.py::test_LOG_03_the_run_records_every_metric_listed"
+  ]
+ },
+ {
+  "id": "C29",
+  "file": "contracts/config.py",
+  "req": "FRT-01, D-21",
+  "srs": "any configured P-car may carry freight",
+  "exit": 1,
+  "survived": false,
+  "summary": "1 failed, 670 passed, 1 skipped, 2 warnings in 251.18s (0:04:11)",
+  "failed": [
+   "tests/contract/test_control_center.py::test_CC_03_D_20_D_21_approval_lists_capable_cars"
+  ]
+ },
+ {
+  "id": "C30",
+  "file": "contracts/config.py",
+  "req": "4.5, D-21",
+  "srs": "G1 is tried first",
+  "exit": 1,
+  "survived": false,
+  "summary": "5 failed, 666 passed, 1 skipped, 2 warnings in 293.67s (0:04:53)",
+  "failed": [
+   "tests/cabin/test_system_missions_ops.py::test_SY_23_FRT_02_medical_and_freight_at_the_same_time",
+   "tests/cabin/test_system_missions_ops.py::test_SY_25a_FRT_04_freight_car_breaks_down_with_the_load_on_board",
+   "tests/cabin/test_system_missions_ops.py::test_SY_25b_FRT_04_freight_resumes_after_authorised_recovery",
+   "tests/cabin/test_system_scenarios.py::test_SY_09a_FRT_02_freight_prefers_the_goods_car",
+   "tests/contract/test_dispatch.py::test_D_21_freight_prefers_G1_when_it_is_eligible"
+  ]
+ },
+ {
+  "id": "C31",
+  "file": "contracts/config.py",
+  "req": "FRT-01, D-54",
+  "srs": "rated payload 1000 kg",
+  "exit": 1,
+  "survived": false,
+  "summary": "2 failed, 669 passed, 1 skipped, 2 warnings in 254.21s (0:04:14)",
+  "failed": [
+   "tests/cabin/test_system_scenarios.py::test_SY_09b_CC_01_FRT_01_bad_mission_requests_change_nothing[overweight]",
+   "tests/contract/test_control_center.py::test_CC_03_FRT_01_D_54_invalid_requests_rejected[1001kg]"
+  ]
+ },
+ {
+  "id": "C32",
+  "file": "contracts/config.py",
+  "req": "OPT-04, D-32",
+  "srs": "lambda = 0.5",
+  "exit": 1,
+  "survived": false,
+  "summary": "1 failed, 670 passed, 1 skipped, 2 warnings in 292.61s (0:04:52)",
+  "failed": [
+   "tests/optimization/test_evaluator.py::test_eq_6_objective_is_mean_plus_lambda_p95_plus_mu_unserved_fraction"
+  ]
+ },
+ {
+  "id": "C33",
+  "file": "contracts/config.py",
+  "req": "OPT-04, D-32",
+  "srs": "mu = 100 s",
+  "exit": 1,
+  "survived": false,
+  "summary": "1 failed, 670 passed, 1 skipped, 2 warnings in 293.22s (0:04:53)",
+  "failed": [
+   "tests/optimization/test_evaluator.py::test_eq_6_objective_is_mean_plus_lambda_p95_plus_mu_unserved_fraction"
+  ]
+ },
+ {
+  "id": "C34",
+  "file": "contracts/config.py",
+  "req": "OPT-02, D-33",
+  "srs": "R in 1..5",
+  "exit": 1,
+  "survived": false,
+  "summary": "5 failed, 666 passed, 1 skipped, 2 warnings in 287.71s (0:04:47)",
+  "failed": [
+   "tests/contract/test_contracts.py::test_D_33_default_policy_inside_search_domain",
+   "tests/optimization/test_evaluator.py::test_AT_06_compare_writes_the_report_and_the_run_log",
+   "tests/optimization/test_evaluator.py::test_D_65_optimize_returns_a_recommendation_and_reports_progress",
+   "tests/optimization/test_search.py::test_D_33_grid_covers_all_55_pairs_and_skips_rejected",
+   "tests/optimization/test_search.py::test_OPT_02_projection_clamps_and_rounds_to_valid_pairs"
+  ]
+ },
+ {
+  "id": "C35",
+  "file": "contracts/config.py",
+  "req": "OPT-05, D-34",
+  "srs": "held-out traces are separate from the training traces 1-5",
+  "exit": 1,
+  "survived": false,
+  "summary": "1 failed, 670 passed, 1 skipped, 2 warnings in 254.82s (0:04:14)",
+  "failed": [
+   "tests/engine/test_traffic.py::test_D_34_registry_names_and_disjoint_seeds"
+  ]
+ },
+ {
+  "id": "C36",
+  "file": "contracts/config.py",
+  "req": "NFR-04, D-31",
+  "srs": "300 s drain before counting unserved",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 260.33s (0:04:20)",
+  "failed": []
+ },
+ {
+  "id": "C37",
+  "file": "contracts/config.py",
+  "req": "OPT-03, D-35",
+  "srs": "at most 30 evaluations per run",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 264.27s (0:04:24)",
+  "failed": []
+ },
+ {
+  "id": "C38",
+  "file": "contracts/config.py",
+  "req": "OPT-04, D-64",
+  "srs": "one passenger every 12 s",
+  "exit": 1,
+  "survived": false,
+  "summary": "1 failed, 670 passed, 1 skipped, 2 warnings in 260.97s (0:04:20)",
+  "failed": [
+   "tests/engine/test_requirements.py::test_NFR_02_inserted_stops_never_break_a_reference_eta_by_more_than_the_cap"
+  ]
+ },
+ {
+  "id": "C39",
+  "file": "contracts/config.py",
+  "req": "Wear NFR, D-76",
+  "srs": "30-day month",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 263.95s (0:04:23)",
+  "failed": []
+ },
+ {
+  "id": "C40",
+  "file": "contracts/config.py",
+  "req": "Wear NFR, D-76",
+  "srs": "reset every 6 months",
+  "exit": 1,
+  "survived": false,
+  "summary": "1 failed, 670 passed, 1 skipped, 2 warnings in 262.29s (0:04:22)",
+  "failed": [
+   "tests/engine/test_wear.py::test_D_77_a_starting_value_and_the_six_monthly_reset"
+  ]
+ },
+ {
+  "id": "C41",
+  "file": "contracts/config.py",
+  "req": "Wear NFR, D-76",
+  "srs": "5 % at every month end",
+  "exit": 1,
+  "survived": false,
+  "summary": "1 failed, 670 passed, 1 skipped, 2 warnings in 264.69s (0:04:24)",
+  "failed": [
+   "tests/engine/test_wear.py::test_D_73_D_75_D_76_months_compare_p1_p4_and_leave_out_maintenance"
+  ]
+ },
+ {
+  "id": "C42",
+  "file": "contracts/config.py",
+  "req": "Wear NFR, D-78",
+  "srs": "0.2 s per floor",
+  "exit": 1,
+  "survived": false,
+  "summary": "1 failed, 670 passed, 1 skipped, 2 warnings in 266.56s (0:04:26)",
+  "failed": [
+   "tests/engine/test_wear.py::test_D_78_a_wear_penalty_shifts_calls_to_the_less_worn_car"
+  ]
+ },
+ {
+  "id": "C43",
+  "file": "contracts/config.py",
+  "req": "Wear NFR, D-78",
+  "srs": "penalty at most 8 s",
+  "exit": 1,
+  "survived": false,
+  "summary": "1 failed, 670 passed, 1 skipped, 2 warnings in 265.68s (0:04:25)",
+  "failed": [
+   "tests/engine/test_wear.py::test_D_78_a_wear_penalty_shifts_calls_to_the_less_worn_car"
+  ]
+ },
+ {
+  "id": "G01",
+  "file": "cabin/cabin.py",
+  "req": "EMG-02, SAF-01",
+  "srs": "no motion in FAULT_HOLD",
+  "exit": 1,
+  "survived": false,
+  "summary": "24 failed, 647 passed, 1 skipped, 2 warnings in 229.28s (0:03:49)",
+  "failed": [
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_03_EMG_02_EMG_04_trapped_between_floors_full_story",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[10]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[11]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[13]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[14]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[15]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[16]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[17]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[21]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[22]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[23]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[27]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[28]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[30]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[3]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[4]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[5]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[6]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[9]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases",
+   "tests/cabin/test_system_scenarios.py::test_SY_05_SAF_03_EMG_03_breakdown_with_a_passenger_inside_and_a_call_assigned",
+   "tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[16]",
+   "tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[18]",
+   "tests/contract/test_cabin.py::test_EMG_02_SAF_03_serious_fault_between_floors"
+  ]
+ },
+ {
+  "id": "G02",
+  "file": "cabin/cabin.py",
+  "req": "SAF-01, MOVE-02",
+  "srs": "motion only with doors confirmed locked",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 259.55s (0:04:19)",
+  "failed": []
+ },
+ {
+  "id": "G03",
+  "file": "cabin/cabin.py",
+  "req": "MOVE-02, SEN-02",
+  "srs": "motion only with valid position and load readings",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 261.34s (0:04:21)",
+  "failed": []
+ },
+ {
+  "id": "G04",
+  "file": "cabin/cabin.py",
+  "req": "CB-02, SEN-03",
+  "srs": "refuse to initiate motion above MAX_LOAD",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 262.06s (0:04:22)",
+  "failed": []
+ },
+ {
+  "id": "G05",
+  "file": "cabin/cabin.py",
+  "req": "MOVE-02, SAF-01",
+  "srs": "no motion with a motion-inhibiting fault",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 255.63s (0:04:15)",
+  "failed": []
+ },
+ {
+  "id": "G06",
+  "file": "cabin/cabin.py",
+  "req": "DOOR-05, EMG-02",
+  "srs": "no normal door opening during FAULT_HOLD",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 236.28s (0:03:56)",
+  "failed": []
+ },
+ {
+  "id": "G07",
+  "file": "cabin/cabin.py",
+  "req": "DOOR-02, SAF-02",
+  "srs": "doors open only stationary in the landing door zone",
+  "exit": 1,
+  "survived": false,
+  "summary": "26 failed, 645 passed, 1 skipped, 2 warnings in 213.22s (0:03:33)",
+  "failed": [
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[10]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[11]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[12]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[13]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[14]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[15]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[17]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[18]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[19]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[1]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[21]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[22]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[23]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[25]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[26]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[28]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[29]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[2]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[30]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[3]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[4]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[6]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[7]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[8]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[9]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases"
+  ]
+ },
+ {
+  "id": "G08",
+  "file": "cabin/cabin.py",
+  "req": "CB-05",
+  "srs": "on overload, hold doors and motion",
+  "exit": 1,
+  "survived": false,
+  "summary": "4 failed, 665 passed, 1 skipped, 2 warnings, 2 errors in 236.47s (0:03:56)",
+  "failed": [
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_01b_SEN_03_CB_05_last_boarder_overloads_the_car",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[5]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases",
+   "tests/contract/test_cabin.py::test_SEN_03_SEN_04_CB_05_overload_holds_until_someone_exits[1001kg]"
+  ]
+ },
+ {
+  "id": "G09",
+  "file": "cabin/cabin.py",
+  "req": "EMG-04",
+  "srs": "return to AUTO only after ALL readiness checks pass",
+  "exit": 1,
+  "survived": false,
+  "summary": "1 failed, 670 passed, 1 skipped, 2 warnings in 237.92s (0:03:57)",
+  "failed": [
+   "tests/cabin/test_cabin_behaviour.py::test_EMG_04_recovery_refused_while_a_fault_is_active"
+  ]
+ },
+ {
+  "id": "G10",
+  "file": "cabin/cabin.py",
+  "req": "SEN-05",
+  "srs": "handoff needs onboard passenger count equal to zero",
+  "exit": 1,
+  "survived": false,
+  "summary": "1 failed, 670 passed, 1 skipped, 2 warnings in 233.75s (0:03:53)",
+  "failed": [
+   "tests/contract/test_cabin.py::test_SEN_05_SEN_06_low_load_with_a_passenger_blocks_the_handoff"
+  ]
+ },
+ {
+  "id": "G11",
+  "file": "cabin/cabin.py",
+  "req": "SEN-02, SEN-05",
+  "srs": "a bad position / door-zone reading is no proof of a safe handoff",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 234.72s (0:03:54)",
+  "failed": []
+ },
+ {
+  "id": "G12",
+  "file": "cabin/cabin.py",
+  "req": "FRT-03",
+  "srs": "the Cabin load check must pass before the direct leg",
+  "exit": 1,
+  "survived": false,
+  "summary": "1 failed, 670 passed, 1 skipped, 2 warnings in 253.66s (0:04:13)",
+  "failed": [
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_08d_FRT_03_measured_freight_over_the_rated_load_blocks_the_leg"
+  ]
+ },
+ {
+  "id": "G13",
+  "file": "cabin/proposal.py",
+  "req": "CB-01, SIM-06",
+  "srs": "a stale route version is NACKed",
+  "exit": 1,
+  "survived": false,
+  "summary": "2 failed, 669 passed, 1 skipped, 2 warnings in 233.58s (0:03:53)",
+  "failed": [
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_09b_CB_01_stale_proposal_arriving_after_a_newer_one",
+   "tests/cabin/test_cabin_rules.py::test_CB_01_version_checked_before_mode"
+  ]
+ },
+ {
+  "id": "G14",
+  "file": "cabin/proposal.py",
+  "req": "CB-01, SEN-02",
+  "srs": "NACK with an invalid position (reason POSITION_INVALID)",
+  "exit": 1,
+  "survived": false,
+  "summary": "2 failed, 669 passed, 1 skipped, 2 warnings in 255.29s (0:04:15)",
+  "failed": [
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_04a_SEN_02_position_sensor_glitch_mid_trip",
+   "tests/cabin/test_cabin_rules.py::test_CB_01_every_nack_has_a_reason[over3-POSITION_INVALID]"
+  ]
+ },
+ {
+  "id": "G15",
+  "file": "cabin/proposal.py",
+  "req": "CB-01",
+  "srs": "a route is accepted only if the door/lock state is valid",
+  "exit": 1,
+  "survived": false,
+  "summary": "1 failed, 670 passed, 1 skipped, 2 warnings in 252.22s (0:04:12)",
+  "failed": [
+   "tests/cabin/test_cabin_rules.py::test_CB_01_every_nack_has_a_reason[over4-DOORS_NOT_LOCKED]"
+  ]
+ },
+ {
+  "id": "G16",
+  "file": "cabin/proposal.py",
+  "req": "MED-05, FRT-03",
+  "srs": "no other work during an exclusive mission leg",
+  "exit": 1,
+  "survived": false,
+  "summary": "2 failed, 669 passed, 1 skipped, 2 warnings in 258.49s (0:04:18)",
+  "failed": [
+   "tests/cabin/test_cabin_rules.py::test_CB_01_every_nack_has_a_reason[over6-MISSION_EXCLUSIVE]",
+   "tests/contract/test_cabin.py::test_AT_04_freight_timeline_with_drain_and_exclusive_leg"
+  ]
+ },
+ {
+  "id": "G17",
+  "file": "cabin/proposal.py",
+  "req": "CB-02, SEN-03",
+  "srs": "at exactly 900 kg new ordinary pickups are already bypassed",
+  "exit": 1,
+  "survived": false,
+  "summary": "3 failed, 668 passed, 1 skipped, 2 warnings in 265.27s (0:04:25)",
+  "failed": [
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_01a_CB_02_full_car_passes_new_calls_but_keeps_dropping_off",
+   "tests/cabin/test_cabin_rules.py::test_CB_01_every_nack_has_a_reason[over7-FULL_LOAD]",
+   "tests/contract/test_cabin.py::test_CB_02_SEN_03_full_load_bypasses_new_pickups[900kg]"
+  ]
+ },
+ {
+  "id": "G18",
+  "file": "cabin/proposal.py",
+  "req": "CB-03",
+  "srs": "accepted onboard destinations stay committed",
+  "exit": 1,
+  "survived": false,
+  "summary": "3 failed, 668 passed, 1 skipped, 2 warnings in 229.34s (0:03:49)",
+  "failed": [
+   "tests/cabin/test_cabin_rules.py::test_CB_03_dropping_a_hall_pickup_is_allowed_but_not_a_destination",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases",
+   "tests/contract/test_cabin.py::test_CB_03_route_that_drops_an_onboard_destination_is_nacked"
+  ]
+ },
+ {
+  "id": "G19",
+  "file": "dispatch/controller.py",
+  "req": "DC-06",
+  "srs": "a call aged >= 60 s is evaluated ahead of ordinary new work",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 228.13s (0:03:48)",
+  "failed": []
+ },
+ {
+  "id": "G20",
+  "file": "dispatch/controller.py",
+  "req": "DC-06",
+  "srs": "a call aged >= 60 s goes first (here it goes LAST)",
+  "exit": 1,
+  "survived": false,
+  "summary": "1 failed, 670 passed, 1 skipped, 2 warnings in 262.48s (0:04:22)",
+  "failed": [
+   "tests/contract/test_dispatch.py::test_DC_06_call_older_than_age_limit_goes_first"
+  ]
+ },
+ {
+  "id": "G21",
+  "file": "dispatch/controller.py",
+  "req": "DC-04",
+  "srs": "reference ETAs are fixed at commitment, never reset",
+  "exit": 1,
+  "survived": false,
+  "summary": "2 failed, 669 passed, 1 skipped, 2 warnings in 250.14s (0:04:10)",
+  "failed": [
+   "tests/contract/test_dispatch.py::test_TC_DELAY_01_cap_measured_against_the_fixed_reference",
+   "tests/engine/test_requirements.py::test_NFR_02_inserted_stops_never_break_a_reference_eta_by_more_than_the_cap"
+  ]
+ },
+ {
+  "id": "G22",
+  "file": "dispatch/planning.py",
+  "req": "DC-04, NFR-02",
+  "srs": "reject an insertion that adds more than 10 s",
+  "exit": 1,
+  "survived": false,
+  "summary": "3 failed, 668 passed, 1 skipped, 2 warnings in 216.67s (0:03:36)",
+  "failed": [
+   "tests/contract/test_dispatch.py::test_TC_DELAY_01_cap_measured_against_the_fixed_reference",
+   "tests/dispatch/test_planning.py::test_DC_04_fixed_reference_delay_cap_is_inclusive[4.001-False]",
+   "tests/engine/test_requirements.py::test_NFR_02_inserted_stops_never_break_a_reference_eta_by_more_than_the_cap"
+  ]
+ },
+ {
+  "id": "G23",
+  "file": "dispatch/controller.py",
+  "req": "MED-01, 5.5",
+  "srs": "MEDICAL comes before new freight work",
+  "exit": 1,
+  "survived": false,
+  "summary": "1 failed, 670 passed, 1 skipped, 2 warnings in 226.22s (0:03:46)",
+  "failed": [
+   "tests/dispatch/test_lifecycle.py::test_MED_01_concurrent_unavailable_missions_prioritize_medical_new_work"
+  ]
+ },
+ {
+  "id": "G24",
+  "file": "dispatch/controller.py",
+  "req": "REQ-03",
+  "srs": "confirm only after the Cabin ACKs the accepted route version",
+  "exit": 1,
+  "survived": false,
+  "summary": "2 failed, 669 passed, 1 skipped, 2 warnings in 257.35s (0:04:17)",
+  "failed": [
+   "tests/dispatch/test_lifecycle.py::test_REQ_03_ack_must_confirm_the_exact_proposed_route_version[skipped_version]",
+   "tests/dispatch/test_lifecycle.py::test_REQ_03_ack_must_confirm_the_exact_proposed_route_version[unchanged_version]"
+  ]
+ },
+ {
+  "id": "G25",
+  "file": "dispatch/controller.py",
+  "req": "SAF-04, REQ-04",
+  "srs": "on a missing ACK hold the reservation until reconciliation",
+  "exit": 1,
+  "survived": false,
+  "summary": "3 failed, 668 passed, 1 skipped, 2 warnings in 255.93s (0:04:15)",
+  "failed": [
+   "tests/dispatch/test_lifecycle.py::test_EMG_03_fault_release_is_applied_when_delayed_acceptance_is_reconciled[accepted_report]",
+   "tests/dispatch/test_lifecycle.py::test_REQ_04_accepted_report_cannot_confirm_an_uncommitted_route_version",
+   "tests/dispatch/test_lifecycle.py::test_REQ_04_timeout_keeps_owner_until_matching_authoritative_report"
+  ]
+ },
+ {
+  "id": "G26",
+  "file": "dispatch/controller.py",
+  "req": "7.6, D-24",
+  "srs": "fire input suspends ordinary planning",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 246.93s (0:04:06)",
+  "failed": []
+ },
+ {
+  "id": "G27",
+  "file": "dispatch/controller.py",
+  "req": "REQ-04",
+  "srs": "after a NACK try the next eligible car, not the same one again",
+  "exit": 1,
+  "survived": false,
+  "summary": "5 failed, 666 passed, 1 skipped, 2 warnings in 202.73s (0:03:22)",
+  "failed": [
+   "tests/cabin/test_system_stress.py::test_SY_20_NFR_05_whole_system_replay_is_identical",
+   "tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[2]",
+   "tests/contract/test_dispatch.py::test_REQ_04_nack_moves_the_call_to_another_car",
+   "tests/dispatch/test_lifecycle.py::test_REQ_04_late_ack_from_rejected_command_cannot_steal_new_reservation",
+   "tests/dispatch/test_lifecycle.py::test_REQ_04_nack_suppression_survives_unchanged_heartbeats"
+  ]
+ },
+ {
+  "id": "G28",
+  "file": "dispatch/missions.py",
+  "req": "MED-01",
+  "srs": "stale cars are excluded from missions",
+  "exit": 1,
+  "survived": false,
+  "summary": "1 failed, 670 passed, 1 skipped, 2 warnings in 237.79s (0:03:57)",
+  "failed": [
+   "tests/dispatch/test_missions.py::test_MED_01_freshness_boundary_and_busy_reservation_have_explicit_reasons"
+  ]
+ },
+ {
+  "id": "G29",
+  "file": "dispatch/missions.py",
+  "req": "MED-01",
+  "srs": "incompatible cars are excluded",
+  "exit": 1,
+  "survived": false,
+  "summary": "1 failed, 670 passed, 1 skipped, 2 warnings in 194.34s (0:03:14)",
+  "failed": [
+   "tests/dispatch/test_missions.py::test_MED_01_capability_config_and_approval_both_restrict_selection"
+  ]
+ },
+ {
+  "id": "G30",
+  "file": "dispatch/controller.py",
+  "req": "MED-05, FRT-03",
+  "srs": "a car reserved for a mission gets no ordinary work",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 184.68s (0:03:04)",
+  "failed": []
+ },
+ {
+  "id": "G31",
+  "file": "control_center/permissions.py",
+  "req": "CC-04, EMG-04",
+  "srs": "only a supervisor authorizes the return to AUTO",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 184.56s (0:03:04)",
+  "failed": []
+ },
+ {
+  "id": "G32",
+  "file": "control_center/center.py",
+  "req": "CC-04",
+  "srs": "recovery applies to a held car only",
+  "exit": 1,
+  "survived": false,
+  "summary": "3 failed, 668 passed, 1 skipped, 2 warnings in 173.31s (0:02:53)",
+  "failed": [
+   "tests/cabin/test_system_scenarios.py::test_SY_16b_CC_04_recovery_for_a_healthy_car_is_refused",
+   "tests/contract/test_control_center.py::test_CC_04_EMG_04_only_a_supervisor_recovers_a_held_car",
+   "tests/control_center/test_control_center_unit.py::test_EMG_04_recovery_for_a_car_back_in_auto_is_refused"
+  ]
+ },
+ {
+  "id": "G33",
+  "file": "simulation/bus.py",
+  "req": "SIM-04",
+  "srs": "same-time events are ordered by fixed priority category",
+  "exit": 1,
+  "survived": false,
+  "summary": "3 failed, 668 passed, 1 skipped, 2 warnings in 169.89s (0:02:49)",
+  "failed": [
+   "tests/contract/test_bus.py::test_SIM_04_same_time_runs_safety_physical_control_input",
+   "tests/contract/test_cabin.py::test_SIM_04_obstruction_beats_door_close_at_the_same_instant",
+   "tests/engine/test_wear.py::test_D_78_a_wear_penalty_shifts_calls_to_the_less_worn_car"
+  ]
+ },
+ {
+  "id": "G34",
+  "file": "cabin/cabin.py",
+  "req": "SAF-01, MOVE-02, SEN-02",
+  "srs": "no motion while unlocked or with an invalid sensor (all three overlapping checks)",
+  "exit": 1,
+  "survived": false,
+  "summary": "38 failed, 633 passed, 1 skipped, 2 warnings in 233.65s (0:03:53)",
+  "failed": [
+   "tests/cabin/test_cabin_behaviour.py::test_Q3_sensor_fault_stops_the_car_and_clearing_resumes_it",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_04a_SEN_02_position_sensor_glitch_mid_trip",
+   "tests/cabin/test_cabin_edge_cases.py::test_EC_04c_SEN_02_two_faults_need_both_cleared",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[10]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[11]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[12]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[13]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[16]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[18]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[19]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[1]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[20]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[21]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[22]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[23]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[25]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[26]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[27]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[28]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[29]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[2]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[30]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[3]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[4]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[6]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[7]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[9]",
+   "tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases",
+   "tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[10]",
+   "tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[14]",
+   "tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[15]",
+   "tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[18]",
+   "tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[20]",
+   "tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[2]",
+   "tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[3]",
+   "tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[6]",
+   "tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[7]",
+   "tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[9]"
+  ]
+ },
+ {
+  "id": "T01",
+  "file": "optimization/report.py",
+  "req": "NFR-06, LOG-04",
+  "srs": "runs record optimizer seeds, objective parameters and scenario IDs",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 234.62s (0:03:54)",
+  "failed": []
+ },
+ {
+  "id": "T02",
+  "file": "optimization/report.py",
+  "req": "NFR-06, LOG-04",
+  "srs": "runs record fitness values and invalid candidates",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 233.03s (0:03:53)",
+  "failed": []
+ },
+ {
+  "id": "T03",
+  "file": "web/app.js",
+  "req": "UI-02",
+  "srs": "the hall panel distinguishes a pending call from an assigned call",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 272.84s (0:04:32)",
+  "failed": []
+ },
+ {
+  "id": "T04",
+  "file": "web/app.js",
+  "req": "UI-02",
+  "srs": "the indicator goes out only after verified service",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 274.42s (0:04:34)",
+  "failed": []
+ },
+ {
+  "id": "T05",
+  "file": "simulation/metrics.py",
+  "req": "LOG-03, NFR-03",
+  "srs": "record the P95 Hall Call pickup wait",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 237.24s (0:03:57)",
+  "failed": []
+ },
+ {
+  "id": "T06",
+  "file": "simulation/metrics.py",
+  "req": "NFR-03",
+  "srs": "measure the maximum observed pickup wait",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 235.56s (0:03:55)",
+  "failed": []
+ },
+ {
+  "id": "T07",
+  "file": "optimization/metrics.py",
+  "req": "LOG-03",
+  "srs": "record the medical pickup time",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 234.97s (0:03:54)",
+  "failed": []
+ },
+ {
+  "id": "T08",
+  "file": "optimization/metrics.py",
+  "req": "LOG-03",
+  "srs": "record the freight mission completion time",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 273.99s (0:04:33)",
+  "failed": []
+ },
+ {
+  "id": "T09",
+  "file": "cabin/cabin.py",
+  "req": "SEN-01, DOOR-02",
+  "srs": "publish the door-zone reading",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 274.41s (0:04:34)",
+  "failed": []
+ },
+ {
+  "id": "T10",
+  "file": "dispatch/controller.py",
+  "req": "DC-05, D-13",
+  "srs": "equal ETAs: the car with fewest committed stops, then car ID",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 274.75s (0:04:34)",
+  "failed": []
+ },
+ {
+  "id": "T11",
+  "file": "dispatch/controller.py",
+  "req": "DC-05",
+  "srs": "prefer the earliest feasible pickup ETA",
+  "exit": 1,
+  "survived": false,
+  "summary": "4 failed, 665 passed, 1 skipped, 2 warnings, 2 errors in 232.69s (0:03:52)",
+  "failed": [
+   "tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[9]",
+   "tests/contract/test_dispatch.py::test_AT_02_groups_29_then_27_without_waiting",
+   "tests/dispatch/test_integration.py::test_AT_02_real_dispatch_groups_pickups_with_virtual_passengers",
+   "tests/engine/test_wear.py::test_D_78_a_wear_penalty_shifts_calls_to_the_less_worn_car"
+  ]
+ },
+ {
+  "id": "T12",
+  "file": "simulation/metrics.py",
+  "req": "OPT-04, D-63",
+  "srs": "a route beyond the cumulative DELAY_CAP invalidates the run",
+  "exit": 1,
+  "survived": false,
+  "summary": "1 failed, 670 passed, 1 skipped, 2 warnings in 274.88s (0:04:34)",
+  "failed": [
+   "tests/engine/test_metrics.py::test_D_63_a_dispatch_route_past_the_cap_is_a_violation"
+  ]
+ },
+ {
+  "id": "T13",
+  "file": "app/modules.py",
+  "req": "D-60",
+  "srs": "auto uses the fake when the real package is missing, and says so",
+  "exit": 0,
+  "survived": true,
+  "summary": "671 passed, 1 skipped, 2 warnings in 127.35s (0:02:07)",
+  "failed": []
+ }
+]

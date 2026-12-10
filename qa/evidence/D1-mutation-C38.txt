@@ -1,0 +1,16 @@
+C38  OPT-04, D-64: one passenger every 12 s
+commit b05f50b, Python 3.12.6, win32, 263 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -81,3 +81,3 @@
+ SATSA_MAX_EVALS = 30  # D-35: unique (R, W) evaluations per SATSA run
+-TRAFFIC_MEAN_INTERVAL_S = 12.0  # D-64: Poisson arrivals, one passenger every 12 s on average
++TRAFFIC_MEAN_INTERVAL_S = 20.0  # D-64: Poisson arrivals, one passenger every 12 s on average
+ QUICK_TRACE_S = 600.0  # D-65: a run started from the UI uses one short trace ...
+
+$ pytest -q
+1 failed, 670 passed, 1 skipped, 2 warnings in 260.97s (0:04:20)
+
+RESULT: KILLED
+FAILED tests/engine/test_requirements.py::test_NFR_02_inserted_stops_never_break_a_reference_eta_by_more_than_the_cap

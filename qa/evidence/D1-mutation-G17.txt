@@ -1,0 +1,18 @@
+G17  CB-02, SEN-03: at exactly 900 kg new ordinary pickups are already bypassed
+commit b05f50b, Python 3.12.6, win32, 267 s
+
+--- a/cabin/proposal.py
++++ b/cabin/proposal.py
+@@ -92,3 +92,3 @@
+     ]
+-    if new_pickups and state.load_kg >= FULL_LOAD_KG:
++    if new_pickups and state.load_kg > FULL_LOAD_KG:
+         return NackReason.FULL_LOAD
+
+$ pytest -q
+3 failed, 668 passed, 1 skipped, 2 warnings in 265.27s (0:04:25)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_01a_CB_02_full_car_passes_new_calls_but_keeps_dropping_off
+FAILED tests/cabin/test_cabin_rules.py::test_CB_01_every_nack_has_a_reason[over7-FULL_LOAD]
+FAILED tests/contract/test_cabin.py::test_CB_02_SEN_03_full_load_bypasses_new_pickups[900kg]

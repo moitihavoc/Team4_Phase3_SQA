@@ -1,0 +1,15 @@
+G11  SEN-02, SEN-05: a bad position / door-zone reading is no proof of a safe handoff
+commit b05f50b, Python 3.12.6, win32, 237 s
+
+--- a/cabin/cabin.py
++++ b/cabin/cabin.py
+@@ -778,3 +778,3 @@
+             return
+-        if not self._sensors_valid():
++        if False:
+             return
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 234.72s (0:03:54)
+
+RESULT: SURVIVED - no test noticed

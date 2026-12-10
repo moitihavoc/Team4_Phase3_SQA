@@ -1,0 +1,24 @@
+# Coverage of Team 3's test files themselves at b05f50b: lines that never ran.
+# command (throwaway worktree): pytest -q -p no:cacheprovider --cov=tests --cov-report=term-missing:skip-covered
+# Reading: test_app.py:48-49 is the body of test_D_60_auto_falls_back_to_fakes_and_says_so (its assertion never runs);
+#          :54-55 is the one skipped test. test_cabin_stress.py lines are the 'violation found' branches (good: none fired).
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.12.6-final-0 _______________
+
+Name                                Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------
+tests/cabin/cabin_helpers.py           44      1    98%   95
+tests/cabin/system_helpers.py         122      5    96%   104, 151, 244-245, 249
+tests/cabin/test_cabin_stress.py      204     18    91%   85, 99, 107, 110, 113, 116, 119, 122, 127, 132, 136, 142, 145, 147, 152, 154, 158, 202
+tests/cabin/test_system_stress.py      98      1    99%   182
+tests/conftest.py                      27      4    85%   41, 43-45
+tests/contract/helpers.py             101      1    99%   264
+tests/contract/test_bus.py            104      2    98%   31, 113
+tests/contract/test_contracts.py      136      2    99%   377, 380
+tests/engine/test_app.py              146      4    97%   48-49, 54-55
+tests/engine/test_demo.py              55      1    98%   79
+-----------------------------------------------------------------
+TOTAL                                4490     39    99%
+
+26 files skipped due to complete coverage.
+671 passed, 1 skipped, 2 warnings in 609.22s (0:10:09)

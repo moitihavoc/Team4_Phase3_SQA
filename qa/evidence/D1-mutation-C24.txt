@@ -1,0 +1,16 @@
+C24  DC-02, D-11: stale after 3 s
+commit b05f50b, Python 3.12.6, win32, 310 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -60,3 +60,3 @@
+ TELEMETRY_HEARTBEAT_S = 1.0  # D-11: at least this often, plus on every change
+-TELEMETRY_STALE_S = 3.0  # D-11: older telemetry makes a car ineligible
++TELEMETRY_STALE_S = 4.0  # D-11: older telemetry makes a car ineligible
+ DEFAULT_DELIVERY_DELAY_S = 0.0  # D-06
+
+$ pytest -q
+1 failed, 670 passed, 1 skipped, 2 warnings in 308.34s (0:05:08)
+
+RESULT: KILLED
+FAILED tests/contract/test_fakes.py::test_D_11_heartbeat_and_stale_telemetry

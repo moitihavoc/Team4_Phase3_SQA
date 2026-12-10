@@ -1,0 +1,17 @@
+C15  DC-03: R = 3 floors
+commit b05f50b, Python 3.12.6, win32, 280 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -49,3 +49,3 @@
+ 
+-DEFAULT_R = 3
++DEFAULT_R = 4
+ DEFAULT_W = 5
+
+$ pytest -q
+2 failed, 669 passed, 1 skipped, 2 warnings in 275.97s (0:04:35)
+
+RESULT: KILLED
+FAILED tests/contract/test_dispatch.py::test_DC_03_grouping_bounds_R_and_W[R_plus_1]
+FAILED tests/optimization/test_search.py::test_OPT_05_a_tie_keeps_the_reference

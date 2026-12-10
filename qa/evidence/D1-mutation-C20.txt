@@ -1,0 +1,15 @@
+C20  DC-06, NFR-03: AGE_LIMIT = 60 s
+commit b05f50b, Python 3.12.6, win32, 282 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -54,3 +54,3 @@
+ DELAY_CAP_S = 10.0  # DC-04, against the FIXED committed reference ETA
+-AGE_LIMIT_S = 60.0  # DC-06
++AGE_LIMIT_S = 0.0  # DC-06
+ ACK_TIMEOUT_S = 2.0  # D-10: RouteProposal.expiry_ts = t_sim + ACK_TIMEOUT_S
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 278.71s (0:04:38)
+
+RESULT: SURVIVED - no test noticed

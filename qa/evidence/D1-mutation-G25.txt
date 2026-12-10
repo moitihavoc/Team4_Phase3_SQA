@@ -1,0 +1,18 @@
+G25  SAF-04, REQ-04: on a missing ACK hold the reservation until reconciliation
+commit b05f50b, Python 3.12.6, win32, 258 s
+
+--- a/dispatch/controller.py
++++ b/dispatch/controller.py
+@@ -390,3 +390,3 @@
+             return
+-        command.state = CommandState.RECONCILING
++        self._reject(command, suppress=False)
+         out.extend(
+
+$ pytest -q
+3 failed, 668 passed, 1 skipped, 2 warnings in 255.93s (0:04:15)
+
+RESULT: KILLED
+FAILED tests/dispatch/test_lifecycle.py::test_EMG_03_fault_release_is_applied_when_delayed_acceptance_is_reconciled[accepted_report]
+FAILED tests/dispatch/test_lifecycle.py::test_REQ_04_accepted_report_cannot_confirm_an_uncommitted_route_version
+FAILED tests/dispatch/test_lifecycle.py::test_REQ_04_timeout_keeps_owner_until_matching_authoritative_report

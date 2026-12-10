@@ -1,0 +1,15 @@
+G02  SAF-01, MOVE-02: motion only with doors confirmed locked
+commit b05f50b, Python 3.12.6, win32, 262 s
+
+--- a/cabin/cabin.py
++++ b/cabin/cabin.py
+@@ -390,3 +390,3 @@
+             self.hold != CabinMode.FAULT_HOLD
+-            and self._locked()
++            and True
+             and self._sensors_valid()
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 259.55s (0:04:19)
+
+RESULT: SURVIVED - no test noticed

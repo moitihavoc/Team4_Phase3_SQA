@@ -1,0 +1,15 @@
+T09  SEN-01, DOOR-02: publish the door-zone reading
+commit b05f50b, Python 3.12.6, win32, 277 s
+
+--- a/cabin/cabin.py
++++ b/cabin/cabin.py
+@@ -323,3 +323,3 @@
+             locked=self._locked(),
+-            door_zone=not self.moving and motion.is_landing(pos),
++            door_zone=True,
+             obstruction=self.obstruction_at == now,
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 274.41s (0:04:34)
+
+RESULT: SURVIVED - no test noticed

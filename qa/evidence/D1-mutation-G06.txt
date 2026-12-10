@@ -1,0 +1,15 @@
+G06  DOOR-05, EMG-02: no normal door opening during FAULT_HOLD
+commit b05f50b, Python 3.12.6, win32, 238 s
+
+--- a/cabin/cabin.py
++++ b/cabin/cabin.py
+@@ -519,3 +519,3 @@
+             # DOOR-02, DOOR-05: only stationary, in a landing door zone, no fault hold
+-            if not self._at_landing() or self.hold == CabinMode.FAULT_HOLD:
++            if not self._at_landing():
+                 return
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 236.28s (0:03:56)
+
+RESULT: SURVIVED - no test noticed

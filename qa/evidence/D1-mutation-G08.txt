@@ -1,0 +1,19 @@
+G08  CB-05: on overload, hold doors and motion
+commit b05f50b, Python 3.12.6, win32, 238 s
+
+--- a/cabin/cabin.py
++++ b/cabin/cabin.py
+@@ -544,3 +544,3 @@
+         """CB-05: overload holds the doors (Q5); D-52: wait for the staff confirmation."""
+-        return self.load_kg > MAX_LOAD_KG or self.phase in WAITING_FOR_CONFIRMATION
++        return self.phase in WAITING_FOR_CONFIRMATION
+ 
+
+$ pytest -q
+4 failed, 665 passed, 1 skipped, 2 warnings, 2 errors in 236.47s (0:03:56)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_01b_SEN_03_CB_05_last_boarder_overloads_the_car
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[5]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases
+FAILED tests/contract/test_cabin.py::test_SEN_03_SEN_04_CB_05_overload_holds_until_someone_exits[1001kg]

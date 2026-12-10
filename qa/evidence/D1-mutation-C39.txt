@@ -1,0 +1,15 @@
+C39  Wear NFR, D-76: 30-day month
+commit b05f50b, Python 3.12.6, win32, 266 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -89,3 +89,3 @@
+ WEAR_CARS = PASSENGER_CARS  # D-73: G1 has another duty cycle and is not compared
+-WEAR_MONTH_S = 30 * 24 * 3600.0  # D-76: a month of simulated time
++WEAR_MONTH_S = 24 * 3600.0  # D-76: a month of simulated time
+ WEAR_RESET_MONTHS = 6  # D-76: trip counters are reset every 6 months
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 263.95s (0:04:23)
+
+RESULT: SURVIVED - no test noticed

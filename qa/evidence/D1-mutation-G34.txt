@@ -1,0 +1,58 @@
+G34  SAF-01, MOVE-02, SEN-02: no motion while unlocked or with an invalid sensor (all three overlapping checks)
+commit b05f50b, Python 3.12.6, win32, 237 s
+
+--- a/cabin/cabin.py
++++ b/cabin/cabin.py
+@@ -390,6 +390,6 @@
+             self.hold != CabinMode.FAULT_HOLD
+-            and self._locked()
+-            and self._sensors_valid()
++            and True
++            and True
+             and self.load_kg <= MAX_LOAD_KG
+-            and not (self.faults & STOPPING_FAULTS)
++            and True
+         )
+
+$ pytest -q
+38 failed, 633 passed, 1 skipped, 2 warnings in 233.65s (0:03:53)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_behaviour.py::test_Q3_sensor_fault_stops_the_car_and_clearing_resumes_it
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_04a_SEN_02_position_sensor_glitch_mid_trip
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_04c_SEN_02_two_faults_need_both_cleared
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[10]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[11]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[12]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[13]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[16]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[18]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[19]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[1]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[20]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[21]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[22]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[23]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[25]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[26]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[27]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[28]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[29]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[2]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[30]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[3]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[4]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[6]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[7]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[9]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases
+FAILED tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[10]
+FAILED tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[14]
+FAILED tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[15]
+FAILED tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[18]
+FAILED tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[20]
+FAILED tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[2]
+FAILED tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[3]
+FAILED tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[6]
+FAILED tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[7]
+FAILED tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[9]

@@ -1,0 +1,16 @@
+C42  Wear NFR, D-78: 0.2 s per floor
+commit b05f50b, Python 3.12.6, win32, 269 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -95,3 +95,3 @@
+ # added to its pickup ETA per extra floor, at most WEAR_MAX_PENALTY_S (chosen by measurement)
+-WEAR_PENALTY_S_PER_FLOOR = 0.2
++WEAR_PENALTY_S_PER_FLOOR = 0.1
+ WEAR_MAX_PENALTY_S = 8.0
+
+$ pytest -q
+1 failed, 670 passed, 1 skipped, 2 warnings in 266.56s (0:04:26)
+
+RESULT: KILLED
+FAILED tests/engine/test_wear.py::test_D_78_a_wear_penalty_shifts_calls_to_the_less_worn_car

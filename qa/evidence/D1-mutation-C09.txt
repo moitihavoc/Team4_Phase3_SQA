@@ -1,0 +1,25 @@
+C09  MOVE-06: one-floor insertion cutoff
+commit b05f50b, Python 3.12.6, win32, 260 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -39,3 +39,3 @@
+ DOOR_CLOSING_S = 1.0  # D-03; OPENING + OPEN + CLOSING == DWELL_S
+-INSERT_CUTOFF_FLOORS = 1.0  # MOVE-06: need at least this distance to a new stop
++INSERT_CUTOFF_FLOORS = 1.5  # MOVE-06: need at least this distance to a new stop
+ 
+
+$ pytest -q
+10 failed, 659 passed, 1 skipped, 2 warnings, 2 errors in 256.58s (0:04:16)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_05f_MOVE_06_destination_exactly_one_floor_ahead_is_served_on_the_way
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_09d_D_55_dispatch_withdraws_the_only_call_while_moving
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_10b_MOVE_06_insertion_cutoff_while_moving_down[1.2-floor]
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_10b_MOVE_06_insertion_cutoff_while_moving_down[exactly-1-floor]
+FAILED tests/cabin/test_cabin_rules.py::test_MOVE_05_MOVE_06_first_stop_checks[26.0-27-True-None]
+FAILED tests/cabin/test_cabin_rules.py::test_MOVE_06_cutoff_mirrors_for_down
+FAILED tests/contract/test_cabin.py::test_MOVE_06_insertion_exactly_one_floor_ahead_accepted
+FAILED tests/contract/test_dispatch.py::test_AT_02_groups_29_then_27_without_waiting
+FAILED tests/contract/test_dispatch.py::test_MOVE_06_insertion_exactly_one_floor_ahead_allowed
+FAILED tests/dispatch/test_integration.py::test_AT_02_real_dispatch_groups_pickups_with_virtual_passengers

@@ -1,0 +1,21 @@
+C27  MED-01, D-20: P1-P4 may serve MEDICAL
+commit b05f50b, Python 3.12.6, win32, 260 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -65,3 +65,3 @@
+ 
+-MEDICAL_CAPABLE = frozenset({"P1", "P2", "P3", "P4"})
++MEDICAL_CAPABLE = frozenset({"P1", "P2", "P3"})
+ FREIGHT_CAPABLE = frozenset({"G1", "P1", "P2", "P3", "P4"})
+
+$ pytest -q
+6 failed, 665 passed, 1 skipped, 2 warnings in 258.11s (0:04:18)
+
+RESULT: KILLED
+FAILED tests/contract/test_control_center.py::test_CC_03_D_20_D_21_approval_lists_capable_cars
+FAILED tests/contract/test_dispatch.py::test_AT_03_medical_picks_P2_by_eta_and_reports_every_car
+FAILED tests/contract/test_dispatch.py::test_MED_02_nack_from_best_car_moves_to_next_and_keeps_onboard_drop
+FAILED tests/contract/test_dispatch.py::test_MED_04_unavailable_then_reevaluated_when_fleet_changes
+FAILED tests/contract/test_fakes.py::test_AT_03_mission_flow_with_fakes
+FAILED tests/dispatch/test_integration.py::test_AT_03_real_dispatch_explains_fleetwide_medical_selection

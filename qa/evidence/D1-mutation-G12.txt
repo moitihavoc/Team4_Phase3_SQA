@@ -1,0 +1,16 @@
+G12  FRT-03: the Cabin load check must pass before the direct leg
+commit b05f50b, Python 3.12.6, win32, 256 s
+
+--- a/cabin/cabin.py
++++ b/cabin/cabin.py
+@@ -805,3 +805,3 @@
+             self.cargo_kg = msg.weight_kg
+-            if self.load_kg > MAX_LOAD_KG:
++            if False:
+                 # FRT-03: staff confirmation alone is not enough; the cabin's own load check
+
+$ pytest -q
+1 failed, 670 passed, 1 skipped, 2 warnings in 253.66s (0:04:13)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08d_FRT_03_measured_freight_over_the_rated_load_blocks_the_leg

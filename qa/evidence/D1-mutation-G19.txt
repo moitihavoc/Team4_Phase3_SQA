@@ -1,0 +1,15 @@
+G19  DC-06: a call aged >= 60 s is evaluated ahead of ordinary new work
+commit b05f50b, Python 3.12.6, win32, 230 s
+
+--- a/dispatch/controller.py
++++ b/dispatch/controller.py
+@@ -430,3 +430,3 @@
+             (c for c in self._calls.values() if c.status == CallStatus.PENDING),
+-            key=lambda c: (now - c.created_at < AGE_LIMIT_S, c.created_at, c.request_id),
++            key=lambda c: (c.created_at, c.request_id),
+         )
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 228.13s (0:03:48)
+
+RESULT: SURVIVED - no test noticed

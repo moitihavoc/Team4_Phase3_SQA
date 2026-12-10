@@ -1,0 +1,17 @@
+C01  SYS-01, CC-03: 40 floors
+commit b05f50b, Python 3.12.6, win32, 265 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -24,3 +24,3 @@
+ 
+-FLOORS = 40
++FLOORS = 41
+ MIN_FLOOR = 1
+
+$ pytest -q
+2 failed, 669 passed, 1 skipped, 2 warnings in 261.20s (0:04:21)
+
+RESULT: KILLED
+FAILED tests/contract/test_control_center.py::test_CC_03_FRT_01_D_54_invalid_requests_rejected[destination_41]
+FAILED tests/engine/test_requirements.py::test_SYS_01_forty_floors_and_five_separately_identified_cabins

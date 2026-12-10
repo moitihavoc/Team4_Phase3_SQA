@@ -1,0 +1,15 @@
+T08  LOG-03: record the freight mission completion time
+commit b05f50b, Python 3.12.6, win32, 277 s
+
+--- a/optimization/metrics.py
++++ b/optimization/metrics.py
+@@ -85,3 +85,3 @@
+             if mtype == MissionType.FREIGHT:
+-                freight.append(entry["t_sim"] - t0)
++                freight.append(entry["t_sim"] + t0 + 999.0)
+     times_ms = [t * 1000.0 for t in dispatch_times_s]
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 273.99s (0:04:33)
+
+RESULT: SURVIVED - no test noticed

@@ -1,0 +1,57 @@
+410 test functions
+
+4 without an assertion of their own (what they call instead):
+  tests/cabin/test_cabin_stress.py:314 test_EC_11_random_inputs_never_break_safety_and_never_deadlock
+      calls: pytest.mark.parametrize, run_random
+  tests/cabin/test_system_scenarios.py:285 test_SY_11_SAF_04_SIM_07_lost_and_delayed_messages_never_create_two_owners
+      calls: NetworkRule, check_everyone_arrived, check_system, random.Random, run, scenario, traffic
+  tests/cabin/test_system_stress.py:180 test_SY_20_whole_system_survives_random_disruption
+      calls: check_stress, pytest.mark.parametrize, pytest.xfail, run_seed
+  tests/contract/test_cabin.py:225 test_SAF_01_SAF_02_MOVE_02_DOOR_02_door_interlocks
+      calls: assert_door_interlocks, at01
+
+89 requirement IDs are named by a test. Named by exactly one test:
+  CB-04    tests/contract/test_cabin.py::test_CB_03_CB_04_REQ_05_destination_committed_and_separate_events
+  DC-03    tests/contract/test_dispatch.py::test_DC_03_grouping_bounds_R_and_W
+  DC-05    tests/contract/test_dispatch.py::test_DC_05_equal_eta_ties_break_by_car_id
+  DC-06    tests/contract/test_dispatch.py::test_DC_06_call_older_than_age_limit_goes_first
+  DOOR-02  tests/contract/test_cabin.py::test_SAF_01_SAF_02_MOVE_02_DOOR_02_door_interlocks
+  FRT-03   tests/cabin/test_cabin_edge_cases.py::test_EC_08d_FRT_03_measured_freight_over_the_rated_load_blocks_the_leg
+  LOG-01   tests/engine/test_engine.py::test_LOG_01_jsonl_file_has_every_entry
+  LOG-03   tests/engine/test_requirements.py::test_LOG_03_the_run_records_every_metric_listed
+  LOG-04   tests/engine/test_requirements.py::test_LOG_04_optimization_runs_are_kept_apart_from_route_execution
+  MED-05   tests/cabin/test_cabin_behaviour.py::test_MED_05_medical_leg_from_an_empty_idle_car
+  MOVE-01  tests/contract/test_cabin.py::test_SYS_02_MOVE_01_initial_telemetry
+  MOVE-02  tests/contract/test_cabin.py::test_SAF_01_SAF_02_MOVE_02_DOOR_02_door_interlocks
+  MOVE-04  tests/contract/test_dispatch.py::test_MOVE_04_opposite_direction_call_not_inserted
+  NFR-01   tests/contract/test_dispatch.py::test_REQ_02_NFR_01_duplicate_returns_same_request_and_keeps_created_at
+  NFR-02   tests/engine/test_requirements.py::test_NFR_02_inserted_stops_never_break_a_reference_eta_by_more_than_the_cap
+  NFR-03   tests/cabin/test_system_scenarios.py::test_SY_01_03_NFR_03_traffic_peaks_serve_everyone
+  NFR-04   tests/engine/test_requirements.py::test_NFR_04_dispatch_time_unserved_and_fault_reassigned_calls_are_reported
+  NFR-06   tests/engine/test_requirements.py::test_NFR_06_offline_runs_record_everything_the_srs_lists
+  OPT-01   tests/optimization/test_evaluator.py::test_OPT_01_incomplete_or_conflicting_inputs_are_rejected
+  OPT-02   tests/optimization/test_search.py::test_OPT_02_projection_clamps_and_rounds_to_valid_pairs
+  OPT-04   tests/optimization/test_evaluator.py::test_OPT_04_evaluator_caches_and_parallel_equals_serial
+  OPT-05   tests/optimization/test_search.py::test_OPT_05_a_tie_keeps_the_reference
+  SAF-01   tests/contract/test_cabin.py::test_SAF_01_SAF_02_MOVE_02_DOOR_02_door_interlocks
+  SAF-02   tests/contract/test_cabin.py::test_SAF_01_SAF_02_MOVE_02_DOOR_02_door_interlocks
+  SAF-04   tests/cabin/test_system_scenarios.py::test_SY_11_SAF_04_SIM_07_lost_and_delayed_messages_never_create_two_owners
+  SEN-01   tests/engine/test_requirements.py::test_SEN_01_telemetry_carries_every_reading_with_a_timestamp_and_car_id
+  SIM-01   tests/engine/test_engine.py::test_SIM_01_states_paused_running_stopped
+  SIM-03   tests/engine/test_engine.py::test_SIM_03_reset_returns_to_the_initial_state
+  SIM-08   tests/engine/test_requirements.py::test_SIM_08_cabins_publish_feedback_and_never_rewrite_ownership
+  SYS-01   tests/engine/test_requirements.py::test_SYS_01_forty_floors_and_five_separately_identified_cabins
+  SYS-02   tests/contract/test_cabin.py::test_SYS_02_MOVE_01_initial_telemetry
+  SYS-04   tests/engine/test_requirements.py::test_SYS_04_modules_only_talk_to_simulated_adapters
+  UI-02    tests/control_center/test_api.py::test_UI_02_D_18_impossible_hall_call_is_refused_at_once
+  UI-03    tests/engine/test_requirements.py::test_UI_03_destinations_show_pending_then_served
+  UI-05    tests/engine/test_requirements.py::test_UI_05_console_shows_session_state_time_ownership_and_route_versions
+
+skip / xfail markers:
+  tests/cabin/test_system_missions_ops.py:5: failure in another owner's module is kept as a strict xfail with its finding ID.
+  tests/cabin/test_system_scenarios.py:6: ``xfail(strict=True)`` with the finding ID: it documents the defect without hiding it,
+  tests/cabin/test_system_stress.py:182: pytest.xfail(KNOWN[seed])
+  tests/conftest.py:44: pytest.skip("not checkable against fakes/")
+  tests/conftest.py:46: module = pytest.importorskip(real, reason=f"{real}/ does not exist yet")
+  tests/engine/test_app.py:52: @pytest.mark.skipif(importlib.util.find_spec("api") is not None, reason="api/ exists now")
+  tests/engine/test_demo.py:10: pytestmark = pytest.mark.skipif(

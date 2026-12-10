@@ -1,0 +1,20 @@
+C12  CB-02, SEN-03: MAX_LOAD = 1000 kg
+commit b05f50b, Python 3.12.6, win32, 288 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -44,3 +44,3 @@
+ FULL_LOAD_KG = 900.0  # at or above: bypass new ordinary pickups
+-MAX_LOAD_KG = 1000.0  # above: no motion
++MAX_LOAD_KG = 1050.0  # above: no motion
+ DEFAULT_PASSENGER_KG = 75.0  # D-07
+
+$ pytest -q
+5 failed, 666 passed, 1 skipped, 2 warnings in 283.20s (0:04:43)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_01b_SEN_03_CB_05_last_boarder_overloads_the_car
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases
+FAILED tests/cabin/test_system_scenarios.py::test_SY_04_SEN_04_crowd_bigger_than_one_car_at_the_lobby
+FAILED tests/contract/test_cabin.py::test_SEN_03_SEN_04_CB_05_overload_holds_until_someone_exits[1001kg]
+FAILED tests/contract/test_control_center.py::test_CC_03_FRT_01_D_54_invalid_requests_rejected[1001kg]

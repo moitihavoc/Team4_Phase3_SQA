@@ -1,0 +1,6 @@
+1. run started from the UI, then approved by the supervisor
+     snapshot (memory)        : RUN-0001 best={'version': 'POL-0001', 'R': 3, 'W': 5} decision=APPROVED
+     files written by the run : []
+2. the stored record of the offline study, results/optimization_runs.jsonl
+     approval records         : [{'note': 'decided in Control Center (OPT-06)', 'status': 'PENDING', 'type': 'approval'}]
+     the only writer          : ['put({"type": "approval", "status": "PENDING", "note": "decided in Control Center (OPT-06)"})']

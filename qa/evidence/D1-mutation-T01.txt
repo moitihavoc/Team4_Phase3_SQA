@@ -1,0 +1,15 @@
+T01  NFR-06, LOG-04: runs record optimizer seeds, objective parameters and scenario IDs
+commit b05f50b, Python 3.12.6, win32, 237 s
+
+--- a/optimization/report.py
++++ b/optimization/report.py
+@@ -344,3 +344,3 @@
+ 
+-        put({"type": "run", "inputs": asdict(inputs), "summary": summary})
++        put({"type": "run", "inputs": {}, "summary": {}})
+         for theta, e in sorted(train.cache.items()):
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 234.62s (0:03:54)
+
+RESULT: SURVIVED - no test noticed

@@ -1,0 +1,18 @@
+G18  CB-03: accepted onboard destinations stay committed
+commit b05f50b, Python 3.12.6, win32, 231 s
+
+--- a/cabin/proposal.py
++++ b/cabin/proposal.py
+@@ -77,3 +77,3 @@
+     proposed_dests = {(s.ref_id, s.floor) for s in stops if s.kind == StopKind.CAR_DEST}
+-    if not state.pending_dests <= proposed_dests:
++    if False:
+         return NackReason.ONBOARD_COMMITMENT
+
+$ pytest -q
+3 failed, 668 passed, 1 skipped, 2 warnings in 229.34s (0:03:49)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_rules.py::test_CB_03_dropping_a_hall_pickup_is_allowed_but_not_a_destination
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases
+FAILED tests/contract/test_cabin.py::test_CB_03_route_that_drops_an_onboard_destination_is_nacked

@@ -1,0 +1,15 @@
+C37  OPT-03, D-35: at most 30 evaluations per run
+commit b05f50b, Python 3.12.6, win32, 266 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -80,3 +80,3 @@
+ DRAIN_S = 300.0  # D-31: extra time without new calls before counting unserved
+-SATSA_MAX_EVALS = 30  # D-35: unique (R, W) evaluations per SATSA run
++SATSA_MAX_EVALS = 55  # D-35: unique (R, W) evaluations per SATSA run
+ TRAFFIC_MEAN_INTERVAL_S = 12.0  # D-64: Poisson arrivals, one passenger every 12 s on average
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 264.27s (0:04:24)
+
+RESULT: SURVIVED - no test noticed

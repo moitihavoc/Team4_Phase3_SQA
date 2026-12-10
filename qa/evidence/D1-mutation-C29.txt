@@ -1,0 +1,16 @@
+C29  FRT-01, D-21: any configured P-car may carry freight
+commit b05f50b, Python 3.12.6, win32, 254 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -66,3 +66,3 @@
+ MEDICAL_CAPABLE = frozenset({"P1", "P2", "P3", "P4"})
+-FREIGHT_CAPABLE = frozenset({"G1", "P1", "P2", "P3", "P4"})
++FREIGHT_CAPABLE = frozenset({"G1", "P1"})
+ FREIGHT_FIRST_CHOICE = "G1"  # tried first; otherwise a capable P-car
+
+$ pytest -q
+1 failed, 670 passed, 1 skipped, 2 warnings in 251.18s (0:04:11)
+
+RESULT: KILLED
+FAILED tests/contract/test_control_center.py::test_CC_03_D_20_D_21_approval_lists_capable_cars

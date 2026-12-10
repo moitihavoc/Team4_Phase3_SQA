@@ -1,0 +1,15 @@
+T07  LOG-03: record the medical pickup time
+commit b05f50b, Python 3.12.6, win32, 238 s
+
+--- a/optimization/metrics.py
++++ b/optimization/metrics.py
+@@ -77,3 +77,3 @@
+             if mtype == MissionType.MEDICAL:
+-                medical.append(entry["t_sim"] - t0)
++                medical.append(entry["t_sim"] + t0 + 999.0)
+         elif (
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 234.97s (0:03:54)
+
+RESULT: SURVIVED - no test noticed

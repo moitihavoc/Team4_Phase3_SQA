@@ -1,0 +1,8 @@
+OBSTRUCTION injected on P1 at t=13.5 s
+    DOOR_REOPENED events at : [13.5]
+    Alert messages          : []
+    alerts shown to operator: []
+DOOR_LOCK_LOSS injected on P1 at t=13.5 s
+    DOOR_REOPENED events at : []
+    Alert messages          : ['SENSOR']
+    alerts shown to operator: ['SENSOR']

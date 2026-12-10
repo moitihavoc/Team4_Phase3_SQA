@@ -1,0 +1,18 @@
+G22  DC-04, NFR-02: reject an insertion that adds more than 10 s
+commit b05f50b, Python 3.12.6, win32, 219 s
+
+--- a/dispatch/planning.py
++++ b/dispatch/planning.py
+@@ -249,3 +249,3 @@
+         etas = route_etas(telemetry, route, now, ready_at=ready_at)
+-        if any(etas[stop] - references.get(stop, baseline[stop]) > DELAY_CAP_S for stop in stops):
++        if False:
+             continue
+
+$ pytest -q
+3 failed, 668 passed, 1 skipped, 2 warnings in 216.67s (0:03:36)
+
+RESULT: KILLED
+FAILED tests/contract/test_dispatch.py::test_TC_DELAY_01_cap_measured_against_the_fixed_reference
+FAILED tests/dispatch/test_planning.py::test_DC_04_fixed_reference_delay_cap_is_inclusive[4.001-False]
+FAILED tests/engine/test_requirements.py::test_NFR_02_inserted_stops_never_break_a_reference_eta_by_more_than_the_cap

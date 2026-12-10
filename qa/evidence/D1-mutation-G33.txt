@@ -1,0 +1,18 @@
+G33  SIM-04: same-time events are ordered by fixed priority category
+commit b05f50b, Python 3.12.6, win32, 172 s
+
+--- a/simulation/bus.py
++++ b/simulation/bus.py
+@@ -173,3 +173,3 @@
+         msg = dataclasses.replace(msg, msg_id=msg_id, deliver_at=deliver_at)
+-        heapq.heappush(self._queue, (deliver_at, int(priority_of(msg)), self._seq, msg))
++        heapq.heappush(self._queue, (deliver_at, 0, self._seq, msg))
+         self._seq += 1
+
+$ pytest -q
+3 failed, 668 passed, 1 skipped, 2 warnings in 169.89s (0:02:49)
+
+RESULT: KILLED
+FAILED tests/contract/test_bus.py::test_SIM_04_same_time_runs_safety_physical_control_input
+FAILED tests/contract/test_cabin.py::test_SIM_04_obstruction_beats_door_close_at_the_same_instant
+FAILED tests/engine/test_wear.py::test_D_78_a_wear_penalty_shifts_calls_to_the_less_worn_car

@@ -1,0 +1,13 @@
+no fault:
+    HANDOFF_OK at  : [46.0]
+    mission status : [(0.0, 'DRAINING')]
+    alerts         : []
+LOAD_SENSOR:
+    HANDOFF_OK at  : [80.0]
+    mission status : [(0.0, 'DRAINING')]
+    alerts         : [(45.2, 'SENSOR')]
+SENSOR_CONFLICT:
+    HANDOFF_OK at  : [80.0]
+    mission status : [(0.0, 'DRAINING')]
+    alerts         : [(45.2, 'SENSOR')]
+RESULT: as the SRS requires

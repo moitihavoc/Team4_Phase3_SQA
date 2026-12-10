@@ -1,0 +1,16 @@
+G23  MED-01, 5.5: MEDICAL comes before new freight work
+commit b05f50b, Python 3.12.6, win32, 228 s
+
+--- a/dispatch/controller.py
++++ b/dispatch/controller.py
+@@ -497,3 +497,3 @@
+             self._missions.values(),
+-            key=lambda item: item.approval.mission_type != MissionType.MEDICAL,
++            key=lambda item: item.approval.mission_type == MissionType.MEDICAL,
+         ):
+
+$ pytest -q
+1 failed, 670 passed, 1 skipped, 2 warnings in 226.22s (0:03:46)
+
+RESULT: KILLED
+FAILED tests/dispatch/test_lifecycle.py::test_MED_01_concurrent_unavailable_missions_prioritize_medical_new_work

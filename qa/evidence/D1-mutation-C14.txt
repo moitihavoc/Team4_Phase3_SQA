@@ -1,0 +1,15 @@
+C14  D-07: 75 kg per passenger
+commit b05f50b, Python 3.12.6, win32, 225 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -45,3 +45,3 @@
+ MAX_LOAD_KG = 1000.0  # above: no motion
+-DEFAULT_PASSENGER_KG = 75.0  # D-07
++DEFAULT_PASSENGER_KG = 80.0  # D-07
+ 
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 222.50s (0:03:42)
+
+RESULT: SURVIVED - no test noticed

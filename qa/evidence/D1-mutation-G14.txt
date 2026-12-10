@@ -1,0 +1,17 @@
+G14  CB-01, SEN-02: NACK with an invalid position (reason POSITION_INVALID)
+commit b05f50b, Python 3.12.6, win32, 258 s
+
+--- a/cabin/proposal.py
++++ b/cabin/proposal.py
+@@ -58,3 +58,3 @@
+     # 3. Sensor evidence (SEN-02): never treat a bad reading as safe
+-    if FaultKind.POSITION_SENSOR in state.faults:
++    if False:
+         return NackReason.POSITION_INVALID
+
+$ pytest -q
+2 failed, 669 passed, 1 skipped, 2 warnings in 255.29s (0:04:15)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_04a_SEN_02_position_sensor_glitch_mid_trip
+FAILED tests/cabin/test_cabin_rules.py::test_CB_01_every_nack_has_a_reason[over3-POSITION_INVALID]
