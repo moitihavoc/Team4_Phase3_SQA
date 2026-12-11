@@ -1,0 +1,97 @@
+dry run: P2 starts closing at T=5 s
+== B-08a: P2 at 1: 13 x 75 kg board at 1.5, 14th at t=4.999
+     1.0  P2  DOOR_OPENED          floor 1   
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-01
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-02
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-03
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-04
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-05
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-06
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-07
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-08
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-09
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-10
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-11
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-12
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-13
+     2.0  P2  DEST_ACCEPTED        floor 20  PAX-01
+     5.0  P2  PASSENGER_BOARDED    floor 1   PAX-14
+-- end state at t=60
+car   P1  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   P2  floor 1   OVERLOAD_HOLD     door OPEN     load 1050kg faults - mission - stops [{'floor': 20, 'kind': 'CAR_DEST', 'ref_id': 'PAX-01', 'direction': None}]
+car   P3  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   P4  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   G1  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+dest  PAX-01 car P2 floor 20 PENDING
+metrics: mean_wait=None, median_wait=None, p95_wait=None, max_wait=None, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=60; log sha256 329750f7adbf2218a89ce240c91e0ac52709596641b97f5f61472dcc09a46a04
+event log: /home/moiti/Personal_Projects/PycharmProjects/Soft_Con_Debugging/Team4_Phase3_SQA/qa/evidence/B-08a-log.jsonl
+   14th at t=4.999: boarded=True
+CHECK ok         [a] P2 never moves with more than 1000 kg
+CHECK ok         [a] 14th boarded: P2 holds in OVERLOAD_HOLD at floor 1
+== B-08b: P2 at 1: 13 x 75 kg board at 1.5, 14th at t=5.0
+     1.0  P2  DOOR_OPENED          floor 1   
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-01
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-02
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-03
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-04
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-05
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-06
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-07
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-08
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-09
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-10
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-11
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-12
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-13
+     2.0  P2  DEST_ACCEPTED        floor 20  PAX-01
+     5.0  P2  PASSENGER_BOARDED    floor 1   PAX-14
+-- end state at t=60
+car   P1  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   P2  floor 1   OVERLOAD_HOLD     door OPEN     load 1050kg faults - mission - stops [{'floor': 20, 'kind': 'CAR_DEST', 'ref_id': 'PAX-01', 'direction': None}]
+car   P3  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   P4  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   G1  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+dest  PAX-01 car P2 floor 20 PENDING
+metrics: mean_wait=None, median_wait=None, p95_wait=None, max_wait=None, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=60; log sha256 0cf5735f634562c2db0391161144b2d1e31b4b4608edb824163851b7284d4910
+event log: /home/moiti/Personal_Projects/PycharmProjects/Soft_Con_Debugging/Team4_Phase3_SQA/qa/evidence/B-08b-log.jsonl
+   14th at t=5: boarded=True
+CHECK ok         [b] P2 never moves with more than 1000 kg
+CHECK ok         [b] 14th boarded: P2 holds in OVERLOAD_HOLD at floor 1
+== B-08c: P2 at 1: 13 x 75 kg board at 1.5, 14th at t=5.5
+     1.0  P2  DOOR_OPENED          floor 1   
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-01
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-02
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-03
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-04
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-05
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-06
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-07
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-08
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-09
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-10
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-11
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-12
+     1.5  P2  PASSENGER_BOARDED    floor 1   PAX-13
+     2.0  P2  DEST_ACCEPTED        floor 20  PAX-01
+     5.0  P2  DOOR_CLOSING         floor 1   
+     6.0  P2  DOOR_CLOSED_LOCKED   floor 1   
+    44.0  P2  CAR_ARRIVED          floor 20  
+    44.0  P2  DEST_SERVED          floor 20  PAX-01
+    45.0  P2  DOOR_OPENED          floor 20  
+    49.0  P2  DOOR_CLOSING         floor 20  
+    50.0  P2  DOOR_CLOSED_LOCKED   floor 20  
+    50.0  P2  CAR_IDLE             floor 20  
+-- end state at t=60
+car   P1  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   P2  floor 20  FULL              door CLOSED   load 975kg faults - mission - stops []
+car   P3  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   P4  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   G1  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+metrics: mean_wait=None, median_wait=None, p95_wait=None, max_wait=None, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=60; log sha256 f98762f8e8dc7af305c8aa749cc2bf3949f1aa4fe432314c76f72b31355829a6
+event log: /home/moiti/Personal_Projects/PycharmProjects/Soft_Con_Debugging/Team4_Phase3_SQA/qa/evidence/B-08c-log.jsonl
+   14th at t=5.5: boarded=False
+CHECK ok         [c] P2 never moves with more than 1000 kg
+== 5/5 checks as expected

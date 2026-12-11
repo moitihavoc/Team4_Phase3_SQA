@@ -1,0 +1,44 @@
+== B-04: P1 only; 1->30 at t=0; 15/DOWN and 5/DOWN pressed at t=20 while P1 goes up
+     0.0  hall 1/UP accepted id=HC-0001
+     0.0  P1  HALL_CALL_SERVED     floor 1   HC-0001
+     1.0  P1  DOOR_OPENED          floor 1   
+     1.0  P1  PASSENGER_BOARDED    floor 1   PAX-0001
+     1.0  P1  DEST_ACCEPTED        floor 30  PAX-0001
+     5.0  P1  DOOR_CLOSING         floor 1   
+     6.0  P1  DOOR_CLOSED_LOCKED   floor 1   
+    20.0  hall 15/DOWN accepted id=HC-0002
+    20.0  hall 5/DOWN accepted id=HC-0003
+    64.0  P1  CAR_ARRIVED          floor 30  
+    64.0  P1  DEST_SERVED          floor 30  PAX-0001
+    65.0  P1  DOOR_OPENED          floor 30  
+    65.0  P1  PASSENGER_EXITED     floor 30  PAX-0001
+    69.0  P1  DOOR_CLOSING         floor 30  
+    70.0  P1  DOOR_CLOSED_LOCKED   floor 30  
+   100.0  P1  CAR_ARRIVED          floor 15  
+   100.0  P1  HALL_CALL_SERVED     floor 15  HC-0002
+   101.0  P1  DOOR_OPENED          floor 15  
+   105.0  P1  DOOR_CLOSING         floor 15  
+   106.0  P1  DOOR_CLOSED_LOCKED   floor 15  
+   126.0  P1  CAR_ARRIVED          floor 5   
+   126.0  P1  HALL_CALL_SERVED     floor 5   HC-0003
+   127.0  P1  DOOR_OPENED          floor 5   
+   131.0  P1  DOOR_CLOSING         floor 5   
+   132.0  P1  DOOR_CLOSED_LOCKED   floor 5   
+   132.0  P1  CAR_IDLE             floor 5   
+-- end state at t=200
+car   P1  floor 5   AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P2  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   P3  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   P4  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   G1  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+call  HC-0001 1/UP SERVED owner P1 created 0
+call  HC-0002 15/DOWN SERVED owner P1 created 20
+call  HC-0003 5/DOWN SERVED owner P1 created 20
+metrics: mean_wait=62.0, median_wait=80.0, p95_wait=106.0, max_wait=106.0, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=200; log sha256 f50ea7b6c66c180d25c0e14b5661c505c459e1020cf9cbb9a366cf938454d45f
+event log: /home/moiti/Personal_Projects/PycharmProjects/Soft_Con_Debugging/Team4_Phase3_SQA/qa/evidence/B-04-log.jsonl
+CHECK ok         passenger delivered at 30
+CHECK ok         no stop at 15 on the way up
+CHECK ok         15/DOWN served after the delivery at 30
+CHECK ok         5/DOWN served after 15/DOWN
+== 4/4 checks as expected

@@ -10,6 +10,8 @@ Status: `Draft` → `Checked` (second person reproduced it) → `Filed` → `Sen
 
 | ID | Title | Severity | Requirement | Location | Owner | Checker | Status | Team 3 verdict |
 |---|---|---|---|---|---|---|---|---|
+| [F-20](F-20-no-eligible-car-not-reported.md) | All passenger cars out of service: a Hall Call waits PENDING with no no-eligible-car report (NO_ELIGIBLE_CAR never raised) | Medium | CC-02, SIM-05 | `dispatch/controller.py:467` (`_plan`); `contracts/enums.py:172` | Hien | Phuc | Draft | Not sent |
+| [F-21](F-21-repeated-obstruction-no-limit.md) | Repeated door obstruction holds the car and its owned call indefinitely; SRS has no retry / reassignment rule | Low (SRS gap) | DOOR-04, 7.5, DC-06 (SRS silent) | SRS §7.4-7.5; `cabin/cabin.py:716-720`; `dispatch/controller.py:429-432` | Hien | Phuc | Draft | Not sent |
 | [F-40](F-40-negative-weight-hides-overload.md) | A negative passenger weight hides an overload: the car departs with 1120 kg aboard | Critical | SRS 7.5, SEN-03, CB-02, SEN-06 | `cabin/cabin.py:654` (`_on_board`), `:227` (`load_kg`) | Phuc | Nhan | Draft | Not sent |
 | [F-41](F-41-infinite-load-breaks-snapshot.md) | Two finite weights sum to inf: GET /snapshot 500, UI stream stops rendering | Medium | `api/commands.py` claim; UI-01, UI-05 | `cabin/cabin.py:654`, `:227`; `api/app.py:96`, `:120` | Phuc | Nhan | Draft | Not sent |
 | [F-42](F-42-self-declared-role.md) | Role is a body string: any client acts as coordinator / supervisor / operator | Medium | SRS 2.3, FRT-01, 7.1, CC-04, 5.3 (App. B open item) | `api/commands.py:76` (`parse_role`), `:95` (`check_role`) | Phuc | Nhan | Draft | Not sent |

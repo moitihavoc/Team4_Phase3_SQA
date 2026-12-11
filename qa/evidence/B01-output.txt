@@ -1,0 +1,31 @@
+== B-01: Hall Calls at 0, 41, -1, 1/DOWN, 40/UP (reject) and 1/UP, 40/DOWN (accept)
+     0.0  hall 0/UP REJECTED FLOOR_OUT_OF_RANGE id=None
+     1.0  hall 41/DOWN REJECTED FLOOR_OUT_OF_RANGE id=None
+     2.0  hall -1/UP REJECTED FLOOR_OUT_OF_RANGE id=None
+     3.0  hall 1/DOWN REJECTED TERMINAL_DIRECTION id=None
+     4.0  hall 40/UP REJECTED TERMINAL_DIRECTION id=None
+     5.0  hall 1/UP accepted id=HC-0001
+     6.0  hall 40/DOWN accepted id=HC-0002
+    43.0  P1  CAR_ARRIVED          floor 1   
+    43.0  P1  HALL_CALL_SERVED     floor 1   HC-0001
+    44.0  P1  DOOR_OPENED          floor 1   
+    46.0  P2  CAR_ARRIVED          floor 40  
+    46.0  P2  HALL_CALL_SERVED     floor 40  HC-0002
+    47.0  P2  DOOR_OPENED          floor 40  
+    48.0  P1  DOOR_CLOSING         floor 1   
+    49.0  P1  DOOR_CLOSED_LOCKED   floor 1   
+    49.0  P1  CAR_IDLE             floor 1   
+    51.0  P2  DOOR_CLOSING         floor 40  
+    52.0  P2  DOOR_CLOSED_LOCKED   floor 40  
+    52.0  P2  CAR_IDLE             floor 40  
+-- end state at t=120
+car   P1  floor 1   AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P2  floor 40  AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P3  floor 20  AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P4  floor 20  AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   G1  floor 20  AUTO              door CLOSED   load 0kg faults - mission - stops []
+call  HC-0001 1/UP SERVED owner P1 created 5
+call  HC-0002 40/DOWN SERVED owner P2 created 6
+metrics: mean_wait=39.0, median_wait=38.0, p95_wait=40.0, max_wait=40.0, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=120; log sha256 b35a593c52ab0a5ce1399732fa0366f240796a270e971d3e77fd4a039c9220fd
+event log: /home/moiti/Personal_Projects/PycharmProjects/Soft_Con_Debugging/Team4_Phase3_SQA/qa/evidence/B-01-log.jsonl

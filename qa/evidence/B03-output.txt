@@ -1,0 +1,38 @@
+== B-03: 27/DOWN pressed at 0, 3, 5 (active), 10 (car open at 27) and 60
+     0.0  hall 27/DOWN accepted id=HC-0001
+     3.0  hall 27/DOWN accepted duplicate id=HC-0001
+     5.0  hall 27/DOWN accepted duplicate id=HC-0001
+     8.0  P1  CAR_ARRIVED          floor 27  
+     8.0  P1  HALL_CALL_SERVED     floor 27  HC-0001
+     9.0  P1  DOOR_OPENED          floor 27  
+    10.0  hall 27/DOWN accepted id=HC-0002
+    10.0  P1  HALL_CALL_SERVED     floor 27  HC-0002
+    10.0  P1  DOOR_OPENED          floor 27  
+    14.0  P1  DOOR_CLOSING         floor 27  
+    15.0  P1  DOOR_CLOSED_LOCKED   floor 27  
+    15.0  P1  CAR_IDLE             floor 27  
+    60.0  hall 27/DOWN accepted id=HC-0003
+    60.0  P1  HALL_CALL_SERVED     floor 27  HC-0003
+    61.0  P1  DOOR_OPENED          floor 27  
+    65.0  P1  DOOR_CLOSING         floor 27  
+    66.0  P1  DOOR_CLOSED_LOCKED   floor 27  
+-- end state at t=120
+car   P1  floor 27  AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P2  floor 1   AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P3  floor 1   AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P4  floor 1   AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   G1  floor 1   AUTO              door CLOSED   load 0kg faults - mission - stops []
+call  HC-0001 27/DOWN SERVED owner P1 created 0
+call  HC-0002 27/DOWN SERVED owner P1 created 10
+call  HC-0003 27/DOWN SERVED owner P1 created 60
+metrics: mean_wait=2.67, median_wait=0.0, p95_wait=8.0, max_wait=8.0, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=120; log sha256 de02439d47786fa07f9b52cf24b5367a4e0962ebc0293e0d0d85c7331f37e47f
+event log: /home/moiti/Personal_Projects/PycharmProjects/Soft_Con_Debugging/Team4_Phase3_SQA/qa/evidence/B-03-log.jsonl
+CHECK ok         t=3 and t=5 return the existing id as duplicates
+CHECK ok         created_at of the first request kept at 0
+CHECK ok         first request served exactly once
+CHECK ok         press at t=10 accepted as a new request (HC-0002)
+CHECK ok         press at t=10 is served (end status SERVED)
+CHECK ok         press at t=60 accepted as a new request (HC-0003)
+CHECK ok         press at t=60 is served (end status SERVED)
+== 7/7 checks as expected

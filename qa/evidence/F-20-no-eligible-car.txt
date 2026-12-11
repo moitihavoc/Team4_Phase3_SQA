@@ -1,0 +1,36 @@
+-- at t=39: call {'request_id': 'HC-0001', 'floor': 10, 'direction': 'UP', 'status': 'PENDING', 'owner': None, 'created_at': 5.0}; alerts ['FAULT:P1', 'FAULT:P2', 'FAULT:P3', 'FAULT:P4']
+CHECK ok         every passenger car in FAULT_HOLD
+CHECK ok         a FAULT alert for each of P1-P4
+CHECK ok         10/UP accepted (SIM-05)
+CHECK ok         10/UP PENDING with no owner while no car is eligible
+CHECK DEVIATION  no-eligible-car reported explicitly (an alert for the call)
+== B-05: P1-P4 MOTION_SERIOUS at t=1; 10/UP at t=5; P2 cleared + recovered at 40/41
+     1.0  ALERT FAULT car=P1 MOTION_SERIOUS
+     1.0  ALERT FAULT car=P2 MOTION_SERIOUS
+     1.0  ALERT FAULT car=P3 MOTION_SERIOUS
+     1.0  ALERT FAULT car=P4 MOTION_SERIOUS
+     5.0  hall 10/UP accepted id=HC-0001
+    41.0  P2  HALL_CALL_SERVED     floor 10  HC-0001
+    42.0  P2  DOOR_OPENED          floor 10  
+    46.0  P2  DOOR_CLOSING         floor 10  
+    47.0  P2  DOOR_CLOSED_LOCKED   floor 10  
+-- end state at t=120
+car   P1  floor 5   FAULT_HOLD        door CLOSED   load 0kg faults MOTION_SERIOUS mission - stops []
+car   P2  floor 10  AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P3  floor 15  FAULT_HOLD        door CLOSED   load 0kg faults MOTION_SERIOUS mission - stops []
+car   P4  floor 20  FAULT_HOLD        door CLOSED   load 0kg faults MOTION_SERIOUS mission - stops []
+car   G1  floor 1   AUTO              door CLOSED   load 0kg faults - mission - stops []
+call  HC-0001 10/UP SERVED owner P2 created 5
+alert FAULT car=P1 MOTION_SERIOUS t=1
+alert FAULT car=P2 MOTION_SERIOUS t=1
+alert FAULT car=P3 MOTION_SERIOUS t=1
+alert FAULT car=P4 MOTION_SERIOUS t=1
+metrics: mean_wait=36.0, median_wait=36.0, p95_wait=36.0, max_wait=36.0, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=120; log sha256 16acdf434a204c8ce88f2c3f355f28d78a11edf7fd740b6bb8fdc243da081440
+event log: /home/moiti/Personal_Projects/PycharmProjects/Soft_Con_Debugging/Team4_Phase3_SQA/qa/evidence/B-05-log.jsonl
+CHECK ok         G1 never serves the ordinary call
+CHECK ok         P2 recovered to AUTO
+CHECK ok         10/UP served by P2 after recovery
+CHECK ok         created_at kept at 5 (EMG-03)
+CHECK ok         P1, P3, P4 still held
+== 9/10 checks as expected; deviations: 1

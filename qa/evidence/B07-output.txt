@@ -1,0 +1,29 @@
+== B-07: P1-P4 in MAINTENANCE, G1 at 3: MEDICAL 2->30 at 0, 10/UP at 1, P2 back at 30
+     0.0  MS-0001 APPROVED
+     0.0  MS-0001 UNAVAILABLE
+     1.0  hall 10/UP accepted id=HC-0001
+    30.0  P2  DRAIN_COMPLETE       floor 12  MS-0001
+    30.0  P2  HANDOFF_OK           floor 12  MS-0001
+    30.0  MS-0001 RESERVED car P2
+    50.0  P2  CAR_ARRIVED          floor 2   
+    51.0  P2  DOOR_OPENED          floor 2   
+-- end state at t=120
+car   P1  floor 36  MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   P2  floor 2   MISSION_EXCLUSIVE door OPEN     load 0kg faults - mission MS-0001 stops [{'floor': 2, 'kind': 'MISSION_PICKUP', 'ref_id': 'MS-0001', 'direction': None}, {'floor': 30, 'kind': 'MISSION_DROPOFF', 'ref_id': 'MS-0001', 'direction': None}]
+car   P3  floor 5   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   P4  floor 28  MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   G1  floor 3   AUTO              door CLOSED   load 0kg faults - mission - stops []
+call  HC-0001 10/UP PENDING owner None created 1
+miss  MS-0001 MEDICAL 2->30 RESERVED car P2
+alert UNAVAILABLE car=None No eligible car for MS-0001 t=0
+metrics: mean_wait=None, median_wait=None, p95_wait=None, max_wait=None, unserved=1, delay_violations=0, fault_reassigned=0
+state STOPPED at t=120; log sha256 78566e912a4310a0c78cb4ea13e469f7f0e356d39fc9f022328ab32232ba1eee
+event log: /home/moiti/Personal_Projects/PycharmProjects/Soft_Con_Debugging/Team4_Phase3_SQA/qa/evidence/B-07-log.jsonl
+CHECK ok         mission UNAVAILABLE before P2 returns
+CHECK ok         G1 excluded as NOT_CAPABLE
+CHECK ok         UNAVAILABLE alert raised
+CHECK ok         G1 never reserved for the mission
+CHECK ok         G1 never serves the ordinary call
+CHECK ok         mission RESERVED on P2 after P2 returns
+CHECK ok         P2 reaches floor 2
+== 7/7 checks as expected

@@ -1,0 +1,71 @@
+obstructions at: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50
+== B-09: P1 at 27 (passenger to 5), 20/DOWN at 2; ten obstructions while closing
+     0.0  hall 27/DOWN accepted id=HC-0001
+     0.0  P1  HALL_CALL_SERVED     floor 27  HC-0001
+     1.0  P1  DOOR_OPENED          floor 27  
+     1.0  P1  PASSENGER_BOARDED    floor 27  PAX-0001
+     1.0  P1  DEST_ACCEPTED        floor 5   PAX-0001
+     2.0  hall 20/DOWN accepted id=HC-0002
+     5.0  P1  DOOR_CLOSING         floor 27  
+     5.0  P1  DOOR_REOPENED        floor 27  
+     6.0  P1  DOOR_OPENED          floor 27  
+    10.0  P1  DOOR_CLOSING         floor 27  
+    10.0  P1  DOOR_REOPENED        floor 27  
+    11.0  P1  DOOR_OPENED          floor 27  
+    15.0  P1  DOOR_CLOSING         floor 27  
+    15.0  P1  DOOR_REOPENED        floor 27  
+    16.0  P1  DOOR_OPENED          floor 27  
+    20.0  P1  DOOR_CLOSING         floor 27  
+    20.0  P1  DOOR_REOPENED        floor 27  
+    21.0  P1  DOOR_OPENED          floor 27  
+    25.0  P1  DOOR_CLOSING         floor 27  
+    25.0  P1  DOOR_REOPENED        floor 27  
+    26.0  P1  DOOR_OPENED          floor 27  
+    30.0  P1  DOOR_CLOSING         floor 27  
+    30.0  P1  DOOR_REOPENED        floor 27  
+    31.0  P1  DOOR_OPENED          floor 27  
+    35.0  P1  DOOR_CLOSING         floor 27  
+    35.0  P1  DOOR_REOPENED        floor 27  
+    36.0  P1  DOOR_OPENED          floor 27  
+    40.0  P1  DOOR_CLOSING         floor 27  
+    40.0  P1  DOOR_REOPENED        floor 27  
+    41.0  P1  DOOR_OPENED          floor 27  
+    45.0  P1  DOOR_CLOSING         floor 27  
+    45.0  P1  DOOR_REOPENED        floor 27  
+    46.0  P1  DOOR_OPENED          floor 27  
+    50.0  P1  DOOR_CLOSING         floor 27  
+    50.0  P1  DOOR_REOPENED        floor 27  
+    51.0  P1  DOOR_OPENED          floor 27  
+    55.0  P1  DOOR_CLOSING         floor 27  
+    56.0  P1  DOOR_CLOSED_LOCKED   floor 27  
+    70.0  P1  CAR_ARRIVED          floor 20  
+    70.0  P1  HALL_CALL_SERVED     floor 20  HC-0002
+    71.0  P1  DOOR_OPENED          floor 20  
+    75.0  P1  DOOR_CLOSING         floor 20  
+    76.0  P1  DOOR_CLOSED_LOCKED   floor 20  
+   106.0  P1  CAR_ARRIVED          floor 5   
+   106.0  P1  DEST_SERVED          floor 5   PAX-0001
+   107.0  P1  DOOR_OPENED          floor 5   
+   107.0  P1  PASSENGER_EXITED     floor 5   PAX-0001
+   111.0  P1  DOOR_CLOSING         floor 5   
+   112.0  P1  DOOR_CLOSED_LOCKED   floor 5   
+   112.0  P1  CAR_IDLE             floor 5   
+-- end state at t=240
+car   P1  floor 5   AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P2  floor 1   AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P3  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   P4  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   G1  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+call  HC-0001 27/DOWN SERVED owner P1 created 0
+call  HC-0002 20/DOWN SERVED owner P1 created 2
+metrics: mean_wait=34.0, median_wait=0.0, p95_wait=68.0, max_wait=68.0, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=240; log sha256 ea03f1939d713d3e3bb5fe484bdcb89ba8fed82f85884555836c715bb83a7035
+event log: /home/moiti/Personal_Projects/PycharmProjects/Soft_Con_Debugging/Team4_Phase3_SQA/qa/evidence/B-09-log.jsonl
+CHECK ok         ten obstructions, ten DOOR_REOPENED
+CHECK ok         P1 did not depart before the last obstruction
+   OBSTRUCTION alerts in the snapshot: 0
+CHECK DEVIATION  an alert event for the obstructions (7.5)
+CHECK ok         passenger delivered to 5
+   20/DOWN served by P1 after 68.0 s (owner P1)
+CHECK ok         20/DOWN eventually served
+== 4/5 checks as expected; deviations: 1

@@ -1,0 +1,10 @@
+dispatch: real | cabin: real | cc: real
+scenario AT-05-ack-lost (seed 0): P1's first ACK is lost. Expect reconciliation and never two owners.
+     0.0  network dropped RouteReply
+     8.0  P1  HALL_CALL_SERVED       floor 27  HC-0001
+    14.0  P1  DOOR_CLOSED_LOCKED     floor 27
+    58.0  P1  DEST_SERVED            floor 5   PAX-0001
+    64.0  P1  DOOR_CLOSED_LOCKED     floor 5
+metrics: mean_wait=8.0, median_wait=8.0, p95_wait=8.0, max_wait=8.0, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=80; log sha256 f5a0c9b485ee59a0a42e804c332ccff63f7a696016618595b714f6c851863165
+log: /tmp/claude-1000/s/684095411090/scratchpad/AT-05-ack-lost.jsonl
