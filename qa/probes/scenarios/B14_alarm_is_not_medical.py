@@ -18,7 +18,8 @@ from simulation.scenario import Scenario
 scenario = Scenario(
     name="B-14",
     description="P1 1->30 with a passenger; ALARM pressed in P1 at t=10",
-    fleet=(CabinInit(car_id="P1", floor=1, passengers=(Passenger(passenger_id="A", destination=30),)),)
+    fleet=(CabinInit(car_id="P1", floor=1,
+                     passengers=(Passenger(passenger_id="A", destination=30),)),)
     + tuple(CabinInit(car_id=c, floor=1) for c in CARS if c != "P1"),
     inputs=(AlarmPressed(t_sim=10.0, car_id="P1"),),
     duration_s=100.0,
@@ -28,7 +29,8 @@ e = run("B-14", scenario)
 snap = e.snapshot()
 kinds = [(a["kind"], a["car_id"]) for a in snap["alerts"]]
 expect("ALARM alert for P1", ("ALARM", "P1") in kinds)
-expect("no MEDICAL alert and no mission", not any(k == "MEDICAL" for k, _ in kinds) and not snap["missions"])
+expect("no MEDICAL alert and no mission",
+       not any(k == "MEDICAL" for k, _ in kinds) and not snap["missions"])
 expect("P1 delivers the passenger at 30",
        [(d.car_id, d.floor) for d in events(e, ServiceEvent, event="DEST_SERVED")] == [("P1", 30)])
 verdict()

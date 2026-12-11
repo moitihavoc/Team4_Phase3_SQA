@@ -23,7 +23,8 @@ a = make("B-10a", at02())
 a.advance_to(30.0)
 a.reset()
 s0 = a.snapshot()
-print(f"(a) after reset: t={s0['t_sim']} calls={len(s0['calls'])} P1 floor={car(s0, 'P1')['floor_display']}")
+print(f"(a) after reset: t={s0['t_sim']} calls={len(s0['calls'])} "
+      f"P1 floor={car(s0, 'P1')['floor_display']}")
 expect("(a) snapshot after reset is the initial state",
        s0["t_sim"] == 0 and not s0["calls"] and car(s0, "P1")["floor_display"] == 31)
 a.start()

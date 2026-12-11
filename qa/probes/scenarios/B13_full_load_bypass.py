@@ -30,5 +30,6 @@ p1_arr = [a.floor for a in events(e, ServiceEvent, car="P1", event="CAR_ARRIVED"
 expect("P1 does not stop at 15", 15 not in p1_arr)
 served = events(e, ServiceEvent, event="HALL_CALL_SERVED")
 expect("15/UP served by P2", [(s.car_id, s.floor) for s in served] == [("P2", 15)])
-expect("all 12 delivered at 30", len([d for d in events(e, ServiceEvent, event="DEST_SERVED") if d.floor == 30]) == 12)
+at30 = [d for d in events(e, ServiceEvent, event="DEST_SERVED") if d.floor == 30]
+expect("all 12 delivered at 30", len(at30) == 12)
 verdict()

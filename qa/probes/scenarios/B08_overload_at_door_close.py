@@ -28,17 +28,21 @@ from simulation.scenario import Scenario
 
 
 def scenario(t14: float | None) -> Scenario:
-    boards = tuple(PassengerBoard(t_sim=1.5, car_id="P2", passenger_id=f"PAX-{i:02d}", weight_kg=75.0)
-                   for i in range(1, 14))
+    boards = tuple(
+        PassengerBoard(t_sim=1.5, car_id="P2", passenger_id=f"PAX-{i:02d}", weight_kg=75.0)
+        for i in range(1, 14)
+    )
     extra = () if t14 is None else (
         PassengerBoard(t_sim=t14, car_id="P2", passenger_id="PAX-14", weight_kg=75.0),)
     return Scenario(
         name="B-08",
         description=f"P2 at 1: 13 x 75 kg board at 1.5, 14th at t={t14}",
         fleet=(CabinInit(car_id="P2", floor=1),)
-        + tuple(CabinInit(car_id=c, floor=1, mode=CabinMode.MAINTENANCE) for c in CARS if c != "P2"),
+        + tuple(CabinInit(car_id=c, floor=1, mode=CabinMode.MAINTENANCE)
+                for c in CARS if c != "P2"),
         inputs=(DoorRequest(t_sim=0.0, car_id="P2", open=True),) + boards
-        + (CabinDestinationPressed(t_sim=2.0, car_id="P2", floor=20, passenger_id="PAX-01"),) + extra,
+        + (CabinDestinationPressed(t_sim=2.0, car_id="P2", floor=20, passenger_id="PAX-01"),)
+        + extra,
         duration_s=60.0,
     )
 
@@ -52,7 +56,8 @@ for tag, t14 in (("a", T - 0.001), ("b", T), ("c", T + 0.5)):
     e = make(f"B-08{tag}", scenario(t14))
     e.advance_to(e.end_t)
     report(f"B-08{tag}", e)
-    boarded = any(m.passenger_id == "PAX-14" for m in events(e, ServiceEvent, car="P2", event="PASSENGER_BOARDED"))
+    boarded = any(m.passenger_id == "PAX-14"
+                  for m in events(e, ServiceEvent, car="P2", event="PASSENGER_BOARDED"))
     over_moving = [m for m in events(e, CabinTelemetry, car="P2") if m.moving and m.load_kg > 1000]
     print(f"   14th at t={t14:g}: boarded={boarded}")
     expect(f"[{tag}] P2 never moves with more than 1000 kg", not over_moving)

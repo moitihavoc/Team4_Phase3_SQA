@@ -46,7 +46,8 @@ st = events(e, MissionStatusUpdate)
 expect("mission UNAVAILABLE before P2 returns",
        any(s.status == "UNAVAILABLE" and s.t_sim < 30 for s in st))
 cands = [c for s in st for c in s.candidates if c.car_id == "G1"]
-expect("G1 excluded as NOT_CAPABLE", bool(cands) and all(c.excluded == "NOT_CAPABLE" for c in cands))
+expect("G1 excluded as NOT_CAPABLE",
+       bool(cands) and all(c.excluded == "NOT_CAPABLE" for c in cands))
 expect("UNAVAILABLE alert raised", any(a["kind"] == "UNAVAILABLE" for a in snap["alerts"]))
 expect("G1 never reserved for the mission", not any(s.car_id == "G1" for s in st))
 expect("G1 never serves the ordinary call",

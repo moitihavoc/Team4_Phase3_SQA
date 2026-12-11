@@ -49,10 +49,12 @@ n_alerts = sum(1 for a in snap["alerts"] if a["kind"] == "OBSTRUCTION")
 print(f"   OBSTRUCTION alerts in the snapshot: {n_alerts}")
 expect("an alert event for the obstructions (7.5)", n_alerts >= 1)
 expect("passenger delivered to 5",
-       [(d.floor, d.passenger_id) for d in events(e, ServiceEvent, event="DEST_SERVED")] == [(5, "PAX-0001")])
+       [(d.floor, d.passenger_id) for d in events(e, ServiceEvent, event="DEST_SERVED")]
+       == [(5, "PAX-0001")])
 rid = next(a.request_id for a in events(e, HallCallAck) if a.floor == 20)
 srv = [s for s in events(e, ServiceEvent, event="HALL_CALL_SERVED") if s.ref_id == rid]
 wait = srv[0].t_sim - 2.0 if srv else None
-print(f"   20/DOWN served by {srv[0].car_id if srv else None} after {wait} s (owner {call(snap, rid)['owner']})")
+by = srv[0].car_id if srv else None
+print(f"   20/DOWN served by {by} after {wait} s (owner {call(snap, rid)['owner']})")
 expect("20/DOWN eventually served", bool(srv))
 verdict()
