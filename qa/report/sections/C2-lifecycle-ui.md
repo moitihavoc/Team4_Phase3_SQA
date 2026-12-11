@@ -2,21 +2,22 @@
 
 ## Scope
 
-This section records seven C-3 lifecycle cases on Team 3's Smart Elevator System.
+This section records eight C-3 lifecycle cases on Team 3's Smart Elevator System. Seven cases exercised the HTTP API. The eighth replayed a valid trace through the command-line interface (CLI).
 
-- Reset from each of the three session states (RUNNING, PAUSED and STOPPED) to the declared AT-01 fleet configuration, as required by SIM-03.
-- A second START while the simulation is already RUNNING, using the session states defined in SIM-01.
-- PAUSE while RUNNING, checking clock time, cabin positions and snapshot visibility under SIM-02.
-- A valid passenger hall call while STOPPED, checking the refusal documented in Team 3's API.
-- A second optimization request while the first GRID run is active, checking the API response and the number of registered runs.
+- Reset from RUNNING, PAUSED and STOPPED to the declared AT-01 fleet configuration (three cases, SIM-03).
+- Send a second START while the simulation is RUNNING, using the session states defined in SIM-01.
+- Send PAUSE while RUNNING and check the clock, cabin positions and snapshot visibility under SIM-02.
+- Submit a valid passenger hall call while STOPPED and check the refusal documented in Team 3's API.
+- Submit a second optimization request while the first GRID run is active and check which runs are registered.
+- Replay a saved AT-01 trace with seed 7 and compare the original and replayed event logs (SIM-03, AC-002-2).
 
 ## Method
 
-The product revision was `b05f50b`. The Team 4 review branch started from `a7109d5`. All six probes sent HTTP requests through the FastAPI application using the real dispatch, cabin and control-center modules. Each probe read `/snapshot` to compare the observed state with the expectation recorded before execution.
+The product revision was `b05f50b`. The Team 4 review branch started from `a7109d5`. Six probe scripts sent HTTP requests through the FastAPI application using the real dispatch, cabin and control-center modules. Each probe read `/snapshot` to compare the observed state with the expectation recorded before execution. The consecutive-reset probe covered two starting states. For the CLI case, Nhan recorded and replayed a trace using `app.headless`.
 
-OpenAI Codex (GPT-6) helped derive the cases from the SRS and Team 3's API documentation and write the probes. Codex ran the baseline and the consecutive-reset probe on Linux with Python 3.12.16. Nhan ran the other five probes on Windows with Python 3.12.
+OpenAI Codex (GPT-6) helped derive the cases from the SRS and Team 3's API documentation and write the probes. Codex ran the baseline and the consecutive-reset probe on Linux with Python 3.12.16. Nhan ran the other five API probes and the CLI replay on Windows with Python 3.12.
 
-| Probe | Test setup | Expected result recorded before execution |
+| Probe or CLI case | Test setup | Expected result recorded before execution |
 |---|---|---|
 | Consecutive resets | Start AT-03 with seed 3, advance to 1 s, reset to AT-01 with seed 7, then repeat the reset immediately. | [Reset from RUNNING and PAUSED](../../probes/lifecycle/C3-reset-expected.md) |
 | Reset from STOPPED | Run AT-01 with seed 0 to completion. Verify STOPPED at 80 s with P1 at floor 5, then reset to AT-01 with seed 7 in the same session. | [Reset from STOPPED](../../probes/lifecycle/C3-reset-from-stopped-expected.md) |
@@ -24,6 +25,7 @@ OpenAI Codex (GPT-6) helped derive the cases from the SRS and Team 3's API docum
 | PAUSE | Start AT-01 with seed 7. At 1 s, send PAUSE. Read the snapshot immediately and after one more runner tick. | [PAUSE while RUNNING](../../probes/lifecycle/C3-pause-while-running-expected.md) |
 | Hall call while STOPPED | Run AT-01 with seed 0 to completion. At 80 s, submit a passenger hall call from floor 10 going UP. Compare the call lists before and after the request. | [Hall call while STOPPED](../../probes/lifecycle/C3-hall-call-while-stopped-expected.md) |
 | Overlapping optimization requests | Submit a GRID run with `quick=true`. Hold the first run open, confirm its ID and RUNNING status in the snapshot, then submit the same request again. | [Second request while a run is active](../../probes/lifecycle/C3-overlapping-optimization-expected.md) |
+| Valid CLI replay | Record AT-01 with seed 7 and retain its event-log SHA-256. Replay the saved trace and compare the full hash. | [Valid AT-01 replay](../../probes/lifecycle/C3-valid-replay-expected.md) |
 
 ## Results
 
@@ -72,6 +74,14 @@ At `b05f50b`, Team 3's API documentation in `api/app.py` specifies HTTP 409 with
 
 **Pass.** The first GRID request returned HTTP 200 and created `RUN-0001`. The snapshot showed that run as RUNNING before the second request. The second request returned HTTP 409 with `ok: false` and reason `INVALID_STATE`. The next snapshot still contained exactly one entry, `RUN-0001`, with status RUNNING. [Run log](../../evidence/C3-overlapping-optimization.txt)
 
+### Valid AT-01 replay through the CLI
+
+**Pass.** Nhan recorded AT-01 with seed 7 and replayed the saved trace using `app.headless`. Both runs ended in STOPPED at 80 s. The replay reported `IDENTICAL`. The original and replayed event logs produced the same SHA-256:
+
+`c97858644329b12c180c3a31bb9e9efb844624543477c411d9e8968b47b8f979`
+
+This establishes a valid-trace control for SIM-03 and AC-002-2 on the tested Windows environment. [Saved trace](../../evidence/C3-valid-replay-trace.jsonl) · [Original run](../../evidence/C3-valid-replay-original.txt) · [Replay output](../../evidence/C3-valid-replay-result.txt)
+
 ### Reproduction commands
 
 Run each command from the repository root with the project Python environment active.
@@ -84,21 +94,22 @@ Run each command from the repository root with the project Python environment ac
 | PAUSE while RUNNING | `python -m qa.probes.lifecycle.pause_while_running` |
 | Hall call while STOPPED | `python -m qa.probes.lifecycle.hall_call_while_stopped` |
 | Second optimization request while a run is active | `python -m qa.probes.lifecycle.overlapping_optimization` |
+| Replay the saved AT-01 trace through the CLI | `python -m app.headless --replay qa/evidence/C3-valid-replay-trace.jsonl` |
 
 ## Findings
 
-All seven cases matched their recorded expectations. No finding was filed for these cases.
+All eight cases matched their recorded expectations. No finding was filed for these cases.
 
 ## What we could not test, and why
 
 The PAUSE probe sampled the clock, cabin positions and session state. Door transitions and scheduled event execution during PAUSE remain unverified because the probe did not observe those events.
 
-Coverage in STOPPED currently includes reset and one valid passenger hall call. Other command/state combinations and replay with truncated, edited or foreign traces remain pending. WebSocket behaviour (C-4) and browser UI testing (C-5) are also pending.
+Coverage in STOPPED includes reset and one valid passenger hall call. Other command/state combinations remain pending. The replay case used a valid trace through the CLI. The HTTP `/sim/replay` endpoint and replay with truncated, edited or foreign traces still need testing. WebSocket behaviour (C-4) and browser UI testing (C-5) are also pending.
 
 ## Verdict on this area
 
-Reset restored the declared AT-01 cabin positions, seed and clock from all three session states. During RUNNING, a repeated START preserved the session and PAUSE held the clock and cabin positions steady. Both refusal cases preserved the relevant records: the rejected hall call left the call list unchanged, and the rejected optimization request left only the original run registered.
+Reset restored the declared AT-01 cabin positions, seed and clock from all three session states. During RUNNING, a repeated START preserved the session and PAUSE held the clock and cabin positions steady. The two refusal cases preserved the relevant records: the rejected hall call left the call list unchanged, and the rejected optimization request left only the original run registered. For the valid AT-01 CLI trace, replay reproduced the original event-log hash.
 
 ## Slide notes
 
-For a reset example, show the snapshots immediately before and after the reset of the completed AT-01 session. Before reset, the session was STOPPED at 80 s with P1 at floor 5. After reset, it was PAUSED at 0 s with P1 back at floor 31. This is a passing control case. A finding for the WS-C2 presentation has yet to be selected. [Evidence for the slide](../../evidence/C3-reset-from-stopped.txt)
+For a reset example, show the snapshots immediately before and after resetting the completed AT-01 session. Before reset, the session was STOPPED at 80 s with P1 at floor 5. After reset, it was PAUSED at 0 s with P1 back at floor 31. This is a passing control case. A finding for the WS-C2 presentation has yet to be selected. [Evidence for the slide](../../evidence/C3-reset-from-stopped.txt)
