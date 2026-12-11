@@ -1,0 +1,258 @@
+E501 Line too long (113 > 100)
+  --> qa/probes/scenarios/B05_all_passenger_cars_faulted.py:51:101
+   |
+49 | ack = events(e, HallCallAck)[0]
+50 | rid = ack.request_id
+51 | print(f"-- at t=39: call {call(mid, rid)}; alerts {[a['kind'] + ':' + str(a['car_id']) for a in mid['alerts']]}")
+   |                                                                                                     ^^^^^^^^^^^^^
+52 | expect("every passenger car in FAULT_HOLD", all(car(mid, c)["mode"] == "FAULT_HOLD" for c in PASSENGER_CARS))
+53 | fault_alerts = {a["car_id"] for a in mid["alerts"] if a["kind"] == "FAULT"}
+   |
+
+E501 Line too long (109 > 100)
+  --> qa/probes/scenarios/B05_all_passenger_cars_faulted.py:52:101
+   |
+50 | rid = ack.request_id
+51 | print(f"-- at t=39: call {call(mid, rid)}; alerts {[a['kind'] + ':' + str(a['car_id']) for a in mid['alerts']]}")
+52 | expect("every passenger car in FAULT_HOLD", all(car(mid, c)["mode"] == "FAULT_HOLD" for c in PASSENGER_CARS))
+   |                                                                                                     ^^^^^^^^^
+53 | fault_alerts = {a["car_id"] for a in mid["alerts"] if a["kind"] == "FAULT"}
+54 | expect("a FAULT alert for each of P1-P4", fault_alerts == set(PASSENGER_CARS))
+   |
+
+E501 Line too long (101 > 100)
+  --> qa/probes/scenarios/B05_all_passenger_cars_faulted.py:68:101
+   |
+66 | expect("10/UP served by P2 after recovery", [(s.car_id, s.floor) for s in served] == [("P2", 10)])
+67 | expect("created_at kept at 5 (EMG-03)", call(end, rid)["created_at"] == 5.0)
+68 | expect("P1, P3, P4 still held", all(car(end, c)["mode"] == "FAULT_HOLD" for c in ("P1", "P3", "P4")))
+   |                                                                                                     ^
+69 | verdict()
+   |
+
+E501 Line too long (104 > 100)
+  --> qa/probes/scenarios/B06_fault_during_pickup.py:37:101
+   |
+35 | expect("P1 in FAULT_HOLD with doors closed", p1["mode"] == "FAULT_HOLD" and p1["door"] == "CLOSED")
+36 | expect("P1 never opened its doors after the fault",
+37 |        not [m for m in events(e, ServiceEvent, car="P1") if m.t_sim >= 3 and m.event == "DOOR_OPENING"])
+   |                                                                                                     ^^^^
+38 | expect("FAULT alert for P1", any(a["kind"] == "FAULT" and a["car_id"] == "P1" for a in snap["alerts"]))
+39 | served = events(e, ServiceEvent, event="HALL_CALL_SERVED")
+   |
+
+E501 Line too long (103 > 100)
+  --> qa/probes/scenarios/B06_fault_during_pickup.py:38:101
+   |
+36 | expect("P1 never opened its doors after the fault",
+37 |        not [m for m in events(e, ServiceEvent, car="P1") if m.t_sim >= 3 and m.event == "DOOR_OPENING"])
+38 | expect("FAULT alert for P1", any(a["kind"] == "FAULT" and a["car_id"] == "P1" for a in snap["alerts"]))
+   |                                                                                                     ^^^
+39 | served = events(e, ServiceEvent, event="HALL_CALL_SERVED")
+40 | expect("call reassigned and served by another car",
+   |
+
+E501 Line too long (101 > 100)
+  --> qa/probes/scenarios/B07_medical_with_only_g1.py:49:101
+   |
+47 |        any(s.status == "UNAVAILABLE" and s.t_sim < 30 for s in st))
+48 | cands = [c for s in st for c in s.candidates if c.car_id == "G1"]
+49 | expect("G1 excluded as NOT_CAPABLE", bool(cands) and all(c.excluded == "NOT_CAPABLE" for c in cands))
+   |                                                                                                     ^
+50 | expect("UNAVAILABLE alert raised", any(a["kind"] == "UNAVAILABLE" for a in snap["alerts"]))
+51 | expect("G1 never reserved for the mission", not any(s.car_id == "G1" for s in st))
+   |
+
+E501 Line too long (102 > 100)
+  --> qa/probes/scenarios/B08_overload_at_door_close.py:31:101
+   |
+30 | def scenario(t14: float | None) -> Scenario:
+31 |     boards = tuple(PassengerBoard(t_sim=1.5, car_id="P2", passenger_id=f"PAX-{i:02d}", weight_kg=75.0)
+   |                                                                                                     ^^
+32 |                    for i in range(1, 14))
+33 |     extra = () if t14 is None else (
+   |
+
+E501 Line too long (101 > 100)
+  --> qa/probes/scenarios/B08_overload_at_door_close.py:39:101
+   |
+37 |         description=f"P2 at 1: 13 x 75 kg board at 1.5, 14th at t={t14}",
+38 |         fleet=(CabinInit(car_id="P2", floor=1),)
+39 |         + tuple(CabinInit(car_id=c, floor=1, mode=CabinMode.MAINTENANCE) for c in CARS if c != "P2"),
+   |                                                                                                     ^
+40 |         inputs=(DoorRequest(t_sim=0.0, car_id="P2", open=True),) + boards
+41 |         + (CabinDestinationPressed(t_sim=2.0, car_id="P2", floor=20, passenger_id="PAX-01"),) + extra,
+   |
+
+E501 Line too long (102 > 100)
+  --> qa/probes/scenarios/B08_overload_at_door_close.py:41:101
+   |
+39 |         + tuple(CabinInit(car_id=c, floor=1, mode=CabinMode.MAINTENANCE) for c in CARS if c != "P2"),
+40 |         inputs=(DoorRequest(t_sim=0.0, car_id="P2", open=True),) + boards
+41 |         + (CabinDestinationPressed(t_sim=2.0, car_id="P2", floor=20, passenger_id="PAX-01"),) + extra,
+   |                                                                                                     ^^
+42 |         duration_s=60.0,
+43 |     )
+   |
+
+E501 Line too long (115 > 100)
+  --> qa/probes/scenarios/B08_overload_at_door_close.py:55:101
+   |
+53 |     e.advance_to(e.end_t)
+54 |     report(f"B-08{tag}", e)
+55 |     boarded = any(m.passenger_id == "PAX-14" for m in events(e, ServiceEvent, car="P2", event="PASSENGER_BOARDED"))
+   |                                                                                                     ^^^^^^^^^^^^^^^
+56 |     over_moving = [m for m in events(e, CabinTelemetry, car="P2") if m.moving and m.load_kg > 1000]
+57 |     print(f"   14th at t={t14:g}: boarded={boarded}")
+   |
+
+E501 Line too long (110 > 100)
+  --> qa/probes/scenarios/B09_obstruction_repeated.py:52:101
+   |
+50 | expect("an alert event for the obstructions (7.5)", n_alerts >= 1)
+51 | expect("passenger delivered to 5",
+52 |        [(d.floor, d.passenger_id) for d in events(e, ServiceEvent, event="DEST_SERVED")] == [(5, "PAX-0001")])
+   |                                                                                                     ^^^^^^^^^^
+53 | rid = next(a.request_id for a in events(e, HallCallAck) if a.floor == 20)
+54 | srv = [s for s in events(e, ServiceEvent, event="HALL_CALL_SERVED") if s.ref_id == rid]
+   |
+
+E501 Line too long (113 > 100)
+  --> qa/probes/scenarios/B09_obstruction_repeated.py:56:101
+   |
+54 | srv = [s for s in events(e, ServiceEvent, event="HALL_CALL_SERVED") if s.ref_id == rid]
+55 | wait = srv[0].t_sim - 2.0 if srv else None
+56 | print(f"   20/DOWN served by {srv[0].car_id if srv else None} after {wait} s (owner {call(snap, rid)['owner']})")
+   |                                                                                                     ^^^^^^^^^^^^^
+57 | expect("20/DOWN eventually served", bool(srv))
+58 | verdict()
+   |
+
+E501 Line too long (109 > 100)
+  --> qa/probes/scenarios/B10_reset_mid_run.py:26:101
+   |
+24 | a.reset()
+25 | s0 = a.snapshot()
+26 | print(f"(a) after reset: t={s0['t_sim']} calls={len(s0['calls'])} P1 floor={car(s0, 'P1')['floor_display']}")
+   |                                                                                                     ^^^^^^^^^
+27 | expect("(a) snapshot after reset is the initial state",
+28 |        s0["t_sim"] == 0 and not s0["calls"] and car(s0, "P1")["floor_display"] == 31)
+   |
+
+E501 Line too long (105 > 100)
+  --> qa/probes/scenarios/B11_conflicting_missions.py:38:101
+   |
+36 |            CabinInit(car_id="G1", floor=3)),
+37 |     inputs=missions + (
+38 |         MissionLoadConfirmed(t_sim=22.0, mission_id="MS-0001", car_id="P2", action=MissionAction.LOADED),
+   |                                                                                                     ^^^^^
+39 |         MissionLoadConfirmed(t_sim=84.0, mission_id="MS-0001", car_id="P2", action=MissionAction.UNLOADED),
+40 |     ),
+   |
+
+E501 Line too long (107 > 100)
+  --> qa/probes/scenarios/B11_conflicting_missions.py:39:101
+   |
+37 |     inputs=missions + (
+38 |         MissionLoadConfirmed(t_sim=22.0, mission_id="MS-0001", car_id="P2", action=MissionAction.LOADED),
+39 |         MissionLoadConfirmed(t_sim=84.0, mission_id="MS-0001", car_id="P2", action=MissionAction.UNLOADED),
+   |                                                                                                     ^^^^^^^
+40 |     ),
+41 |     duration_s=200.0,
+   |
+
+E501 Line too long (109 > 100)
+  --> qa/probes/scenarios/B12_all_cars_moving.py:20:101
+   |
+19 | def loaded(c, floor, dest):
+20 |     return CabinInit(car_id=c, floor=floor, passengers=(Passenger(passenger_id=f"X-{c}", destination=dest),))
+   |                                                                                                     ^^^^^^^^^
+
+E501 Line too long (114 > 100)
+  --> qa/probes/scenarios/B12_all_cars_moving.py:39:101
+   |
+37 | expect("all four passenger cars are moving at t=10", moving - arrived == {"P1", "P2", "P3", "P4"})
+38 | acks = events(e, HallCallAck)
+39 | expect("both calls accepted with a request id", len(acks) == 2 and all(a.accepted and a.request_id for a in acks))
+   |                                                                                                     ^^^^^^^^^^^^^^
+40 | mid = e.snapshot()
+41 | print("   at t=10.5:", [(c["request_id"], c["floor"], c["direction"], c["status"], c["owner"]) for c in mid["calls"]])
+   |
+
+E501 Line too long (118 > 100)
+  --> qa/probes/scenarios/B12_all_cars_moving.py:41:101
+   |
+39 | expect("both calls accepted with a request id", len(acks) == 2 and all(a.accepted and a.request_id for a in acks))
+40 | mid = e.snapshot()
+41 | print("   at t=10.5:", [(c["request_id"], c["floor"], c["direction"], c["status"], c["owner"]) for c in mid["calls"]])
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^
+42 | e.advance_to(e.end_t)
+43 | report("B-12", e)
+   |
+
+E501 Line too long (119 > 100)
+  --> qa/probes/scenarios/B13_full_load_bypass.py:33:101
+   |
+31 | served = events(e, ServiceEvent, event="HALL_CALL_SERVED")
+32 | expect("15/UP served by P2", [(s.car_id, s.floor) for s in served] == [("P2", 15)])
+33 | expect("all 12 delivered at 30", len([d for d in events(e, ServiceEvent, event="DEST_SERVED") if d.floor == 30]) == 12)
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^
+34 | verdict()
+   |
+
+E501 Line too long (103 > 100)
+  --> qa/probes/scenarios/B14_alarm_is_not_medical.py:21:101
+   |
+19 |     name="B-14",
+20 |     description="P1 1->30 with a passenger; ALARM pressed in P1 at t=10",
+21 |     fleet=(CabinInit(car_id="P1", floor=1, passengers=(Passenger(passenger_id="A", destination=30),)),)
+   |                                                                                                     ^^^
+22 |     + tuple(CabinInit(car_id=c, floor=1) for c in CARS if c != "P1"),
+23 |     inputs=(AlarmPressed(t_sim=10.0, car_id="P1"),),
+   |
+
+E501 Line too long (109 > 100)
+  --> qa/probes/scenarios/B14_alarm_is_not_medical.py:31:101
+   |
+29 | kinds = [(a["kind"], a["car_id"]) for a in snap["alerts"]]
+30 | expect("ALARM alert for P1", ("ALARM", "P1") in kinds)
+31 | expect("no MEDICAL alert and no mission", not any(k == "MEDICAL" for k, _ in kinds) and not snap["missions"])
+   |                                                                                                     ^^^^^^^^^
+32 | expect("P1 delivers the passenger at 30",
+33 |        [(d.car_id, d.floor) for d in events(e, ServiceEvent, event="DEST_SERVED")] == [("P1", 30)])
+   |
+
+E501 Line too long (103 > 100)
+  --> qa/probes/scenarios/B15_press_while_closing.py:40:101
+   |
+38 | acks = {a.direction: a for a in events(e, HallCallAck) if a.t_sim == t_press}
+39 | expect("both presses accepted", len(acks) == 2 and all(a.accepted for a in acks.values()))
+40 | expect("both calls served", all(call(snap, a.request_id)["status"] == "SERVED" for a in acks.values()))
+   |                                                                                                     ^^^
+41 | dn = acks.get("DOWN")
+42 | srv = [s for s in events(e, ServiceEvent, event="HALL_CALL_SERVED") if dn and s.ref_id == dn.request_id]
+   |
+
+E501 Line too long (104 > 100)
+  --> qa/probes/scenarios/B15_press_while_closing.py:42:101
+   |
+40 | expect("both calls served", all(call(snap, a.request_id)["status"] == "SERVED" for a in acks.values()))
+41 | dn = acks.get("DOWN")
+42 | srv = [s for s in events(e, ServiceEvent, event="HALL_CALL_SERVED") if dn and s.ref_id == dn.request_id]
+   |                                                                                                     ^^^^
+43 | a30 = [d.t_sim for d in events(e, ServiceEvent, event="DEST_SERVED") if d.passenger_id == "A"]
+44 | print(f"   20/DOWN served by {srv[0].car_id if srv else None} at {srv[0].t_sim if srv else None}; A at 30 at {a30}")
+   |
+
+E501 Line too long (116 > 100)
+  --> qa/probes/scenarios/B15_press_while_closing.py:44:101
+   |
+42 | srv = [s for s in events(e, ServiceEvent, event="HALL_CALL_SERVED") if dn and s.ref_id == dn.request_id]
+43 | a30 = [d.t_sim for d in events(e, ServiceEvent, event="DEST_SERVED") if d.passenger_id == "A"]
+44 | print(f"   20/DOWN served by {srv[0].car_id if srv else None} at {srv[0].t_sim if srv else None}; A at 30 at {a30}")
+   |                                                                                                     ^^^^^^^^^^^^^^^^
+45 | expect("20/DOWN not completed by P1 on its way up",
+46 |        bool(srv) and not (srv[0].car_id == "P1" and a30 and srv[0].t_sim < a30[0]))
+   |
+
+Found 24 errors.

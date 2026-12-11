@@ -1,0 +1,6 @@
+Before reset: {"positions": {"G1": 3.0, "P1": 36.5, "P2": 11.5, "P3": 5.0, "P4": 27.5}, "seed": 3, "state": "RUNNING", "time": 1.0}
+Reset 1: HTTP 200 {"ok":true,"id":null,"reason":null}
+Snapshot 1: {"positions": {"G1": 1.0, "P1": 31.0, "P2": 1.0, "P3": 1.0, "P4": 1.0}, "seed": 7, "state": "PAUSED", "time": 0.0}
+Reset 2: HTTP 200 {"ok":true,"id":null,"reason":null}
+Snapshot 2: {"positions": {"G1": 1.0, "P1": 31.0, "P2": 1.0, "P3": 1.0, "P4": 1.0}, "seed": 7, "state": "PAUSED", "time": 0.0}
+PASS: both resets restored the declared AT-01 positions, seed and initial clock.

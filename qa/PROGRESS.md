@@ -33,8 +33,8 @@ Each person: baseline reproduced (`pytest` 671 passed / 1 skipped, `ruff` clean,
 |---|---|---|---|---|---|---|
 | Baseline reproduced | [ ] | [ ] | [x] | [ ] | [x] | [ ] |
 | SRS read | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| Own branch created | [ ] | [x] | [x] | [ ] | [x] | [ ] |
-| Report section file started | [ ] | [x] | [x] | [ ] | [x] | [ ] |
+| Own branch created | [ ] | [x] | [x] | [x] | [x] | [ ] |
+| Report section file started | [ ] | [x] | [x] | [x] | [x] | [ ] |
 
 - [ ] Felix: `qa/notes/srs-reading.md` written and 30-min walkthrough held
 - [ ] Open points O-1 (dates) and O-2 (Team 3 confirmation) in `decisions.md` settled
@@ -43,7 +43,7 @@ Each person: baseline reproduced (`pytest` 671 passed / 1 skipped, `ruff` clean,
 - [ ] WS-A Felix: matrix started (all 89 IDs listed, verdicts begun)
 - [x] WS-B Hien: AT-01..AT-05 + DEMO compared with README table
 - [ ] WS-C1 Phuc: role probes (C-1) sent; SEC / CC rows read with Felix
-- [ ] WS-C2 Nhan: lifecycle probes (C-3) started
+- [x] WS-C2 Nhan: lifecycle probes (C-3) started
 - [x] WS-D Cuong: scratch worktree set up, first mutations run
 - [ ] WS-E Giap: both studies re-run with `--out qa/evidence/...`
 - [ ] Sync held: duplicates killed, severities agreed, register up to date
