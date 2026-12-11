@@ -1,0 +1,22 @@
+== B-14: P1 1->30 with a passenger; ALARM pressed in P1 at t=10
+    58.0  P1  CAR_ARRIVED          floor 30  
+    58.0  P1  DEST_SERVED          floor 30  A
+    59.0  P1  DOOR_OPENED          floor 30  
+    59.0  P1  PASSENGER_EXITED     floor 30  A
+    63.0  P1  DOOR_CLOSING         floor 30  
+    64.0  P1  DOOR_CLOSED_LOCKED   floor 30  
+    64.0  P1  CAR_IDLE             floor 30  
+-- end state at t=100
+car   P1  floor 30  AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P2  floor 1   AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P3  floor 1   AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P4  floor 1   AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   G1  floor 1   AUTO              door CLOSED   load 0kg faults - mission - stops []
+alert ALARM car=P1 Alarm button pressed t=10
+metrics: mean_wait=None, median_wait=None, p95_wait=None, max_wait=None, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=100; log sha256 fb58dd65c743d0fdd61d122338b3d265cf40752428f72b42d1e143d49de9ce3e
+event log: /home/moiti/Personal_Projects/PycharmProjects/Soft_Con_Debugging/Team4_Phase3_SQA/qa/evidence/B-14-log.jsonl
+CHECK ok         ALARM alert for P1
+CHECK ok         no MEDICAL alert and no mission
+CHECK ok         P1 delivers the passenger at 30
+== 3/3 checks as expected

@@ -1,0 +1,9 @@
+dispatch: real | cabin: real | cc: real
+scenario AT-05-unsafe (seed 0): P1 has conflicting sensors: Dispatch skips it (DC-02) and P2 serves the call.
+    14.0  P2  HALL_CALL_SERVED       floor 27  HC-0001
+    20.0  P2  DOOR_CLOSED_LOCKED     floor 27
+    64.0  P2  DEST_SERVED            floor 5   PAX-0001
+    70.0  P2  DOOR_CLOSED_LOCKED     floor 5
+metrics: mean_wait=14.0, median_wait=14.0, p95_wait=14.0, max_wait=14.0, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=80; log sha256 ee22c7024d482cb73518a87040177b0fb0fdcdc41baaca26f885b8862a4d0602
+log: /tmp/claude-1000/s/684095411090/scratchpad/AT-05-unsafe.jsonl

@@ -1,0 +1,31 @@
+== B-02: P1 idle at 20, others at 1; 20/UP pressed at t=0, destination 30
+     0.0  hall 20/UP accepted id=HC-0001
+     0.0  P1  HALL_CALL_SERVED     floor 20  HC-0001
+     1.0  P1  DOOR_OPENED          floor 20  
+     1.0  P1  PASSENGER_BOARDED    floor 20  PAX-0001
+     1.0  P1  DEST_ACCEPTED        floor 30  PAX-0001
+     5.0  P1  DOOR_CLOSING         floor 20  
+     6.0  P1  DOOR_CLOSED_LOCKED   floor 20  
+    26.0  P1  CAR_ARRIVED          floor 30  
+    26.0  P1  DEST_SERVED          floor 30  PAX-0001
+    27.0  P1  DOOR_OPENED          floor 30  
+    27.0  P1  PASSENGER_EXITED     floor 30  PAX-0001
+    31.0  P1  DOOR_CLOSING         floor 30  
+    32.0  P1  DOOR_CLOSED_LOCKED   floor 30  
+    32.0  P1  CAR_IDLE             floor 30  
+-- end state at t=80
+car   P1  floor 30  AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P2  floor 1   AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P3  floor 1   AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P4  floor 1   AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   G1  floor 1   AUTO              door CLOSED   load 0kg faults - mission - stops []
+call  HC-0001 20/UP SERVED owner P1 created 0
+metrics: mean_wait=0.0, median_wait=0.0, p95_wait=0.0, max_wait=0.0, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=80; log sha256 b825a12e5f6de6ebf039b8f4d7300afe7c22eacec3b81925f63322caf1841665
+event log: /home/moiti/Personal_Projects/PycharmProjects/Soft_Con_Debugging/Team4_Phase3_SQA/qa/evidence/B-02-log.jsonl
+CHECK ok         call served by P1 at floor 20
+CHECK ok         served within 1 s of the press
+CHECK ok         P1 did not leave floor 20 before the pickup
+CHECK ok         passenger delivered to 30
+CHECK ok         no other car moved
+== 5/5 checks as expected

@@ -1,0 +1,36 @@
+== B-06: AT-01 with MOTION_SERIOUS on P1 at t=3, on its way to 27/DOWN
+     0.0  hall 27/DOWN accepted id=HC-0001
+     3.0  P1  CAR_IDLE             floor 30  
+     3.0  ALERT FAULT car=P1 MOTION_SERIOUS
+    55.0  P2  CAR_ARRIVED          floor 27  
+    55.0  P2  HALL_CALL_SERVED     floor 27  HC-0001
+    56.0  P2  DOOR_OPENED          floor 27  
+    56.0  P2  PASSENGER_BOARDED    floor 27  PAX-0001
+    56.0  P2  DEST_ACCEPTED        floor 5   PAX-0001
+    60.0  P2  DOOR_CLOSING         floor 27  
+    61.0  P2  DOOR_CLOSED_LOCKED   floor 27  
+   105.0  P2  CAR_ARRIVED          floor 5   
+   105.0  P2  DEST_SERVED          floor 5   PAX-0001
+   106.0  P2  DOOR_OPENED          floor 5   
+   106.0  P2  PASSENGER_EXITED     floor 5   PAX-0001
+   110.0  P2  DOOR_CLOSING         floor 5   
+   111.0  P2  DOOR_CLOSED_LOCKED   floor 5   
+   111.0  P2  CAR_IDLE             floor 5   
+-- end state at t=200
+car   P1  floor 30  FAULT_HOLD        door CLOSED   load 0kg faults MOTION_SERIOUS mission - stops []
+car   P2  floor 5   AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P3  floor 1   AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P4  floor 1   AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   G1  floor 1   AUTO              door CLOSED   load 0kg faults - mission - stops []
+call  HC-0001 27/DOWN SERVED owner P2 created 0
+alert FAULT car=P1 MOTION_SERIOUS t=3
+metrics: mean_wait=55.0, median_wait=55.0, p95_wait=55.0, max_wait=55.0, unserved=0, delay_violations=0, fault_reassigned=1
+state STOPPED at t=200; log sha256 9d33d0657f7c99be6b1cc84fb6f10e39f91742f02149778f51aaaa7388a466eb
+event log: /home/moiti/Personal_Projects/PycharmProjects/Soft_Con_Debugging/Team4_Phase3_SQA/qa/evidence/B-06-log.jsonl
+CHECK ok         P1 in FAULT_HOLD with doors closed
+CHECK ok         P1 never opened its doors after the fault
+CHECK ok         FAULT alert for P1
+CHECK ok         call reassigned and served by another car
+CHECK ok         created_at kept at 0 (EMG-03)
+CHECK ok         passenger delivered to 5
+== 6/6 checks as expected
