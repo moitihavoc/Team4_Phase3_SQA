@@ -37,11 +37,14 @@ report("B-15", e)
 snap = e.snapshot()
 acks = {a.direction: a for a in events(e, HallCallAck) if a.t_sim == t_press}
 expect("both presses accepted", len(acks) == 2 and all(a.accepted for a in acks.values()))
-expect("both calls served", all(call(snap, a.request_id)["status"] == "SERVED" for a in acks.values()))
+expect("both calls served",
+       all(call(snap, a.request_id)["status"] == "SERVED" for a in acks.values()))
 dn = acks.get("DOWN")
-srv = [s for s in events(e, ServiceEvent, event="HALL_CALL_SERVED") if dn and s.ref_id == dn.request_id]
+srv = [s for s in events(e, ServiceEvent, event="HALL_CALL_SERVED")
+       if dn and s.ref_id == dn.request_id]
 a30 = [d.t_sim for d in events(e, ServiceEvent, event="DEST_SERVED") if d.passenger_id == "A"]
-print(f"   20/DOWN served by {srv[0].car_id if srv else None} at {srv[0].t_sim if srv else None}; A at 30 at {a30}")
+by, at = (srv[0].car_id, srv[0].t_sim) if srv else (None, None)
+print(f"   20/DOWN served by {by} at {at}; A at 30 at {a30}")
 expect("20/DOWN not completed by P1 on its way up",
        bool(srv) and not (srv[0].car_id == "P1" and a30 and srv[0].t_sim < a30[0]))
 verdict()

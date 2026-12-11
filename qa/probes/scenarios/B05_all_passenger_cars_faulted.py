@@ -48,8 +48,10 @@ e.advance_to(39.0)
 mid = e.snapshot()
 ack = events(e, HallCallAck)[0]
 rid = ack.request_id
-print(f"-- at t=39: call {call(mid, rid)}; alerts {[a['kind'] + ':' + str(a['car_id']) for a in mid['alerts']]}")
-expect("every passenger car in FAULT_HOLD", all(car(mid, c)["mode"] == "FAULT_HOLD" for c in PASSENGER_CARS))
+alert_tags = [a["kind"] + ":" + str(a["car_id"]) for a in mid["alerts"]]
+print(f"-- at t=39: call {call(mid, rid)}; alerts {alert_tags}")
+expect("every passenger car in FAULT_HOLD",
+       all(car(mid, c)["mode"] == "FAULT_HOLD" for c in PASSENGER_CARS))
 fault_alerts = {a["car_id"] for a in mid["alerts"] if a["kind"] == "FAULT"}
 expect("a FAULT alert for each of P1-P4", fault_alerts == set(PASSENGER_CARS))
 expect("10/UP accepted (SIM-05)", ack.accepted and rid is not None)
@@ -65,5 +67,6 @@ expect("G1 never serves the ordinary call", all(s.car_id != "G1" for s in served
 expect("P2 recovered to AUTO", car(end, "P2")["mode"] == "AUTO")
 expect("10/UP served by P2 after recovery", [(s.car_id, s.floor) for s in served] == [("P2", 10)])
 expect("created_at kept at 5 (EMG-03)", call(end, rid)["created_at"] == 5.0)
-expect("P1, P3, P4 still held", all(car(end, c)["mode"] == "FAULT_HOLD" for c in ("P1", "P3", "P4")))
+expect("P1, P3, P4 still held",
+       all(car(end, c)["mode"] == "FAULT_HOLD" for c in ("P1", "P3", "P4")))
 verdict()

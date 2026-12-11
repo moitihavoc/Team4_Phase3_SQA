@@ -17,7 +17,8 @@ from simulation.scenario import Scenario
 
 
 def loaded(c, floor, dest):
-    return CabinInit(car_id=c, floor=floor, passengers=(Passenger(passenger_id=f"X-{c}", destination=dest),))
+    return CabinInit(car_id=c, floor=floor,
+                     passengers=(Passenger(passenger_id=f"X-{c}", destination=dest),))
 
 
 scenario = Scenario(
@@ -36,9 +37,12 @@ moving = {m.car_id for m in events(e, ServiceEvent, event="CAR_DEPARTED")}
 arrived = {m.car_id for m in events(e, ServiceEvent, event="CAR_ARRIVED")}
 expect("all four passenger cars are moving at t=10", moving - arrived == {"P1", "P2", "P3", "P4"})
 acks = events(e, HallCallAck)
-expect("both calls accepted with a request id", len(acks) == 2 and all(a.accepted and a.request_id for a in acks))
+expect("both calls accepted with a request id",
+       len(acks) == 2 and all(a.accepted and a.request_id for a in acks))
 mid = e.snapshot()
-print("   at t=10.5:", [(c["request_id"], c["floor"], c["direction"], c["status"], c["owner"]) for c in mid["calls"]])
+print("   at t=10.5:",
+      [(c["request_id"], c["floor"], c["direction"], c["status"], c["owner"])
+       for c in mid["calls"]])
 e.advance_to(e.end_t)
 report("B-12", e)
 end = e.snapshot()
