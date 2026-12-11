@@ -52,16 +52,59 @@ def describe(msg) -> str | None:
     return None
 
 
-def run(probe_id: str, scenario, until: float | None = None, verbose: bool = False) -> Engine:
-    """Run the scenario with the real modules and print the timeline. Returns the engine."""
+def make(probe_id: str, scenario) -> Engine:
+    """A started engine on the real modules, logging to qa/evidence/<ID>-log.jsonl."""
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     modules, _ = module_set("auto", "auto", "auto")
-    log = EVIDENCE / f"{probe_id}-log.jsonl"
-    engine = Engine(modules, scenario, 0, log)
+    engine = Engine(modules, scenario, 0, EVIDENCE / f"{probe_id}-log.jsonl")
     engine.start()
+    return engine
+
+
+def run(probe_id: str, scenario, until: float | None = None, verbose: bool = False) -> Engine:
+    """Run the scenario with the real modules and print the timeline. Returns the engine."""
+    engine = make(probe_id, scenario)
     engine.advance_to(until if until is not None else engine.end_t)
     report(probe_id, engine, verbose)
     return engine
+
+
+def car(snap: dict, car_id: str) -> dict:
+    return next(c for c in snap["cars"] if c["car_id"] == car_id)
+
+
+def call(snap: dict, request_id: str) -> dict | None:
+    return next((c for c in snap["calls"] if c["request_id"] == request_id), None)
+
+
+RESULTS: list[tuple[str, bool]] = []
+
+
+def expect(text: str, ok: bool) -> bool:
+    """Record one check of the SRS expectation written in the probe's docstring."""
+    RESULTS.append((text, ok))
+    print(f"CHECK {'ok       ' if ok else 'DEVIATION'}  {text}")
+    return ok
+
+
+def verdict() -> None:
+    bad = [t for t, ok in RESULTS if not ok]
+    print(f"== {len(RESULTS) - len(bad)}/{len(RESULTS)} checks as expected"
+          + (f"; deviations: {len(bad)}" if bad else ""))
+
+
+def events(engine: Engine, kind=None, car: str | None = None, event: str | None = None):
+    """Delivered messages filtered by class, car and ServiceEvent type."""
+    out = []
+    for m in engine.bus.delivered:
+        if kind is not None and not isinstance(m, kind):
+            continue
+        if car is not None and getattr(m, "car_id", None) != car:
+            continue
+        if event is not None and getattr(m, "event", None) != event:
+            continue
+        out.append(m)
+    return out
 
 
 def report(probe_id: str, engine: Engine, verbose: bool = False) -> None:
