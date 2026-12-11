@@ -2,7 +2,7 @@
 
 ## Scope
 
-This section records ten C-3 lifecycle cases on Team 3's Smart Elevator System. Nine cases exercised the HTTP API. One case used the command-line interface (CLI).
+This section records eleven C-3 lifecycle cases on Team 3's Smart Elevator System. Ten cases exercised the HTTP API. One case used the command-line interface (CLI).
 
 | Area | Cases | Requirement or claim |
 |---|---:|---|
@@ -10,15 +10,16 @@ This section records ten C-3 lifecycle cases on Team 3's Smart Elevator System. 
 | Repeated START while RUNNING | 1 | SIM-01, interpreted for a repeated START |
 | PAUSE while RUNNING | 1 | SIM-02, clock, movement and state visibility |
 | Passenger hall call while STOPPED | 1 | Team 3's documented API refusal |
-| Second optimization request during an active run | 1 | Team 3's documented API refusal and D-68 snapshot format |
+| Second optimization request during an active run | 1 | Team 3's documented API refusal and the D-68 snapshot format |
 | Valid AT-01 replay through the CLI and HTTP API | 2 | SIM-03 and AC-002-2 |
 | HTTP replay of a truncated trace | 1 | Phase 3 C-3 plan and the review team's recorded expectation for incomplete input |
+| HTTP replay of a valid trace with an edited footer hash | 1 | D-59, comparison of the computed event-log SHA-256 with the stored hash |
 
 ## Method
 
-The product revision was `b05f50b`. The Team 4 review branch started from `a7109d5`. Eight HTTP probe scripts exercised nine cases because the consecutive-reset probe checked two starting states. The probes sent requests through FastAPI using the real dispatch, cabin and control-center modules. Each probe read `/snapshot` to compare observable session fields with an expectation recorded before execution.
+The product revision was `b05f50b`. The Team 4 review branch started from `a7109d5`. Nine HTTP probe scripts exercised ten cases because the consecutive-reset probe covered two starting states. The probes sent requests through the FastAPI application using the real dispatch, cabin and control-center modules. They checked each response against an expectation recorded before execution and read `/snapshot` when the case required a state comparison.
 
-OpenAI Codex (GPT-6) helped derive the cases from the SRS, Team 3's API documentation and the Phase 3 plan, and helped write the probes. Codex ran the baseline and the consecutive-reset probe on Linux with Python 3.12.16. Nhan ran the other seven HTTP probes and the CLI replay on Windows with Python 3.12.
+OpenAI Codex (GPT-6) helped derive the cases from the SRS, Team 3's API documentation and the Phase 3 plan, and helped write the probes. Codex ran the baseline and the consecutive-reset probe on Linux with Python 3.12.16. Nhan ran the other eight HTTP probes and the CLI replay on Windows with Python 3.12.
 
 | Probe or CLI case | Test setup | Expected result recorded before execution |
 |---|---|---|
@@ -26,11 +27,12 @@ OpenAI Codex (GPT-6) helped derive the cases from the SRS, Team 3's API document
 | Reset from STOPPED | Run AT-01 with seed 0 to completion. Verify STOPPED at 80 s with P1 at floor 5, then reset to AT-01 with seed 7 in the same session. | [Reset from STOPPED](../../probes/lifecycle/C3-reset-from-stopped-expected.md) |
 | Repeated START | Start AT-01 with seed 7. At 1 s, send START again. Read the snapshot immediately and after one more runner tick. | [START while RUNNING](../../probes/lifecycle/C3-start-while-running-expected.md) |
 | PAUSE | Start AT-01 with seed 7. At 1 s, send PAUSE. Read the snapshot immediately and after one more runner tick. | [PAUSE while RUNNING](../../probes/lifecycle/C3-pause-while-running-expected.md) |
-| Hall call while STOPPED | Run AT-01 with seed 0 to completion. At 80 s, submit a passenger hall call from floor 10 going UP. Compare the call lists before and after the request. | [Hall call while STOPPED](../../probes/lifecycle/C3-hall-call-while-stopped-expected.md) |
-| Overlapping optimization requests | Submit a GRID run with `quick=true`. Hold the first run open, confirm its ID and RUNNING status, then submit the same request again. | [Second request while a run is active](../../probes/lifecycle/C3-overlapping-optimization-expected.md) |
+| Hall call while STOPPED | Run AT-01 with seed 0 to completion. Submit a passenger hall call from floor 10 going UP. Compare the call lists before and after the request. | [Hall call while STOPPED](../../probes/lifecycle/C3-hall-call-while-stopped-expected.md) |
+| Overlapping optimization requests | Submit a GRID run with `quick=true`. Hold it open, confirm its ID and RUNNING status, then submit the same request again. | [Second request while a run is active](../../probes/lifecycle/C3-overlapping-optimization-expected.md) |
 | Valid CLI replay | Record AT-01 with seed 7. Replay the saved trace and compare the full event-log SHA-256 with that of the original run. | [Valid CLI replay](../../probes/lifecycle/C3-valid-replay-expected.md) |
 | Valid HTTP replay | Start in AT-03 with seed 3. Submit the verified AT-01 trace and seed 7 to `/sim/replay`, then read `/snapshot`. | [Valid HTTP replay](../../probes/lifecycle/C3-valid-http-replay-expected.md) |
-| Truncated HTTP replay | Start in AT-03 with seed 3. Submit a separate copy of the AT-01 trace with its final `}` removed. Compare the session state, clock, seed and five cabin positions before and after the request. | [Truncated HTTP replay](../../probes/lifecycle/C3-truncated-http-replay-expected.md) |
+| Truncated HTTP replay | Submit a copy of the AT-01 trace with its final `}` removed. Compare the AT-03 session state, clock, seed and five cabin positions before and after the request. | [Truncated HTTP replay](../../probes/lifecycle/C3-truncated-http-replay-expected.md) |
+| HTTP replay with an edited hash | Change one hexadecimal character in the footer's `log_sha256`. Confirm that the copy differs from the verified trace by exactly one byte, then replay it with seed 7. | [Edited footer hash](../../probes/lifecycle/C3-edited-hash-replay-expected.md) |
 
 ## Results
 
@@ -95,11 +97,17 @@ A subsequent `GET /snapshot` showed STOPPED at 80 s with seed 7, P1 at floor 5 a
 
 ### Truncated AT-01 trace through the HTTP API
 
-The C-3 plan calls for testing a truncated trace. The review team's recorded expectation was that the API would report replay failure and leave the observed session fields unchanged. The HTTP status and reason were recorded as observations.
+The C-3 plan calls for testing a truncated trace. The review team's recorded expectation was that the API would report replay failure and preserve the observed session fields. The probe recorded the actual HTTP status and reason.
 
 Nhan retained the verified 304-byte AT-01 trace and created a separate 301-byte copy by stripping trailing whitespace and removing the final `}`. The operator submitted that copy to `POST /sim/replay` while AT-03 was PAUSED at 0 s with seed 3.
 
 **Pass.** The API returned HTTP 409 with `ok: false`, `id: null` and reason `UNKNOWN_ID`. The snapshot remained readable. Before and after the request, it showed PAUSED at 0 s with seed 3. All five cabin positions matched across the two snapshots: P1 at 36, P2 at 12, P3 at 5, P4 at 28 and G1 at 3. [Incomplete trace](../../evidence/C3-truncated-replay-trace.jsonl) · [Run log](../../evidence/C3-truncated-http-replay.txt)
+
+### HTTP replay with an edited footer hash
+
+Decision D-59 specifies that replay compares the computed event-log SHA-256 with the hash stored in the trace footer. The verified AT-01 trace with seed 7 returned `IDENTICAL`. For the edited copy, Nhan changed the first character of `log_sha256` from `c` to `0`. A byte comparison confirmed that this was the only change. The scenario, seed, inputs and trace structure were preserved.
+
+**Pass.** `POST /sim/replay` returned HTTP 200 with `ok: true`, `id: "DIFFERENT"` and `reason: null`. The API completed the replay and reported the expected hash mismatch. [Edited trace](../../evidence/C3-edited-hash-replay-trace.jsonl) · [Run log](../../evidence/C3-edited-hash-replay.txt)
 
 ### Reproduction commands
 
@@ -116,22 +124,23 @@ Run each command from the repository root with the project Python environment ac
 | Replay the valid AT-01 trace through the CLI | `python -m app.headless --replay qa/evidence/C3-valid-replay-trace.jsonl` |
 | Replay the valid AT-01 trace through the HTTP API | `python -m qa.probes.lifecycle.valid_http_replay` |
 | Submit the truncated AT-01 trace through the HTTP API | `python -m qa.probes.lifecycle.truncated_http_replay` |
+| Replay the AT-01 trace with an edited footer hash | `python -m qa.probes.lifecycle.edited_hash_replay` |
 
 ## Findings
 
-All ten cases matched their recorded expectations. No finding was filed for these cases.
+All eleven cases matched their recorded expectations. No finding was filed for these cases.
 
 ## What we could not test, and why
 
 The PAUSE probe sampled the clock, cabin positions and session state. Door transitions and scheduled event execution during PAUSE remain unverified because the probe did not observe those events.
 
-Coverage in STOPPED includes reset and one valid passenger hall call. Other lifecycle command/state combinations remain pending. Replay coverage includes one valid AT-01 trace through both interfaces and one truncated copy through the HTTP API. Other edited traces and foreign traces remain pending. WebSocket behaviour (C-4) and browser UI testing (C-5) are also pending.
+Coverage in STOPPED includes reset and one valid passenger hall call. Other lifecycle command/state combinations remain pending. Replay coverage includes a valid AT-01 trace through both the CLI and HTTP API, a truncated copy through HTTP, and a structurally valid copy with an edited footer hash through HTTP. Foreign traces remain untested. WebSocket behaviour (C-4) and browser UI testing (C-5) are also pending.
 
 ## Verdict on this area
 
 Reset restored the declared AT-01 cabin positions, seed and clock from all three session states. During RUNNING, repeated START preserved the session and PAUSE held the clock and cabin positions steady. The refused passenger hall call preserved the existing call list, and the refused optimization request left only the original run registered.
 
-For the valid trace, the CLI reproduced the original event-log hash and the HTTP API exposed the expected final AT-01 state. For the truncated trace, the HTTP API reported failure and preserved the observed AT-03 state, clock, seed and cabin positions.
+The three HTTP replay inputs produced distinct, reproducible outcomes. The verified trace returned `IDENTICAL`. The truncated trace returned HTTP 409 and preserved the observed session fields. The one-byte footer edit returned HTTP 200 with `DIFFERENT`, as specified in D-59.
 
 ## Slide notes
 

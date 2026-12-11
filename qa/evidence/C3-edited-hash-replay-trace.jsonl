@@ -1,0 +1,2 @@
+{"contract_version": 1, "modules": {"cabin": "real", "cc": "real", "dispatch": "real"}, "policy": {"R": 3, "W": 5, "version": "POL-0"}, "scenario": "AT-01", "seed": 7, "type": "header"}
+{"end_t": 80.0, "log_sha256": "097858644329b12c180c3a31bb9e9efb844624543477c411d9e8968b47b8f979", "type": "footer"}
