@@ -75,16 +75,19 @@ git push -u origin <your-branch>     # open a PR into main; your checker reviews
 
 ## 5. Filing a finding
 1. Copy [`findings/TEMPLATE.md`](findings/TEMPLATE.md) to `qa/findings/F-xx-<slug>.md`; fill
-   *Requirement* and *Expected* first.
+   *Requirement* and *Expected* first. The template covers the five items the instructor requires
+   for every bug (see "What the instructor expects" in `phase3_plan.md`).
 2. Reproduce, e.g.
    `python -m app.headless --scenario AT-03 --trace qa/evidence/F-xx-trace.jsonl --log qa/evidence/F-xx-log.jsonl`,
    and save the output under `qa/evidence/F-xx-*`.
-3. Pick a severity from the rubric in `phase3_plan.md` (not by feel).
+3. Find the **location**: trace the behaviour to `file:line` in Team 3's code. Fill *Derivation*
+   (manual, or which Gen AI tool and model helped). Pick a severity from the rubric (not by feel).
 4. Your checker (Felix → Hien → Phuc → Nhan → Cuong → Giap → Felix) re-runs the command, signs
    *Checked by*, and sends it back if it lacks a reproduction command or a requirement ID.
 5. Add your row to [`findings/register.md`](findings/register.md) in your PR, and add the finding to
-   your report section. After the freeze Felix sends the filed list to Team 3 and records their
-   response.
+   your report section.
+6. **Send it to Team 3 straight away** (Felix coordinates the channel). Their agree / disagree, with
+   evidence if they disagree, is due Thu 10 Dec 18:00; paste it into *Team 3 review* and the register.
 
 ## 6. Commands that would change Team 3's files — use these forms
 

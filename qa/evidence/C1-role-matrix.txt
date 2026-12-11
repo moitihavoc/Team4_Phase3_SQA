@@ -1,0 +1,88 @@
+# C-1 role matrix: every POST endpoint
+# repo HEAD dcdeb70 (system under review pinned to b05f50b) | Python 3.12.6 | Darwin 27.0.0
+
+endpoint           case                         HTTP reason/detail                      reached  verdict
+/hall-call         no role                       200                                    yes      PASS
+/hall-call         unknown ADMIN                 422 unknown role 'ADMIN'               no       PASS
+/hall-call         any role (PASSENGER)          200                                    yes      PASS
+/destination       no role                       403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/destination       unknown ADMIN                 422 unknown role 'ADMIN'               no       PASS
+/destination       wrong MEDICAL_COORDINATOR     403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/destination       allowed PASSENGER             200                                    yes      PASS
+/passenger/board   no role                       403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/passenger/board   unknown ADMIN                 422 unknown role 'ADMIN'               no       PASS
+/passenger/board   wrong PASSENGER               403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/passenger/board   allowed OPERATOR              200                                    yes      PASS
+/passenger/exit    no role                       403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/passenger/exit    unknown ADMIN                 422 unknown role 'ADMIN'               no       PASS
+/passenger/exit    wrong PASSENGER               403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/passenger/exit    allowed OPERATOR              200                                    yes      PASS
+/door              no role                       403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/door              unknown ADMIN                 422 unknown role 'ADMIN'               no       PASS
+/door              wrong MEDICAL_COORDINATOR     403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/door              allowed PASSENGER             200                                    yes      PASS
+/alarm             no role                       200                                    yes      PASS
+/alarm             unknown ADMIN                 422 unknown role 'ADMIN'               no       PASS
+/alarm             any role (PASSENGER)          200                                    yes      PASS
+/mission           no role                       403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/mission           unknown ADMIN                 422 unknown role 'ADMIN'               no       PASS
+/mission           wrong PASSENGER               403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/mission           allowed BUILDING_STAFF        200                                    yes      PASS
+/mission/confirm   no role                       403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/mission/confirm   unknown ADMIN                 422 unknown role 'ADMIN'               no       PASS
+/mission/confirm   wrong PASSENGER               403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/mission/confirm   allowed BUILDING_STAFF        200                                    yes      PASS
+/fault             no role                       403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/fault             unknown ADMIN                 422 unknown role 'ADMIN'               no       PASS
+/fault             wrong PASSENGER               403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/fault             allowed OPERATOR              200                                    yes      PASS
+/fault/clear       no role                       403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/fault/clear       unknown ADMIN                 422 unknown role 'ADMIN'               no       PASS
+/fault/clear       wrong PASSENGER               403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/fault/clear       allowed MAINTAINER            200                                    yes      PASS
+/fire              no role                       403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/fire              unknown ADMIN                 422 unknown role 'ADMIN'               no       PASS
+/fire              wrong PASSENGER               403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/fire              allowed OPERATOR              200                                    yes      PASS
+/maintenance       no role                       403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/maintenance       unknown ADMIN                 422 unknown role 'ADMIN'               no       PASS
+/maintenance       wrong PASSENGER               403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/maintenance       allowed MAINTAINER            200                                    yes      PASS
+/recovery          no role                       403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/recovery          unknown ADMIN                 422 unknown role 'ADMIN'               no       PASS
+/recovery          wrong PASSENGER               403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/recovery          allowed SUPERVISOR            200                                    yes      PASS
+/alert/ack         no role                       403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/alert/ack         unknown ADMIN                 422 unknown role 'ADMIN'               no       PASS
+/alert/ack         wrong PASSENGER               403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/alert/ack         allowed OPERATOR              200                                    yes      PASS
+/policy/approve    no role                       403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/policy/approve    unknown ADMIN                 422 unknown role 'ADMIN'               no       PASS
+/policy/approve    wrong PASSENGER               403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/policy/approve    allowed SUPERVISOR            200                                    yes      PASS
+/sim/start         no role                       403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/sim/start         unknown ADMIN                 422 unknown role 'ADMIN'               no       PASS
+/sim/start         wrong PASSENGER               403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/sim/start         allowed OPERATOR              200                                    yes      PASS
+/sim/pause         no role                       403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/sim/pause         unknown ADMIN                 422 unknown role 'ADMIN'               no       PASS
+/sim/pause         wrong PASSENGER               403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/sim/pause         allowed OPERATOR              200                                    yes      PASS
+/sim/reset         no role                       403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/sim/reset         unknown ADMIN                 422 unknown role 'ADMIN'               no       PASS
+/sim/reset         wrong PASSENGER               403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/sim/reset         allowed OPERATOR              200                                    yes      PASS
+/sim/replay        no role                       403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/sim/replay        unknown ADMIN                 422 unknown role 'ADMIN'               no       PASS
+/sim/replay        wrong PASSENGER               403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/sim/replay        allowed OPERATOR              409 UNKNOWN_ID                         yes      PASS
+/optimization/run  no role                       403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/optimization/run  unknown ADMIN                 422 unknown role 'ADMIN'               no       PASS
+/optimization/run  wrong PASSENGER               403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/optimization/run  allowed OPERATOR              409 UNKNOWN_ID                         yes      PASS
+/sim/speed         no role                       403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/sim/speed         unknown ADMIN                 422 unknown role 'ADMIN'               no       PASS
+/sim/speed         wrong PASSENGER               403 UNAUTHORIZED_ROLE                  no       PASS audit:yes
+/sim/speed         allowed OPERATOR              200                                    yes      PASS
+
+deviations from the expected role behaviour: 0

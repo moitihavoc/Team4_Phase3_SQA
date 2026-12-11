@@ -1,0 +1,22 @@
+# F-42 any client can claim any role
+# repo HEAD dcdeb70 (system under review pinned to b05f50b) | Python 3.12.6 | Darwin 27.0.0
+
+## A  MEDICAL mission from a client that only *claims* MEDICAL_COORDINATOR
+expected (2.3, FRT-01, 7.1): refused or challenged - no authenticated identity exists
+actual: HTTP 200 {'ok': True, 'id': 'MSG-000009', 'reason': None}
+        mission MS-0001 MEDICAL status=RESERVED car=P2
+        credential checked: none (the role is the string in the request body)
+
+## C  Serious fault, cleared and recovered to AUTO by the same anonymous client
+expected (CC-04, EMG-04): only a supervisor can authorize the return to AUTO
+actual: P3 mode after the fault: FAULT_HOLD
+        /recovery claiming SUPERVISOR: HTTP 200 {'ok': True, 'id': 'MSG-000083', 'reason': None}
+        P3 mode after recovery: AUTO
+        three roles (OPERATOR, MAINTAINER, SUPERVISOR) claimed by one client
+
+## Fire recall from the same anonymous client
+expected: only an authenticated operator can suspend ordinary service
+actual: /fire -> HTTP 200; then a hall call -> HTTP 200
+        calls 20 s later: [(27, 'PENDING', None), (12, 'PENDING', None)]
+        alerts: ['FIRE']
+

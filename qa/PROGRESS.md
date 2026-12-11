@@ -15,9 +15,9 @@ milestone table before each sync. A milestone is done only when every box under 
 | M2 | Testing under way, first sync | Tue 8 Dec, end of day | Every stream has at least one probe committed; duplicates and severities agreed | Not started |
 | M3 | **Finding freeze** | Wed 9 Dec, end of day | Every stream's "done when" met; every finding checked and in the register; matrix closed | Not started |
 | M4 | Sections in | Thu 10 Dec, morning | Six report sections complete from the template | Not started |
-| M5 | Report and deck | Thu 10 Dec, afternoon | Report assembled with shared parts; deck generated; findings sent to Team 3 | Not started |
+| M5 | Report and deck | Thu 10 Dec, afternoon | Team 3's reviews in (18:00); report assembled with the five items per bug; evidence zip built; deck generated | Not started |
 | M6 | Rehearsed | Thu 10 Dec, evening | Two rehearsals done; everyone reproduces their top finding live | Not started |
-| M7 | Submitted / presented | Fri 11 Dec | Report PDF, deck and evidence submitted; presentation given | Not started |
+| M7 | Submitted / presented | Fri 11 Dec | One team submission: report PDF + evidence zip (+ deck); presentation given | Not started |
 
 ### M0 — Repo and plan ready (Mon 7 Dec)
 - [x] Fork with Team 3's code at `b05f50b`, our work only under `qa/`
@@ -31,10 +31,10 @@ Each person: baseline reproduced (`pytest` 671 passed / 1 skipped, `ruff` clean,
 
 | | Felix | Hien | Phuc | Nhan | Cuong | Giap |
 |---|---|---|---|---|---|---|
-| Baseline reproduced | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Baseline reproduced | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
 | SRS read | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| Own branch created | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| Report section file started | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Own branch created | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
+| Report section file started | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
 
 - [ ] Felix: `qa/notes/srs-reading.md` written and 30-min walkthrough held
 - [ ] Open points O-1 (dates) and O-2 (Team 3 confirmation) in `decisions.md` settled
@@ -52,11 +52,12 @@ Each person: baseline reproduced (`pytest` 671 passed / 1 skipped, `ruff` clean,
 Every stream's *Done when* from the plan:
 - [ ] WS-A Felix: all 89 IDs have a verdict; every non-Verified row links a finding; D-01..D-79 cross-checked
 - [ ] WS-B Hien: ≥ 12 new scenarios in `qa/probes/scenarios/`, each with an SRS expectation written before the run
-- [ ] WS-C1 Phuc: every POST endpoint sent ≥ 1 malformed and ≥ 1 wrong-role request
+- [x] WS-C1 Phuc: every POST endpoint sent ≥ 1 malformed and ≥ 1 wrong-role request
 - [ ] WS-C2 Nhan: lifecycle commands tried in every sim state; slow-client claim tested; UI issues screenshotted
 - [ ] WS-D Cuong: ≥ 8 mutations in `qa/results/mutation.md`; coverage summary; every surviving mutation filed
 - [ ] WS-E Giap: both studies compared; replay checked on Python 3.12 and 3.13; every README "done" row has a verdict
-- [ ] Every finding has a reproduction command, a requirement ID / claim, and *Checked by* filled
+- [ ] Every finding has a reproduction command, a requirement ID / claim, a code *Location*, a *Derivation*, and *Checked by* filled
+- [ ] Every checked finding already sent to Team 3 (rolling), with the date recorded
 - [ ] `findings/register.md` complete; nothing filed after this goes in the report body
 
 ### M4 — Sections in (Thu 10 Dec, morning)
@@ -69,7 +70,9 @@ Every stream's *Done when* from the plan:
 - [ ] Shared parts written together: intro, environment, rubric, overall assessment, next steps
 - [ ] Report assembled → `qa/report/Phase3-Review-Report.pdf`
 - [ ] Phuc: deck generated from the report, each stream's evidence and severity on screen
-- [ ] Felix: filed findings sent to Team 3; responses recorded in the register
+- [ ] Team 3's verdict (and argument, if they disagree) pasted into every finding by Thu 18:00; no-answers recorded with the date sent
+- [ ] Every bug in the report has the five items: explanation, location, test case (input / expected / actual), derivation, Team 3's review
+- [ ] Evidence zip `Team4-Phase3-Evidence.zip` built from `qa/evidence/` + `qa/probes/`; every file named after its finding
 
 ### M6 — Rehearsed (Thu 10 Dec, evening)
 - [ ] Rehearsal 1 (full run, timed)
@@ -77,14 +80,14 @@ Every stream's *Done when* from the plan:
 - [ ] Each person reproduced their own top finding live from a clean terminal: Felix [ ] Hien [ ] Phuc [ ] Nhan [ ] Cuong [ ] Giap [ ]
 
 ### M7 — Submitted / presented (Fri 11 Dec)
-- [ ] Report PDF, deck and `qa/evidence/` submitted
+- [ ] One team submission: report PDF + evidence zip (+ deck)
 - [ ] Presentation given
 
 ## Findings count (update at each sync)
 
 | Severity | Felix | Hien | Phuc | Nhan | Cuong | Giap | Total |
 |---|---|---|---|---|---|---|---|
-| Critical | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Critical | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
 | High | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Medium | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Medium | 0 | 0 | 5 | 0 | 0 | 0 | 5 |
 | Low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

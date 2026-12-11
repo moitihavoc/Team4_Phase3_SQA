@@ -1,0 +1,18 @@
+# F-40 negative passenger weight hides an overload
+# repo HEAD dcdeb70 (system under review pinned to b05f50b) | Python 3.12.6 | Darwin 27.0.0
+
+expected: P2 refuses to move (OVERLOAD_HOLD at floor 1) in all three runs;
+          the -1000 kg reading is refused, not used
+
+no ghost                 ghost reply=None
+                         t=33.5 P2 position=1.0 mode=OVERLOAD_HOLD door=OPEN passengers=14 modeled load_kg=1120.0
+                         real load of the 14 passengers: 1120 kg (MAX_LOAD 1000 kg)
+
+ghost weight_kg=-1000    ghost reply={'ok': True, 'id': 'MSG-000065', 'reason': None}
+                         t=33.5 P2 position=14.0 mode=AUTO door=CLOSED passengers=15 modeled load_kg=120.0
+                         real load of the 14 passengers: 1120 kg (MAX_LOAD 1000 kg)
+
+ghost weight_kg=0        ghost reply={'ok': True, 'id': 'MSG-000065', 'reason': None}
+                         t=33.5 P2 position=1.0 mode=OVERLOAD_HOLD door=OPEN passengers=15 modeled load_kg=1120.0
+                         real load of the 14 passengers: 1120 kg (MAX_LOAD 1000 kg)
+

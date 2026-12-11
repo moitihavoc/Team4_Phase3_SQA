@@ -1,0 +1,12 @@
+# F-41 finite weights that sum to infinity
+# repo HEAD dcdeb70 (system under review pinned to b05f50b) | Python 3.12.6 | Darwin 27.0.0
+
+expected: GET /snapshot answers 200 with standard JSON after any accepted input
+
+before: GET /snapshot -> HTTP 200
+/passenger/board HEAVY-1 weight_kg=1e308 -> HTTP 200 {'ok': True, 'id': 'MSG-000065', 'reason': None}
+/passenger/board HEAVY-2 weight_kg=1e308 -> HTTP 200 {'ok': True, 'id': 'MSG-000066', 'reason': None}
+P2 modeled load_kg in module state: inf
+after:  GET /snapshot -> HTTP 500 'Internal Server Error'
+after:  WS /ws push contains the non-JSON token Infinity (browser JSON.parse throws: web/app.js line 153 renders nothing)
+30 s later: GET /snapshot -> HTTP 500 (stays broken until /sim/reset)

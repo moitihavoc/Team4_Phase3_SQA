@@ -14,6 +14,12 @@ Why things are the way they are: [`decisions.md`](decisions.md).
 > report and presents it. Hien takes WS-B (behavioural and scenario testing); WS-C is split between
 > Phuc (C1: access control and input) and Nhan (C2: lifecycle, live stream and UI). Phuc turns the
 > finished report into the slide deck by default.
+>
+> **Instructor's report guide (9 Dec):** the report is a **bug report**, one submission per team,
+> with a **zip of all evidence**. Every finding must give five things, including **where in the code**
+> the bug is, **how the test case was derived (manually or with which Gen AI tool)** and **Team 3's own
+> review** of it. Team 3's review is therefore required, so findings go to Team 3 as soon as they are
+> checked, not after the freeze. See [What the instructor expects](#what-the-instructor-expects).
 
 ## What this phase is
 
@@ -21,6 +27,32 @@ We act as an independent QA team on a system none of us has seen. We **do not mo
 it, test it systematically, check it against the SRS it was built from, and document every issue
 professionally. Phase 3 is 15 % of the course grade: **report 40 %, presentation 40 %, Q&A 20 %**. The
 Q&A is individual: each of us answers for our own workstream.
+
+## What the instructor expects
+
+From the instructor's guide (9 Dec): each team submits **one report on the bugs found in the
+implementation**, plus a **zip file containing all the evidence**. Only one submission per team.
+For every bug the report must clearly give:
+
+| # | The instructor asks for | Where it comes from in our process |
+|---|---|---|
+| 1 | Brief explanation of the bug | Finding title + *Summary* in `findings/F-xx-*.md` |
+| 2 | Location where the bug was found (file, line number, …) | *Location*: `path/to/file.py:line` (function) at `b05f50b`, found by reading the code behind the failing behaviour |
+| 3 | Test case that revealed it (input, expected output, actual output) | *Steps* (the one command / probe file), *Expected* (from the SRS), *Actual* (the output) |
+| 4 | How the test case was derived (manually, or automatically with a Gen AI tool — which tool) | *Derivation*: e.g. "manual, from SRS SYS-03" or "probe generated with Claude Code (Claude Opus 5.5), expected result written by hand from the SRS" |
+| 5 | Implementation team's review (agree / disagree; if they disagree, their evidence or argument) | *Team 3 review*: their verdict and argument, quoted, with date. If no answer by the deadline, say so |
+
+What this changes for everyone:
+- **A behaviour is not a finding until it has a location.** When a probe shows a deviation, trace it
+  to the code (`grep`, read the handler) and give `file:line`. If it is a gap in the SRS rather than
+  the code, say "SRS (Team 2), section x.y" as the location.
+- **Be honest about AI use.** Any probe, script or test case that an AI tool helped write says so in
+  *Derivation*, naming the tool. The expected result must still come from the SRS, by hand.
+- **Team 3's review is part of the deliverable.** Send each finding to Team 3 as soon as it is
+  *Checked* (rolling, from today), ask for agree / disagree with evidence by **Thu 10 Dec 18:00**, and
+  paste their answer into the finding. Felix coordinates the hand-off; each owner chases their own.
+- **Evidence is submitted as a zip.** Everything a finding cites must be in `qa/evidence/` with the
+  finding ID in its name, so the zip is just that folder plus the probes.
 
 ## The system under review
 
@@ -148,7 +180,8 @@ This matrix is the spine of the report.
 - **A-4 Cross-check `DECISIONS.md` (D-01…D-79).** Flag every decision that changes observable
   behaviour against the SRS. D-76 is the clearest; find the rest.
 - **A-0 Coordination.** Chair the day-2 sync; kill duplicate findings early; confirm the dates
-  below; after the freeze, send the filed list to Team 3 and record their response in the register.
+  below; send each checked finding to Team 3 as it comes (rolling, from 9 Dec), collect their
+  agree / disagree with evidence by Thu 10 Dec 18:00, and make sure it is recorded in each finding.
 
 | | |
 |---|---|
@@ -284,10 +317,13 @@ assessment, and what we would test next. Drafted together at the Thursday sessio
 most of it already exists in this plan and the baseline table above. Tone: constructive and specific.
 This is a strong implementation; say so, then show exactly where it stops.
 
-**Report structure** — scope and method → environment and what we verified → severity rubric →
-requirements conformance (WS-A) → behaviour and scenarios (WS-B) → API, lifecycle and UI (WS-C1,
-WS-C2) → test-suite quality (WS-D) → reproducibility and claims (WS-E) → all findings by severity
-(from the register) → what we could not test → overall assessment.
+**Report structure** — the instructor wants a bug report, so the findings are the body:
+scope and method (including how test cases were derived and which Gen AI tools were used) →
+environment and what we verified → severity rubric → **bugs found, by severity: for each, the five
+items (explanation, location, test case with input / expected / actual, derivation, Team 3's
+review)** → per-stream summaries (WS-A conformance, WS-B scenarios, WS-C1/C2 API, lifecycle and UI,
+WS-D test quality, WS-E reproducibility) → what we could not test → overall assessment →
+appendix: evidence index (file in the zip → finding ID).
 
 **Slides** — Phuc generates the deck from the finished report by default; it is a quick job, not a
 workstream. Each stream gets its own slides with its own evidence on screen and severity visible:
@@ -298,11 +334,15 @@ overall assessment and what we would test next.
 attacks a severity rating. Everyone reproduces their own top finding live from a clean terminal.
 
 **The register** — `qa/findings/register.md`; each owner adds their own rows in their PR. Duplicates
-are resolved at the syncs; Felix sends the filed list to Team 3 after the freeze.
+are resolved at the syncs. Each checked finding is sent to Team 3 straight away (Felix coordinates);
+their verdict goes in the register and their argument in the finding file.
+
+**Evidence zip** — one zip of `qa/evidence/` and `qa/probes/`, named
+`Team4-Phase3-Evidence.zip`, every file named after the finding or task it supports.
 
 | | |
 |---|---|
-| Deliverable | `qa/report/Phase3-Review-Report.pdf`, the slide deck, a complete `qa/evidence/` |
+| Deliverable | `qa/report/Phase3-Review-Report.pdf`, `Team4-Phase3-Evidence.zip`, the slide deck — one submission for the team |
 | Done when | Every section in by Thu morning, report assembled Thu, two rehearsals done, every finding reproducible live by its owner |
 | Everyone ready to answer | How did you decide the severity of your top finding? What did you not test, and why? What is your verdict on your area? |
 
@@ -316,8 +356,8 @@ Felix (A-0) to confirm or adjust.
 | Mon 7 Dec (Day 1) | Everyone reads the SRS end to end and sets up (SETUP.md). Repo, template, rubric in place. 30-min SRS walkthrough. | all |
 | Tue 8 Dec (Day 2) | Testing starts in parallel: B, C1, C2, D, E. Felix begins the matrix. Everyone starts their report section. **Sync at end of day** — compare findings, kill duplicates, agree severities. | all |
 | Wed 9 Dec (Day 3–4) | Testing continues; findings filed as found, not collected on a laptop; checkers send back anything missing a reproduction command. **Finding freeze at end of day**; Felix closes the matrix. Later finds go into "what we could not test". | all |
-| Thu 10 Dec (Day 5) | Every section in by morning. Shared parts drafted together, report assembled. Phuc generates the deck. Felix sends the filed list to Team 3. Two rehearsals, the second with interruptions. | all |
-| Fri 11 Dec (Day 6) | Submit / present. Everyone able to reproduce their own top finding live, from a clean terminal. | all |
+| Thu 10 Dec (Day 5) | Every section in by morning. Team 3's reviews due **18:00** and pasted into each finding. Shared parts drafted together, report assembled. Phuc generates the deck. Evidence zip built. Two rehearsals, the second with interruptions. | all |
+| Fri 11 Dec (Day 6) | One team submission: report PDF + evidence zip (+ deck). Present. Everyone able to reproduce their own top finding live, from a clean terminal. | all |
 
 ## What would make this phase fail
 
@@ -326,6 +366,8 @@ Felix (A-0) to confirm or adjust.
 | We click the UI and file cosmetic bugs | No requirement ID or claim behind a finding means Low, by definition. The matrix and the mutation probing carry the report. |
 | Somebody fixes a bug instead of reporting it | Evaluate, do not modify. No commit touches anything outside `qa/`; mutation runs happen in a scratch worktree. |
 | A finding cannot be reproduced in the Q&A | One command per finding, checked by a second person before it is filed. |
+| Team 3 has no time to review our findings | Send each finding as soon as it is checked, not after the freeze; deadline Thu 18:00; if they do not answer, the report says so with the date we sent it. |
+| A finding has no code location | Trace every deviation to `file:line` before filing; SRS gaps are located in the SRS section instead. |
 | Everything lands on the last evening | Finding freeze Wed 9 Dec. Each owner writes their section and saves evidence as they test, from day 2. |
 | Six sections read like six reports | One section template, one rubric, one register; shared parts and the overall assessment written together on Thursday. |
 | The report is thin because the system is good | Then we say so, with evidence; the contribution is the conformance matrix and the mutation probing. A rigorous method that finds little beats a padded list. |

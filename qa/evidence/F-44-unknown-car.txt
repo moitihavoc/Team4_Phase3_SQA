@@ -1,0 +1,19 @@
+# F-44 commands for cars that do not exist
+# repo HEAD dcdeb70 (system under review pinned to b05f50b) | Python 3.12.6 | Darwin 27.0.0
+
+expected: refused with a reason (e.g. UNKNOWN_ID); no alert for a non-existent car
+
+car_id='P9': /alarm 200 ok=True; /door 200 ok=True; /destination 200 ok=True; /passenger/board 200 ok=True; /fault 200 ok=True; /maintenance 200 ok=True; /recovery 200 ok=True
+    operator alerts now: [('ALARM', 'P9')]
+car_id='': /alarm 200 ok=True; /door 200 ok=True; /destination 200 ok=True; /passenger/board 200 ok=True; /fault 200 ok=True; /maintenance 200 ok=True; /recovery 200 ok=True
+    operator alerts now: [('ALARM', '')]
+car_id='p1': /alarm 200 ok=True; /door 200 ok=True; /destination 200 ok=True; /passenger/board 200 ok=True; /fault 200 ok=True; /maintenance 200 ok=True; /recovery 200 ok=True
+    operator alerts now: [('ALARM', 'p1')]
+
+## an anonymous /alarm with a 2 MB car_id, five times
+snapshot size before: 2,245 bytes; after: 20,974,529 bytes (pushed to every /ws client after every processed timestamp)
+
+## destination floors out of range (passenger A boarded in P2)
+/destination floor=0: HTTP 200 ok=True (the Cabin later rejects it FLOOR_OUT_OF_RANGE in the event log only)
+/destination floor=41: HTTP 200 ok=True (the Cabin later rejects it FLOOR_OUT_OF_RANGE in the event log only)
+/destination floor=-3: HTTP 200 ok=True (the Cabin later rejects it FLOOR_OUT_OF_RANGE in the event log only)
