@@ -1,0 +1,14 @@
+$ python qa/probes/conformance/f03_maintenance_exit_skips_readiness.py
+# commit b05f50b + qa/, Python 3.13.18, Linux x86_64, 2026-12-08
+Run 1 maintenance, work never recorded done:
+   mode timeline [(0.0, 'AUTO'), (1.0, 'MAINTENANCE'), (5.0, 'AUTO')]
+   at t=12: mode=AUTO faults=[]
+   VERDICT: RETURNED TO AUTO
+Run 2 maintenance + active POSITION_SENSOR fault:
+   mode timeline [(0.0, 'AUTO'), (1.0, 'MAINTENANCE'), (5.0, 'AUTO')]
+   at t=12: mode=AUTO faults=['POSITION_SENSOR']
+   VERDICT: RETURNED TO AUTO
+Run 3 control: FAULT_HOLD + active POSITION_SENSOR fault:
+   mode timeline [(0.0, 'AUTO'), (1.0, 'FAULT_HOLD')]
+   at t=12: mode=FAULT_HOLD faults=['POSITION_SENSOR']
+   VERDICT: still held

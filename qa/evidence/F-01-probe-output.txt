@@ -1,0 +1,8 @@
+$ python qa/probes/conformance/f01_door_opens_without_valid_door_zone.py
+# commit b05f50b + qa/, Python 3.13.18, Linux x86_64, 2026-12-08
+fault=POSITION_SENSOR: door events [(2.0, 'DOOR_OPENING'), (3.0, 'DOOR_OPENED'), (7.0, 'DOOR_CLOSING'), (8.0, 'DOOR_CLOSED_LOCKED')]
+   telemetry (door, sensors_valid) after the request: [('CLOSED', False), ('CLOSING', False), ('OPEN', False), ('OPENING', False)]; door_zone=['True']
+   VERDICT: DOOR OPENED WITH INVALID SENSORS
+fault=SENSOR_CONFLICT: door events [(2.0, 'DOOR_OPENING'), (3.0, 'DOOR_OPENED'), (7.0, 'DOOR_CLOSING'), (8.0, 'DOOR_CLOSED_LOCKED')]
+   telemetry (door, sensors_valid) after the request: [('CLOSED', False), ('CLOSING', False), ('OPEN', False), ('OPENING', False)]; door_zone=['True']
+   VERDICT: DOOR OPENED WITH INVALID SENSORS

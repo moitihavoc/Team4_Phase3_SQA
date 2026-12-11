@@ -31,16 +31,16 @@ Each person: baseline reproduced (`pytest` 671 passed / 1 skipped, `ruff` clean,
 
 | | Felix | Hien | Phuc | Nhan | Cuong | Giap |
 |---|---|---|---|---|---|---|
-| Baseline reproduced | [ ] | [ ] | [x] | [ ] | [x] | [ ] |
-| SRS read | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| Own branch created | [ ] | [x] | [x] | [x] | [x] | [ ] |
-| Report section file started | [ ] | [x] | [x] | [x] | [x] | [ ] |
+| Baseline reproduced | [x] | [ ] | [x] | [ ] | [x] | [ ] |
+| SRS read | [x] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Own branch created | [x] | [x] | [x] | [x] | [x] | [ ] |
+| Report section file started | [x] | [x] | [x] | [x] | [x] | [ ] |
 
-- [ ] Felix: `qa/notes/srs-reading.md` written and 30-min walkthrough held
+- [ ] Felix: `qa/notes/srs-reading.md` written (done) and 30-min walkthrough held
 - [ ] Open points O-1 (dates) and O-2 (Team 3 confirmation) in `decisions.md` settled
 
 ### M2 — Testing under way, first sync (Tue 8 Dec, end of day)
-- [ ] WS-A Felix: matrix started (all 89 IDs listed, verdicts begun)
+- [x] WS-A Felix: matrix started (all 89 IDs listed, verdicts begun)
 - [x] WS-B Hien: AT-01..AT-05 + DEMO compared with README table
 - [ ] WS-C1 Phuc: role probes (C-1) sent; SEC / CC rows read with Felix
 - [x] WS-C2 Nhan: lifecycle probes (C-3) started
@@ -50,7 +50,7 @@ Each person: baseline reproduced (`pytest` 671 passed / 1 skipped, `ruff` clean,
 
 ### M3 — Finding freeze (Wed 9 Dec, end of day)
 Every stream's *Done when* from the plan:
-- [ ] WS-A Felix: all 89 IDs have a verdict; every non-Verified row links a finding; D-01..D-79 cross-checked
+- [x] WS-A Felix: all 89 IDs have a verdict; every non-Verified row links a finding; D-01..D-79 cross-checked
 - [x] WS-B Hien: ≥ 12 new scenarios in `qa/probes/scenarios/`, each with an SRS expectation written before the run
 - [x] WS-C1 Phuc: every POST endpoint sent ≥ 1 malformed and ≥ 1 wrong-role request
 - [ ] WS-C2 Nhan: lifecycle commands tried in every sim state; slow-client claim tested; UI issues screenshotted
@@ -63,8 +63,8 @@ Every stream's *Done when* from the plan:
 ### M4 — Sections in (Thu 10 Dec, morning)
 | | A Felix | B Hien | C1 Phuc | C2 Nhan | D Cuong | E Giap |
 |---|---|---|---|---|---|---|
-| Section complete (`qa/report/sections/`) | [ ] | [x] | [ ] | [ ] | [ ] | [ ] |
-| Slide notes filled in | [ ] | [x] | [ ] | [ ] | [x] | [ ] |
+| Section complete (`qa/report/sections/`) | [x] | [x] | [ ] | [ ] | [ ] | [ ] |
+| Slide notes filled in | [x] | [x] | [ ] | [ ] | [x] | [ ] |
 
 ### M5 — Report and deck (Thu 10 Dec, afternoon)
 - [ ] Shared parts written together: intro, environment, rubric, overall assessment, next steps
@@ -88,6 +88,6 @@ Every stream's *Done when* from the plan:
 | Severity | Felix | Hien | Phuc | Nhan | Cuong | Giap | Total |
 |---|---|---|---|---|---|---|---|
 | Critical | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
-| High | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Medium | 0 | 1 | 5 | 0 | 3 | 0 | 9 |
-| Low | 0 | 1 | 0 | 0 | 5 | 0 | 6 |
+| High | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| Medium | 3 | 1 | 5 | 0 | 3 | 0 | 12 |
+| Low | 1 | 1 | 0 | 0 | 5 | 0 | 7 |
