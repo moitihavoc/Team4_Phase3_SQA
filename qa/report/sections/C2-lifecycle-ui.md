@@ -3,6 +3,7 @@
 ## Scope
 
 This section covers operator reset under SRS v1.1 SIM-03. Two probes tested reset from all three session states listed in SIM-01: RUNNING, PAUSED and STOPPED.
+This section also covers a repeated START while the simulation is already RUNNING (SIM-01).
 
 ## Method
 
@@ -46,13 +47,27 @@ For each reset, the expected result was an accepted request, simulated time 0, s
 
 [Run log for RUNNING and PAUSED](../../evidence/C3-reset-twice.txt) · [Run log for STOPPED](../../evidence/C3-reset-from-stopped.txt)
 
+### Repeated START while RUNNING
+
+Nhan ran this probe on Windows with Python 3.12. OpenAI Codex helped draft the
+probe. The expected behaviour was recorded before execution: a second START
+should preserve the running session and allow the clock to continue. SIM-01
+defines the session states but does not specify an HTTP status for repeated START.
+[Expected result](../../probes/lifecycle/C3-start-while-running-expected.md)
+
+| Action | Observed result | Verdict |
+|---|---|---|
+| Send START again while AT-01 is RUNNING at 1 s with seed 7. | HTTP 200, `ok: true`. Immediately afterwards, the state was still RUNNING at 1 s, with the same seed and all five cabin positions unchanged. One simulated second later, the clock reached 2 s and P1 moved from 30.5 to 30.0. | Pass |
+
+Run from the repository root: `python -m qa.probes.lifecycle.start_while_running`.
+[Run log](../../evidence/C3-start-while-running.txt)
 ## Findings
 
 Neither probe showed a deviation from the SIM-03 reset expectation.
 
 ## What we could not test, and why
 
-This round covered the reset command. The remaining lifecycle commands, WebSocket behaviour and browser UI are pending.
+So far, we have tested reset from all three session states and repeated START while RUNNING. Other lifecycle cases, WebSocket behaviour and browser UI testing are still pending.
 
 ## Verdict on this area
 
