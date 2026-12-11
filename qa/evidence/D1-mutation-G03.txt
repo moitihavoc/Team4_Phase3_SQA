@@ -1,0 +1,15 @@
+G03  MOVE-02, SEN-02: motion only with valid position and load readings
+commit b05f50b, Python 3.12.6, win32, 264 s
+
+--- a/cabin/cabin.py
++++ b/cabin/cabin.py
+@@ -391,3 +391,3 @@
+             and self._locked()
+-            and self._sensors_valid()
++            and True
+             and self.load_kg <= MAX_LOAD_KG
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 261.34s (0:04:21)
+
+RESULT: SURVIVED - no test noticed

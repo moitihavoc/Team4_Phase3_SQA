@@ -1,0 +1,17 @@
+T02  NFR-06, LOG-04: runs record fitness values and invalid candidates
+commit b05f50b, Python 3.12.6, win32, 236 s
+
+--- a/optimization/report.py
++++ b/optimization/report.py
+@@ -350,4 +350,4 @@
+                     "theta": theta,
+-                    "objective": e.objective,
+-                    "rejected": e.rejected,
++                    "objective": None,
++                    "rejected": (),
+                     "runs": theta_runs(e),
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 233.03s (0:03:53)
+
+RESULT: SURVIVED - no test noticed

@@ -1,0 +1,20 @@
+G27  REQ-04: after a NACK try the next eligible car, not the same one again
+commit b05f50b, Python 3.12.6, win32, 205 s
+
+--- a/dispatch/controller.py
++++ b/dispatch/controller.py
+@@ -447,3 +447,3 @@
+                     continue
+-                if call.rejected.get(car_id) == car_fingerprint(telemetry):
++                if False:
+                     continue
+
+$ pytest -q
+5 failed, 666 passed, 1 skipped, 2 warnings in 202.73s (0:03:22)
+
+RESULT: KILLED
+FAILED tests/cabin/test_system_stress.py::test_SY_20_NFR_05_whole_system_replay_is_identical
+FAILED tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[2]
+FAILED tests/contract/test_dispatch.py::test_REQ_04_nack_moves_the_call_to_another_car
+FAILED tests/dispatch/test_lifecycle.py::test_REQ_04_late_ack_from_rejected_command_cannot_steal_new_reservation
+FAILED tests/dispatch/test_lifecycle.py::test_REQ_04_nack_suppression_survives_unchanged_heartbeats

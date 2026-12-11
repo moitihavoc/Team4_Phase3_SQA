@@ -1,0 +1,15 @@
+T04  UI-02: the indicator goes out only after verified service
+commit b05f50b, Python 3.12.6, win32, 277 s
+
+--- a/web/app.js
++++ b/web/app.js
+@@ -404,3 +404,3 @@
+   for (const c of snap.calls) {
+-    if (c.status === "SERVED") continue;
++    if (c.status === "ASSIGNED") continue;
+     const owned = c.status === "ASSIGNED" || c.status === "RESERVED";
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 274.42s (0:04:34)
+
+RESULT: SURVIVED - no test noticed

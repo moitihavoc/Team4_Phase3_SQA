@@ -1,0 +1,18 @@
+C08  MOVE-06: one-floor insertion cutoff
+commit b05f50b, Python 3.12.6, win32, 263 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -39,3 +39,3 @@
+ DOOR_CLOSING_S = 1.0  # D-03; OPENING + OPEN + CLOSING == DWELL_S
+-INSERT_CUTOFF_FLOORS = 1.0  # MOVE-06: need at least this distance to a new stop
++INSERT_CUTOFF_FLOORS = 0.5  # MOVE-06: need at least this distance to a new stop
+ 
+
+$ pytest -q
+3 failed, 668 passed, 1 skipped, 2 warnings in 259.26s (0:04:19)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_05e_MOVE_06_destination_pressed_too_late_for_the_next_floor
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases
+FAILED tests/dispatch/test_lifecycle.py::test_MOVE_06_ack_does_not_fabricate_current_position_before_accepted_telemetry

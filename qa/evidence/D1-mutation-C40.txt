@@ -1,0 +1,16 @@
+C40  Wear NFR, D-76: reset every 6 months
+commit b05f50b, Python 3.12.6, win32, 267 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -90,3 +90,3 @@
+ WEAR_MONTH_S = 30 * 24 * 3600.0  # D-76: a month of simulated time
+-WEAR_RESET_MONTHS = 6  # D-76: trip counters are reset every 6 months
++WEAR_RESET_MONTHS = 12  # D-76: trip counters are reset every 6 months
+ WEAR_RESET_S = WEAR_RESET_MONTHS * WEAR_MONTH_S
+
+$ pytest -q
+1 failed, 670 passed, 1 skipped, 2 warnings in 262.29s (0:04:22)
+
+RESULT: KILLED
+FAILED tests/engine/test_wear.py::test_D_77_a_starting_value_and_the_six_monthly_reset

@@ -1,0 +1,16 @@
+C33  OPT-04, D-32: mu = 100 s
+commit b05f50b, Python 3.12.6, win32, 295 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -73,3 +73,3 @@
+ LAMBDA = 0.5  # weight of P95 wait in J(theta)
+-MU_S = 100.0  # weight of the unserved fraction in J(theta), seconds
++MU_S = 10.0  # weight of the unserved fraction in J(theta), seconds
+ R_DOMAIN = (1, 2, 3, 4, 5)
+
+$ pytest -q
+1 failed, 670 passed, 1 skipped, 2 warnings in 293.22s (0:04:53)
+
+RESULT: KILLED
+FAILED tests/optimization/test_evaluator.py::test_eq_6_objective_is_mean_plus_lambda_p95_plus_mu_unserved_fraction

@@ -1,0 +1,15 @@
+T06  NFR-03: measure the maximum observed pickup wait
+commit b05f50b, Python 3.12.6, win32, 238 s
+
+--- a/simulation/metrics.py
++++ b/simulation/metrics.py
+@@ -235,3 +235,3 @@
+             "p95_wait": nearest_rank(waits, 0.95),
+-            "max_wait": waits[-1] if waits else None,
++            "max_wait": waits[0] if waits else None,
+         }
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 235.56s (0:03:55)
+
+RESULT: SURVIVED - no test noticed

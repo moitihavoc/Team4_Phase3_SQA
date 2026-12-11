@@ -1,0 +1,16 @@
+C22  REQ-04, D-10: proposal expires after 2 s
+commit b05f50b, Python 3.12.6, win32, 221 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -55,3 +55,3 @@
+ AGE_LIMIT_S = 60.0  # DC-06
+-ACK_TIMEOUT_S = 2.0  # D-10: RouteProposal.expiry_ts = t_sim + ACK_TIMEOUT_S
++ACK_TIMEOUT_S = 20.0  # D-10: RouteProposal.expiry_ts = t_sim + ACK_TIMEOUT_S
+ 
+
+$ pytest -q
+1 failed, 670 passed, 1 skipped, 2 warnings in 218.95s (0:03:38)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases

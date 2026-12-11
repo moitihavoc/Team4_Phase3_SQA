@@ -1,0 +1,16 @@
+G29  MED-01: incompatible cars are excluded
+commit b05f50b, Python 3.12.6, win32, 196 s
+
+--- a/dispatch/missions.py
++++ b/dispatch/missions.py
+@@ -38,3 +38,3 @@
+     capable = MEDICAL_CAPABLE if approval.mission_type == MissionType.MEDICAL else FREIGHT_CAPABLE
+-    if car_id not in capable or car_id not in approval.allowed_cars:
++    if car_id not in approval.allowed_cars:
+         return ExclusionReason.NOT_CAPABLE
+
+$ pytest -q
+1 failed, 670 passed, 1 skipped, 2 warnings in 194.34s (0:03:14)
+
+RESULT: KILLED
+FAILED tests/dispatch/test_missions.py::test_MED_01_capability_config_and_approval_both_restrict_selection

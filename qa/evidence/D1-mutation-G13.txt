@@ -1,0 +1,17 @@
+G13  CB-01, SIM-06: a stale route version is NACKed
+commit b05f50b, Python 3.12.6, win32, 235 s
+
+--- a/cabin/proposal.py
++++ b/cabin/proposal.py
+@@ -46,3 +46,3 @@
+         return NackReason.EXPIRED
+-    if msg.expected_route_version != state.version:
++    if msg.expected_route_version > state.version:
+         return NackReason.VERSION_MISMATCH
+
+$ pytest -q
+2 failed, 669 passed, 1 skipped, 2 warnings in 233.58s (0:03:53)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_09b_CB_01_stale_proposal_arriving_after_a_newer_one
+FAILED tests/cabin/test_cabin_rules.py::test_CB_01_version_checked_before_mode

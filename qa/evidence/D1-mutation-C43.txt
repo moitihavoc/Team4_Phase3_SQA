@@ -1,0 +1,15 @@
+C43  Wear NFR, D-78: penalty at most 8 s
+commit b05f50b, Python 3.12.6, win32, 268 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -96,2 +96,2 @@
+ WEAR_PENALTY_S_PER_FLOOR = 0.2
+-WEAR_MAX_PENALTY_S = 8.0
++WEAR_MAX_PENALTY_S = 30.0
+
+$ pytest -q
+1 failed, 670 passed, 1 skipped, 2 warnings in 265.68s (0:04:25)
+
+RESULT: KILLED
+FAILED tests/engine/test_wear.py::test_D_78_a_wear_penalty_shifts_calls_to_the_less_worn_car

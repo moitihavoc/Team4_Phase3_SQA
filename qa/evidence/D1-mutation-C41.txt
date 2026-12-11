@@ -1,0 +1,16 @@
+C41  Wear NFR, D-76: 5 % at every month end
+commit b05f50b, Python 3.12.6, win32, 269 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -92,3 +92,3 @@
+ WEAR_RESET_S = WEAR_RESET_MONTHS * WEAR_MONTH_S
+-WEAR_MONTH_LIMIT = 0.05  # D-76: (max - min) / max of the counters at every month end
++WEAR_MONTH_LIMIT = 0.10  # D-76: (max - min) / max of the counters at every month end
+ # D-78: a car that has travelled more than the least-worn candidate gets this many seconds
+
+$ pytest -q
+1 failed, 670 passed, 1 skipped, 2 warnings in 264.69s (0:04:24)
+
+RESULT: KILLED
+FAILED tests/engine/test_wear.py::test_D_73_D_75_D_76_months_compare_p1_p4_and_leave_out_maintenance

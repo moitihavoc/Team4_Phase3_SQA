@@ -1,0 +1,15 @@
+G04  CB-02, SEN-03: refuse to initiate motion above MAX_LOAD
+commit b05f50b, Python 3.12.6, win32, 264 s
+
+--- a/cabin/cabin.py
++++ b/cabin/cabin.py
+@@ -392,3 +392,3 @@
+             and self._sensors_valid()
+-            and self.load_kg <= MAX_LOAD_KG
++            and True
+             and not (self.faults & STOPPING_FAULTS)
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 262.06s (0:04:22)
+
+RESULT: SURVIVED - no test noticed

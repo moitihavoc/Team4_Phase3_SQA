@@ -1,0 +1,16 @@
+G15  CB-01: a route is accepted only if the door/lock state is valid
+commit b05f50b, Python 3.12.6, win32, 254 s
+
+--- a/cabin/proposal.py
++++ b/cabin/proposal.py
+@@ -60,3 +60,3 @@
+         return NackReason.POSITION_INVALID
+-    if FaultKind.DOOR_LOCK_LOSS in state.faults:
++    if False:
+         return NackReason.DOORS_NOT_LOCKED
+
+$ pytest -q
+1 failed, 670 passed, 1 skipped, 2 warnings in 252.22s (0:04:12)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_rules.py::test_CB_01_every_nack_has_a_reason[over4-DOORS_NOT_LOCKED]

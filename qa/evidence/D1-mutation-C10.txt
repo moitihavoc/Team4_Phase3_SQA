@@ -1,0 +1,20 @@
+C10  CB-02, SEN-03: FULL_LOAD = 900 kg
+commit b05f50b, Python 3.12.6, win32, 262 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -43,3 +43,3 @@
+ 
+-FULL_LOAD_KG = 900.0  # at or above: bypass new ordinary pickups
++FULL_LOAD_KG = 950.0  # at or above: bypass new ordinary pickups
+ MAX_LOAD_KG = 1000.0  # above: no motion
+
+$ pytest -q
+5 failed, 666 passed, 1 skipped, 2 warnings in 257.68s (0:04:17)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_01a_CB_02_full_car_passes_new_calls_but_keeps_dropping_off
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases
+FAILED tests/contract/test_cabin.py::test_CB_02_SEN_03_full_load_bypasses_new_pickups[900kg]
+FAILED tests/contract/test_dispatch.py::test_DC_06_call_older_than_age_limit_goes_first
+FAILED tests/dispatch/test_planning.py::test_DC_02_ordinary_safety_exclusions[changes2-FULL_LOAD]

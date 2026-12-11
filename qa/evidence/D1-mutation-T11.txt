@@ -1,0 +1,19 @@
+T11  DC-05: prefer the earliest feasible pickup ETA
+commit b05f50b, Python 3.12.6, win32, 236 s
+
+--- a/dispatch/controller.py
++++ b/dispatch/controller.py
+@@ -462,3 +462,3 @@
+                 eta = route_etas(telemetry, route, now, ready_at=self._ready_at.get(car_id))[pickup]
+-                rank = (eta, len(telemetry.stops), CAR_ORDER.index(car_id))
++                rank = (0.0, len(telemetry.stops), CAR_ORDER.index(car_id))
+                 if self.algorithm == DispatchAlgorithm.FIRST_IDLE:
+
+$ pytest -q
+4 failed, 665 passed, 1 skipped, 2 warnings, 2 errors in 232.69s (0:03:52)
+
+RESULT: KILLED
+FAILED tests/cabin/test_system_stress.py::test_SY_20_whole_system_survives_random_disruption[9]
+FAILED tests/contract/test_dispatch.py::test_AT_02_groups_29_then_27_without_waiting
+FAILED tests/dispatch/test_integration.py::test_AT_02_real_dispatch_groups_pickups_with_virtual_passengers
+FAILED tests/engine/test_wear.py::test_D_78_a_wear_penalty_shifts_calls_to_the_less_worn_car

@@ -1,0 +1,16 @@
+G10  SEN-05: handoff needs onboard passenger count equal to zero
+commit b05f50b, Python 3.12.6, win32, 236 s
+
+--- a/cabin/cabin.py
++++ b/cabin/cabin.py
+@@ -774,3 +774,3 @@
+             return
+-        if not self._at_landing() or self.onboard or self._pending_dests():
++        if not self._at_landing() or self._pending_dests():
+             return
+
+$ pytest -q
+1 failed, 670 passed, 1 skipped, 2 warnings in 233.75s (0:03:53)
+
+RESULT: KILLED
+FAILED tests/contract/test_cabin.py::test_SEN_05_SEN_06_low_load_with_a_passenger_blocks_the_handoff

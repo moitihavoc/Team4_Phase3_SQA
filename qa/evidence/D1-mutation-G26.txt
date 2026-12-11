@@ -1,0 +1,15 @@
+G26  7.6, D-24: fire input suspends ordinary planning
+commit b05f50b, Python 3.12.6, win32, 249 s
+
+--- a/dispatch/controller.py
++++ b/dispatch/controller.py
+@@ -425,3 +425,3 @@
+         self._plan_missions(now, out)
+-        if self._fire:
++        if False:
+             return
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 246.93s (0:04:06)
+
+RESULT: SURVIVED - no test noticed

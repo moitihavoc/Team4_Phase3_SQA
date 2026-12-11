@@ -1,0 +1,20 @@
+C30  4.5, D-21: G1 is tried first
+commit b05f50b, Python 3.12.6, win32, 297 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -67,3 +67,3 @@
+ FREIGHT_CAPABLE = frozenset({"G1", "P1", "P2", "P3", "P4"})
+-FREIGHT_FIRST_CHOICE = "G1"  # tried first; otherwise a capable P-car
++FREIGHT_FIRST_CHOICE = "P1"  # tried first; otherwise a capable P-car
+ FREIGHT_MAX_KG = MAX_LOAD_KG
+
+$ pytest -q
+5 failed, 666 passed, 1 skipped, 2 warnings in 293.67s (0:04:53)
+
+RESULT: KILLED
+FAILED tests/cabin/test_system_missions_ops.py::test_SY_23_FRT_02_medical_and_freight_at_the_same_time
+FAILED tests/cabin/test_system_missions_ops.py::test_SY_25a_FRT_04_freight_car_breaks_down_with_the_load_on_board
+FAILED tests/cabin/test_system_missions_ops.py::test_SY_25b_FRT_04_freight_resumes_after_authorised_recovery
+FAILED tests/cabin/test_system_scenarios.py::test_SY_09a_FRT_02_freight_prefers_the_goods_car
+FAILED tests/contract/test_dispatch.py::test_D_21_freight_prefers_G1_when_it_is_eligible

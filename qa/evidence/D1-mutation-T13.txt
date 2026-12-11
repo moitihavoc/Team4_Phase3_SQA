@@ -1,0 +1,15 @@
+T13  D-60: auto uses the fake when the real package is missing, and says so
+commit b05f50b, Python 3.12.6, win32, 129 s
+
+--- a/app/modules.py
++++ b/app/modules.py
+@@ -28,3 +28,3 @@
+             raise SystemExit(message) from None
+-        return importlib.import_module(FAKE[kind]), "fake", f"fake ({real_name}/ not found)"
++        raise RuntimeError("no fallback")
+     if not hasattr(module, "create"):
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 127.35s (0:02:07)
+
+RESULT: SURVIVED - no test noticed

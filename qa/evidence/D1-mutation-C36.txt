@@ -1,0 +1,15 @@
+C36  NFR-04, D-31: 300 s drain before counting unserved
+commit b05f50b, Python 3.12.6, win32, 262 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -79,3 +79,3 @@
+ TRACE_DURATION_S = 1800.0  # random Hall Calls are generated in [0, this)
+-DRAIN_S = 300.0  # D-31: extra time without new calls before counting unserved
++DRAIN_S = 30.0  # D-31: extra time without new calls before counting unserved
+ SATSA_MAX_EVALS = 30  # D-35: unique (R, W) evaluations per SATSA run
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 260.33s (0:04:20)
+
+RESULT: SURVIVED - no test noticed

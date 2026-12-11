@@ -1,0 +1,15 @@
+G31  CC-04, EMG-04: only a supervisor authorizes the return to AUTO
+commit b05f50b, Python 3.12.6, win32, 186 s
+
+--- a/control_center/permissions.py
++++ b/control_center/permissions.py
+@@ -38,3 +38,3 @@
+ ALERT_ACK_ROLES: frozenset[Role] = frozenset({Role.OPERATOR, Role.SUPERVISOR})
+-RECOVERY_ROLES: frozenset[Role] = frozenset({Role.SUPERVISOR})
++RECOVERY_ROLES: frozenset[Role] = frozenset({Role.SUPERVISOR, Role.MAINTAINER})
+ POLICY_ROLES: frozenset[Role] = frozenset({Role.SUPERVISOR})
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 184.56s (0:03:04)
+
+RESULT: SURVIVED - no test noticed

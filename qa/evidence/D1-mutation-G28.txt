@@ -1,0 +1,16 @@
+G28  MED-01: stale cars are excluded from missions
+commit b05f50b, Python 3.12.6, win32, 239 s
+
+--- a/dispatch/missions.py
++++ b/dispatch/missions.py
+@@ -40,3 +40,3 @@
+         return ExclusionReason.NOT_CAPABLE
+-    if telemetry is None or now - telemetry.t_sim > TELEMETRY_STALE_S:
++    if telemetry is None:
+         return ExclusionReason.STALE_TELEMETRY
+
+$ pytest -q
+1 failed, 670 passed, 1 skipped, 2 warnings in 237.79s (0:03:57)
+
+RESULT: KILLED
+FAILED tests/dispatch/test_missions.py::test_MED_01_freshness_boundary_and_busy_reservation_have_explicit_reasons

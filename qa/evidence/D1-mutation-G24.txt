@@ -1,0 +1,17 @@
+G24  REQ-03: confirm only after the Cabin ACKs the accepted route version
+commit b05f50b, Python 3.12.6, win32, 259 s
+
+--- a/dispatch/controller.py
++++ b/dispatch/controller.py
+@@ -284,3 +284,3 @@
+         if msg.accepted:
+-            if msg.committed_version != command.proposal.expected_route_version + 1:
++            if False:
+                 return
+
+$ pytest -q
+2 failed, 669 passed, 1 skipped, 2 warnings in 257.35s (0:04:17)
+
+RESULT: KILLED
+FAILED tests/dispatch/test_lifecycle.py::test_REQ_03_ack_must_confirm_the_exact_proposed_route_version[skipped_version]
+FAILED tests/dispatch/test_lifecycle.py::test_REQ_03_ack_must_confirm_the_exact_proposed_route_version[unchanged_version]

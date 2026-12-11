@@ -1,0 +1,17 @@
+G16  MED-05, FRT-03: no other work during an exclusive mission leg
+commit b05f50b, Python 3.12.6, win32, 260 s
+
+--- a/cabin/proposal.py
++++ b/cabin/proposal.py
+@@ -66,3 +66,3 @@
+     # 4. Exclusive mission reservation (MED-05, FRT-03)
+-    if state.mission_id is not None and msg.mission_id != state.mission_id:
++    if False:
+         return NackReason.MISSION_EXCLUSIVE
+
+$ pytest -q
+2 failed, 669 passed, 1 skipped, 2 warnings in 258.49s (0:04:18)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_rules.py::test_CB_01_every_nack_has_a_reason[over6-MISSION_EXCLUSIVE]
+FAILED tests/contract/test_cabin.py::test_AT_04_freight_timeline_with_drain_and_exclusive_leg

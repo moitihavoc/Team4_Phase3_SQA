@@ -1,0 +1,15 @@
+G30  MED-05, FRT-03: a car reserved for a mission gets no ordinary work
+commit b05f50b, Python 3.12.6, win32, 186 s
+
+--- a/dispatch/controller.py
++++ b/dispatch/controller.py
+@@ -442,3 +442,3 @@
+             for car_id in PASSENGER_CARS:
+-                if not self._usable(car_id) or car_id in busy:
++                if not self._usable(car_id):
+                     continue
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 184.68s (0:03:04)
+
+RESULT: SURVIVED - no test noticed

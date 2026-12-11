@@ -1,0 +1,43 @@
+C05  2.4, eq. (2): 6 s dwell at each served stop
+commit b05f50b, Python 3.12.6, win32, 263 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -35,3 +35,3 @@
+ SECONDS_PER_FLOOR = 2.0  # eq. (1)
+-DWELL_S = 6.0  # per served stop
++DWELL_S = 7.0  # per served stop
+ DOOR_OPENING_S = 1.0  # D-03
+
+$ pytest -q
+28 failed, 643 passed, 1 skipped, 2 warnings in 259.93s (0:04:19)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_rules.py::test_D_03_normal_cycle_lasts_one_dwell
+FAILED tests/contract/test_contracts.py::test_AT_01_config_reproduces_oracle
+FAILED tests/contract/test_contracts.py::test_AT_02_config_reproduces_oracle
+FAILED tests/contract/test_contracts.py::test_AT_03_config_reproduces_medical_etas
+FAILED tests/contract/test_contracts.py::test_AT_04_config_reproduces_freight_timeline
+FAILED tests/contract/test_contracts.py::test_D_03_door_cycle_equals_dwell
+FAILED tests/contract/test_dispatch.py::test_AT_02_groups_29_then_27_without_waiting
+FAILED tests/contract/test_dispatch.py::test_AT_03_medical_picks_P2_by_eta_and_reports_every_car
+FAILED tests/contract/test_dispatch.py::test_AT_04_freight_waits_for_onboard_drop_then_direct_leg
+FAILED tests/contract/test_dispatch.py::test_TC_DELAY_01_cap_measured_against_the_fixed_reference
+FAILED tests/contract/test_fakes.py::test_AT_01_timeline_with_all_fakes
+FAILED tests/contract/test_fakes.py::test_AT_03_mission_flow_with_fakes
+FAILED tests/contract/test_fakes.py::test_SIM_05_call_stays_pending_while_the_only_car_is_busy
+FAILED tests/dispatch/test_integration.py::test_AT_01_real_dispatch_preserves_end_to_end_passenger_timeline
+FAILED tests/dispatch/test_integration.py::test_AT_02_real_dispatch_groups_pickups_with_virtual_passengers
+FAILED tests/dispatch/test_integration.py::test_AT_03_real_dispatch_explains_fleetwide_medical_selection
+FAILED tests/dispatch/test_integration.py::test_AT_04_real_dispatch_preserves_drain_and_freight_timeline
+FAILED tests/dispatch/test_missions.py::test_MED_01_eta_uses_current_position_of_a_recent_motion_sample
+FAILED tests/dispatch/test_missions.py::test_MED_01_full_car_remains_eligible_after_onboard_drain
+FAILED tests/dispatch/test_missions.py::test_MED_01_same_floor_drops_share_dwell_and_hall_pickups_are_removed
+FAILED tests/dispatch/test_planning.py::test_DC_04_eta_charges_one_dwell_for_coincident_physical_stops
+FAILED tests/dispatch/test_planning.py::test_DC_04_fixed_reference_delay_cap_is_inclusive[4.0-True]
+FAILED tests/engine/test_app.py::test_AT_01_headless_prints_the_oracle_times
+FAILED tests/engine/test_demo.py::test_recorded_decisions_match_the_srs_oracles
+FAILED tests/engine/test_engine.py::test_AT_01_engine_with_virtual_passengers_and_fakes
+FAILED tests/engine/test_engine.py::test_AT_04_completes_with_fakes
+FAILED tests/engine/test_metrics.py::test_D_63_eta_model_matches_the_srs_examples
+FAILED tests/engine/test_metrics.py::test_D_63_one_dwell_per_floor_and_a_running_door_counts_once

@@ -1,0 +1,16 @@
+T12  OPT-04, D-63: a route beyond the cumulative DELAY_CAP invalidates the run
+commit b05f50b, Python 3.12.6, win32, 277 s
+
+--- a/simulation/metrics.py
++++ b/simulation/metrics.py
+@@ -157,3 +157,3 @@
+             reference = refs.get(key)
+-            if reference is not None and eta - reference > DELAY_CAP_S + TOLERANCE_S:
++            if False:
+                 self.delay_violations += 1
+
+$ pytest -q
+1 failed, 670 passed, 1 skipped, 2 warnings in 274.88s (0:04:34)
+
+RESULT: KILLED
+FAILED tests/engine/test_metrics.py::test_D_63_a_dispatch_route_past_the_cap_is_a_violation

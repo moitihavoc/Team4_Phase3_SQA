@@ -31,10 +31,10 @@ Each person: baseline reproduced (`pytest` 671 passed / 1 skipped, `ruff` clean,
 
 | | Felix | Hien | Phuc | Nhan | Cuong | Giap |
 |---|---|---|---|---|---|---|
-| Baseline reproduced | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
+| Baseline reproduced | [ ] | [ ] | [x] | [ ] | [x] | [ ] |
 | SRS read | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| Own branch created | [ ] | [x] | [x] | [ ] | [ ] | [ ] |
-| Report section file started | [ ] | [x] | [x] | [ ] | [ ] | [ ] |
+| Own branch created | [ ] | [x] | [x] | [ ] | [x] | [ ] |
+| Report section file started | [ ] | [x] | [x] | [ ] | [x] | [ ] |
 
 - [ ] Felix: `qa/notes/srs-reading.md` written and 30-min walkthrough held
 - [ ] Open points O-1 (dates) and O-2 (Team 3 confirmation) in `decisions.md` settled
@@ -44,7 +44,7 @@ Each person: baseline reproduced (`pytest` 671 passed / 1 skipped, `ruff` clean,
 - [x] WS-B Hien: AT-01..AT-05 + DEMO compared with README table
 - [ ] WS-C1 Phuc: role probes (C-1) sent; SEC / CC rows read with Felix
 - [ ] WS-C2 Nhan: lifecycle probes (C-3) started
-- [ ] WS-D Cuong: scratch worktree set up, first mutations run
+- [x] WS-D Cuong: scratch worktree set up, first mutations run
 - [ ] WS-E Giap: both studies re-run with `--out qa/evidence/...`
 - [ ] Sync held: duplicates killed, severities agreed, register up to date
 
@@ -54,7 +54,7 @@ Every stream's *Done when* from the plan:
 - [x] WS-B Hien: ≥ 12 new scenarios in `qa/probes/scenarios/`, each with an SRS expectation written before the run
 - [x] WS-C1 Phuc: every POST endpoint sent ≥ 1 malformed and ≥ 1 wrong-role request
 - [ ] WS-C2 Nhan: lifecycle commands tried in every sim state; slow-client claim tested; UI issues screenshotted
-- [ ] WS-D Cuong: ≥ 8 mutations in `qa/results/mutation.md`; coverage summary; every surviving mutation filed
+- [x] WS-D Cuong: ≥ 8 mutations in `qa/results/mutation.md`; coverage summary; every surviving mutation filed
 - [ ] WS-E Giap: both studies compared; replay checked on Python 3.12 and 3.13; every README "done" row has a verdict
 - [ ] Every finding has a reproduction command, a requirement ID / claim, a code *Location*, a *Derivation*, and *Checked by* filled
 - [ ] Every checked finding already sent to Team 3 (rolling), with the date recorded
@@ -64,7 +64,7 @@ Every stream's *Done when* from the plan:
 | | A Felix | B Hien | C1 Phuc | C2 Nhan | D Cuong | E Giap |
 |---|---|---|---|---|---|---|
 | Section complete (`qa/report/sections/`) | [ ] | [x] | [ ] | [ ] | [ ] | [ ] |
-| Slide notes filled in | [ ] | [x] | [ ] | [ ] | [ ] | [ ] |
+| Slide notes filled in | [ ] | [x] | [ ] | [ ] | [x] | [ ] |
 
 ### M5 — Report and deck (Thu 10 Dec, afternoon)
 - [ ] Shared parts written together: intro, environment, rubric, overall assessment, next steps
@@ -89,5 +89,5 @@ Every stream's *Done when* from the plan:
 |---|---|---|---|---|---|---|---|
 | Critical | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
 | High | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Medium | 0 | 1 | 5 | 0 | 0 | 0 | 6 |
-| Low | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| Medium | 0 | 1 | 5 | 0 | 3 | 0 | 9 |
+| Low | 0 | 1 | 0 | 0 | 5 | 0 | 6 |

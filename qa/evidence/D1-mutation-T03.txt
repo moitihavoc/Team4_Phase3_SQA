@@ -1,0 +1,15 @@
+T03  UI-02: the hall panel distinguishes a pending call from an assigned call
+commit b05f50b, Python 3.12.6, win32, 276 s
+
+--- a/web/app.js
++++ b/web/app.js
+@@ -406,3 +406,3 @@
+     const owned = c.status === "ASSIGNED" || c.status === "RESERVED";
+-    lit.set(`${c.floor}:${c.direction}`, owned ? "owned" : "pending");
++    lit.set(`${c.floor}:${c.direction}`, "owned");
+   }
+
+$ pytest -q
+671 passed, 1 skipped, 2 warnings in 272.84s (0:04:32)
+
+RESULT: SURVIVED - no test noticed

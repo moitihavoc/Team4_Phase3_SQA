@@ -1,0 +1,19 @@
+C17  DC-04, NFR-02: DELAY_CAP = 10 s
+commit b05f50b, Python 3.12.6, win32, 283 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -53,3 +53,3 @@
+ DEFAULT_POLICY = Policy(version=POLICY_VERSION, R=DEFAULT_R, W=DEFAULT_W)
+-DELAY_CAP_S = 10.0  # DC-04, against the FIXED committed reference ETA
++DELAY_CAP_S = 11.0  # DC-04, against the FIXED committed reference ETA
+ AGE_LIMIT_S = 60.0  # DC-06
+
+$ pytest -q
+4 failed, 667 passed, 1 skipped, 2 warnings in 280.38s (0:04:40)
+
+RESULT: KILLED
+FAILED tests/contract/test_dispatch.py::test_TC_DELAY_01_cap_measured_against_the_fixed_reference
+FAILED tests/dispatch/test_planning.py::test_DC_04_fixed_reference_delay_cap_is_inclusive[4.0-True]
+FAILED tests/dispatch/test_planning.py::test_DC_04_fixed_reference_delay_cap_is_inclusive[4.001-False]
+FAILED tests/engine/test_requirements.py::test_NFR_02_inserted_stops_never_break_a_reference_eta_by_more_than_the_cap

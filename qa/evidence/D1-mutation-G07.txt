@@ -1,0 +1,41 @@
+G07  DOOR-02, SAF-02: doors open only stationary in the landing door zone
+commit b05f50b, Python 3.12.6, win32, 215 s
+
+--- a/cabin/cabin.py
++++ b/cabin/cabin.py
+@@ -519,3 +519,3 @@
+             # DOOR-02, DOOR-05: only stationary, in a landing door zone, no fault hold
+-            if not self._at_landing() or self.hold == CabinMode.FAULT_HOLD:
++            if self.hold == CabinMode.FAULT_HOLD:
+                 return
+
+$ pytest -q
+26 failed, 645 passed, 1 skipped, 2 warnings in 213.22s (0:03:33)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[10]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[11]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[12]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[13]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[14]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[15]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[17]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[18]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[19]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[1]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[21]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[22]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[23]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[25]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[26]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[28]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[29]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[2]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[30]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[3]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[4]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[6]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[7]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[8]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[9]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases

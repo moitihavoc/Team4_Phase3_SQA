@@ -1,0 +1,47 @@
+C02  SYS-01, SYS-03: floors start at 1
+commit b05f50b, Python 3.12.6, win32, 257 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -25,3 +25,3 @@
+ FLOORS = 40
+-MIN_FLOOR = 1
++MIN_FLOOR = 2
+ MAX_FLOOR = 40
+
+$ pytest -q
+32 failed, 637 passed, 1 skipped, 2 warnings, 2 errors in 252.04s (0:04:12)
+
+RESULT: KILLED
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08a_SEN_05_passenger_who_stays_on_blocks_the_mission_until_they_leave
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08b_D_52_loading_never_confirmed_holds_the_car_at_the_pickup
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08c_D_52_loading_confirmed_too_early_is_ignored
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08d_FRT_03_measured_freight_over_the_rated_load_blocks_the_leg
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08e_FRT_04_cancelled_while_draining_keeps_the_passenger_trip
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08f_D_52_confirmation_for_another_mission_is_ignored
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08g_FRT_02_dispatch_putting_the_pickup_before_a_passenger_stop_is_refused
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_08h_D_52_last_passenger_leaves_at_the_freight_pickup_itself
+FAILED tests/cabin/test_cabin_edge_cases.py::test_EC_10a_MOVE_03_full_height_run[40-1-UP]
+FAILED tests/cabin/test_cabin_rules.py::test_D_16_duplicate_or_incomplete_stops_are_invalid
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_random_inputs_never_break_safety_and_never_deadlock[28]
+FAILED tests/cabin/test_cabin_stress.py::test_EC_11_the_random_inputs_reach_the_hard_cases
+FAILED tests/cabin/test_system_missions_ops.py::test_SY_23_FRT_02_medical_and_freight_at_the_same_time
+FAILED tests/cabin/test_system_missions_ops.py::test_SY_25a_FRT_04_freight_car_breaks_down_with_the_load_on_board
+FAILED tests/cabin/test_system_missions_ops.py::test_SY_25b_FRT_04_freight_resumes_after_authorised_recovery
+FAILED tests/cabin/test_system_scenarios.py::test_SY_04_SEN_04_crowd_bigger_than_one_car_at_the_lobby
+FAILED tests/cabin/test_system_scenarios.py::test_SY_05_SAF_03_EMG_03_breakdown_with_a_passenger_inside_and_a_call_assigned
+FAILED tests/cabin/test_system_scenarios.py::test_SY_09a_FRT_02_freight_prefers_the_goods_car
+FAILED tests/cabin/test_system_scenarios.py::test_SY_15_SYS_03_invalid_hall_buttons_are_rejected_with_a_reason
+FAILED tests/contract/test_cabin.py::test_AT_04_freight_timeline_with_drain_and_exclusive_leg
+FAILED tests/contract/test_cabin.py::test_FRT_04_failed_loading_ends_the_mission
+FAILED tests/contract/test_cabin.py::test_SEN_05_SEN_06_low_load_with_a_passenger_blocks_the_handoff
+FAILED tests/contract/test_dispatch.py::test_DC_01_SYS_03_invalid_hall_calls_rejected_with_reason
+FAILED tests/contract/test_dispatch.py::test_EMG_03_faulted_car_releases_calls_with_original_age
+FAILED tests/contract/test_fakes.py::test_SYS_03_invalid_hall_calls_are_rejected_with_reason
+FAILED tests/control_center/test_api.py::test_UI_02_D_18_impossible_hall_call_is_refused_at_once[body2-TERMINAL_DIRECTION]
+FAILED tests/dispatch/test_lifecycle.py::test_EMG_03_fault_release_is_applied_when_delayed_acceptance_is_reconciled[accepted_report]
+FAILED tests/dispatch/test_lifecycle.py::test_EMG_03_fault_release_is_applied_when_delayed_acceptance_is_reconciled[delayed_ack]
+FAILED tests/dispatch/test_lifecycle.py::test_REQ_04_late_ack_from_rejected_command_cannot_steal_new_reservation
+FAILED tests/engine/test_passengers.py::test_SEN_04_D_56_passenger_over_max_load_waits_and_presses_again
+FAILED tests/engine/test_requirements.py::test_LOG_03_the_run_records_every_metric_listed
+FAILED tests/engine/test_requirements.py::test_SYS_01_forty_floors_and_five_separately_identified_cabins

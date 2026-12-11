@@ -1,0 +1,8 @@
+G06 (EMG-02, DOOR-05): doors opened in FAULT_HOLD at
+    expected      : []
+    code as is    : []
+    guard removed : [3.0]
+G11 (SEN-02, SEN-05): HANDOFF_OK while sensors conflict at
+    expected      : []
+    code as is    : []
+    guard removed : [46.0]

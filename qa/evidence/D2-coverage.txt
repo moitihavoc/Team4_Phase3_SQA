@@ -1,0 +1,44 @@
+# D-2 coverage of Team 3's suite at b05f50b
+# command (throwaway worktree of b05f50b): pytest -q -n 16 -p no:cacheprovider --cov=dispatch --cov=cabin --cov=control_center --cov=api --cov=simulation --cov=contracts --cov-branch --cov-report=term-missing
+# suite result: 671 passed, 1 skipped; pytest-cov 7.1.0, pytest-xdist 3.8.0, Python 3.12.6, Windows 11
+
+Name                            Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------
+api/__init__.py                     2      0      0      0   100%
+api/app.py                        160      6     18      1    96%   122-123, 132, 149-150, 212
+api/audit.py                       20      0      0      0   100%
+api/commands.py                   105      3     42      3    96%   50, 61, 162
+api/stream.py                      17      0      2      0   100%
+cabin/__init__.py                   5      0      0      0   100%
+cabin/cabin.py                    488      2    216      8    99%   402->404, 468->474, 469->473, 486->exit, 556->exit, 778, 780, 825->828
+cabin/doors.py                     15      0      0      0   100%
+cabin/mission.py                   24      0      6      0   100%
+cabin/motion.py                    43      0     16      0   100%
+cabin/proposal.py                  94      0     44      0   100%
+contracts/__init__.py               4      0      0      0   100%
+contracts/codec.py                 73      8     40      8    86%   51, 71, 79, 83, 87, 91, 95, 97
+contracts/config.py                56      0      0      0   100%
+contracts/enums.py                164      0      0      0   100%
+contracts/ids.py                   17      0      0      0   100%
+contracts/interfaces.py            17      0      0      0   100%
+contracts/messages.py             213      0      0      0   100%
+contracts/routing.py               27      0      8      0   100%
+contracts/runtime.py               18      0      0      0   100%
+contracts/ui.py                   148      0      0      0   100%
+control_center/__init__.py          2      0      0      0   100%
+control_center/audit.py            30      0      0      0   100%
+control_center/center.py          167      0     74      0   100%
+control_center/permissions.py      37      0     16      0   100%
+dispatch/__init__.py                6      0      0      0   100%
+dispatch/controller.py            295      4    160      9    97%   111, 171, 208, 240->242, 247->exit, 301->exit, 364->362, 372->exit, 390
+dispatch/missions.py               48      1     24      1    97%   62
+dispatch/planning.py              124     11     76     12    88%   38, 40, 63, 101->103, 118-124, 154->153, 175, 198, 203, 205, 208, 219
+dispatch/state.py                  33      0      0      0   100%
+simulation/__init__.py              0      0      0      0   100%
+simulation/bus.py                 109      3     44      4    95%   87, 93, 159->145, 169
+simulation/engine.py              160      2     40      3    98%   102->exit, 107->exit, 232-233
+simulation/metrics.py             171      2     72      4    98%   96, 147->exit, 155, 203->206
+simulation/passengers.py           81      2     38      2    97%   51->50, 117-118
+simulation/scenario.py             34      0      0      0   100%
+---------------------------------------------------------------------------
+TOTAL                            3007     44    936     55    97%

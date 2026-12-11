@@ -1,0 +1,54 @@
+$ pytest --fakes -q
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+621 passed, 51 skipped, 2 warnings in 268.07s (0:04:28)
+
+$ pytest --fakes-all -q -rf --tb=no tests/contract
+...............FF...FFF.F..FF.FFF.F..F..FFFF............................ [ 30%]
+........................................................................ [ 60%]
+.................FFF....FFFFFFF.......F.F.F.........F.FFF.F.....F...FFF. [ 90%]
+FF......................                                                 [100%]
+=========================== short test summary info ===========================
+FAILED tests/contract/test_cabin.py::test_D_03_door_cycle_inside_the_6s_dwell
+FAILED tests/contract/test_cabin.py::test_MOVE_03_position_is_continuous - As...
+FAILED tests/contract/test_cabin.py::test_DOOR_04_D_04_obstruction_while_closing_reopens
+FAILED tests/contract/test_cabin.py::test_SIM_04_obstruction_beats_door_close_at_the_same_instant
+FAILED tests/contract/test_cabin.py::test_DOOR_03_open_button_restarts_the_open_period
+FAILED tests/contract/test_cabin.py::test_CB_01_wrong_version_is_nacked_and_route_kept
+FAILED tests/contract/test_cabin.py::test_D_10_expired_proposal_is_nacked - A...
+FAILED tests/contract/test_cabin.py::test_MOVE_06_late_insertion_under_one_floor_rejected
+FAILED tests/contract/test_cabin.py::test_MOVE_05_no_reversal_while_committed
+FAILED tests/contract/test_cabin.py::test_CB_03_route_that_drops_an_onboard_destination_is_nacked
+FAILED tests/contract/test_cabin.py::test_SEN_02_conflicting_sensors_are_never_treated_as_safe
+FAILED tests/contract/test_cabin.py::test_CB_02_SEN_03_full_load_bypasses_new_pickups[900kg]
+FAILED tests/contract/test_cabin.py::test_EMG_02_SAF_03_serious_fault_between_floors
+FAILED tests/contract/test_cabin.py::test_D_24_fire_finishes_the_leg_and_refuses_new_pickups
+FAILED tests/contract/test_cabin.py::test_EMG_04_maintenance_refuses_routes_until_recovery
+FAILED tests/contract/test_cabin.py::test_AT_04_freight_timeline_with_drain_and_exclusive_leg
+FAILED tests/contract/test_cabin.py::test_SEN_05_SEN_06_low_load_with_a_passenger_blocks_the_handoff
+FAILED tests/contract/test_control_center.py::test_CC_01_D_53_role_matrix[med_by_passenger]
+FAILED tests/contract/test_control_center.py::test_CC_01_D_53_role_matrix[med_by_staff]
+FAILED tests/contract/test_control_center.py::test_CC_01_D_53_role_matrix[freight_by_medical]
+FAILED tests/contract/test_control_center.py::test_CC_03_FRT_01_D_54_invalid_requests_rejected[origin_0]
+FAILED tests/contract/test_control_center.py::test_CC_03_FRT_01_D_54_invalid_requests_rejected[destination_41]
+FAILED tests/contract/test_control_center.py::test_CC_03_FRT_01_D_54_invalid_requests_rejected[same_floor]
+FAILED tests/contract/test_control_center.py::test_CC_03_FRT_01_D_54_invalid_requests_rejected[no_material]
+FAILED tests/contract/test_control_center.py::test_CC_03_FRT_01_D_54_invalid_requests_rejected[empty_material]
+FAILED tests/contract/test_control_center.py::test_CC_03_FRT_01_D_54_invalid_requests_rejected[no_weight]
+FAILED tests/contract/test_control_center.py::test_CC_03_FRT_01_D_54_invalid_requests_rejected[1001kg]
+FAILED tests/contract/test_control_center.py::test_D_53_passenger_cannot_acknowledge_alerts
+FAILED tests/contract/test_control_center.py::test_CC_04_EMG_04_only_a_supervisor_recovers_a_held_car
+FAILED tests/contract/test_control_center.py::test_OPT_06_D_53_only_a_supervisor_may_approve
+FAILED tests/contract/test_dispatch.py::test_MOVE_06_insertion_exactly_one_floor_ahead_allowed
+FAILED tests/contract/test_dispatch.py::test_TC_DELAY_01_cap_measured_against_the_fixed_reference
+FAILED tests/contract/test_dispatch.py::test_AT_02_groups_29_then_27_without_waiting
+FAILED tests/contract/test_dispatch.py::test_DC_03_grouping_bounds_R_and_W[R_exact]
+FAILED tests/contract/test_dispatch.py::test_DC_03_grouping_bounds_R_and_W[W_exact]
+FAILED tests/contract/test_dispatch.py::test_REQ_04_SIM_07_reconcile_before_offering_another_car
+FAILED tests/contract/test_dispatch.py::test_AT_03_medical_picks_P2_by_eta_and_reports_every_car
+FAILED tests/contract/test_dispatch.py::test_MED_02_nack_from_best_car_moves_to_next_and_keeps_onboard_drop
+FAILED tests/contract/test_dispatch.py::test_MED_03_selected_car_returns_unpicked_calls_with_original_age
+FAILED tests/contract/test_dispatch.py::test_AT_04_freight_waits_for_onboard_drop_then_direct_leg
+FAILED tests/contract/test_dispatch.py::test_D_21_freight_prefers_G1_when_it_is_eligible
+41 failed, 199 passed in 1.20s

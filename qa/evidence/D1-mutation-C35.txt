@@ -1,0 +1,16 @@
+C35  OPT-05, D-34: held-out traces are separate from the training traces 1-5
+commit b05f50b, Python 3.12.6, win32, 257 s
+
+--- a/contracts/config.py
++++ b/contracts/config.py
+@@ -77,3 +77,3 @@
+ TRAIN_SEEDS = (1, 2, 3, 4, 5)
+-HOLDOUT_SEEDS = (101, 102, 103, 104, 105)
++HOLDOUT_SEEDS = (1, 2, 3, 4, 5)
+ TRACE_DURATION_S = 1800.0  # random Hall Calls are generated in [0, this)
+
+$ pytest -q
+1 failed, 670 passed, 1 skipped, 2 warnings in 254.82s (0:04:14)
+
+RESULT: KILLED
+FAILED tests/engine/test_traffic.py::test_D_34_registry_names_and_disjoint_seeds

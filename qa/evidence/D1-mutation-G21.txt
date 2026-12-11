@@ -1,0 +1,17 @@
+G21  DC-04: reference ETAs are fixed at commitment, never reset
+commit b05f50b, Python 3.12.6, win32, 253 s
+
+--- a/dispatch/controller.py
++++ b/dispatch/controller.py
+@@ -185,3 +185,3 @@
+         for stop, eta in estimates.items():
+-            references.setdefault(stop, eta)
++            references[stop] = eta
+         current_stops = set(msg.stops)
+
+$ pytest -q
+2 failed, 669 passed, 1 skipped, 2 warnings in 250.14s (0:04:10)
+
+RESULT: KILLED
+FAILED tests/contract/test_dispatch.py::test_TC_DELAY_01_cap_measured_against_the_fixed_reference
+FAILED tests/engine/test_requirements.py::test_NFR_02_inserted_stops_never_break_a_reference_eta_by_more_than_the_cap
