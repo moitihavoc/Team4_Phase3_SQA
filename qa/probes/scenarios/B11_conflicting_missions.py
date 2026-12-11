@@ -35,8 +35,10 @@ a_sc = Scenario(
            CabinInit(car_id="P3", floor=5, mode=M), CabinInit(car_id="P4", floor=28, mode=M),
            CabinInit(car_id="G1", floor=3)),
     inputs=missions + (
-        MissionLoadConfirmed(t_sim=22.0, mission_id="MS-0001", car_id="P2", action=MissionAction.LOADED),
-        MissionLoadConfirmed(t_sim=84.0, mission_id="MS-0001", car_id="P2", action=MissionAction.UNLOADED),
+        MissionLoadConfirmed(t_sim=22.0, mission_id="MS-0001", car_id="P2",
+                             action=MissionAction.LOADED),
+        MissionLoadConfirmed(t_sim=84.0, mission_id="MS-0001", car_id="P2",
+                             action=MissionAction.UNLOADED),
     ),
     duration_s=200.0,
 )

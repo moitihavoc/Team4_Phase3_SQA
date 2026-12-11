@@ -34,8 +34,10 @@ snap = e.snapshot()
 p1 = car(snap, "P1")
 expect("P1 in FAULT_HOLD with doors closed", p1["mode"] == "FAULT_HOLD" and p1["door"] == "CLOSED")
 expect("P1 never opened its doors after the fault",
-       not [m for m in events(e, ServiceEvent, car="P1") if m.t_sim >= 3 and m.event == "DOOR_OPENING"])
-expect("FAULT alert for P1", any(a["kind"] == "FAULT" and a["car_id"] == "P1" for a in snap["alerts"]))
+       not [m for m in events(e, ServiceEvent, car="P1")
+            if m.t_sim >= 3 and m.event == "DOOR_OPENING"])
+expect("FAULT alert for P1",
+       any(a["kind"] == "FAULT" and a["car_id"] == "P1" for a in snap["alerts"]))
 served = events(e, ServiceEvent, event="HALL_CALL_SERVED")
 expect("call reassigned and served by another car",
        len(served) == 1 and served[0].car_id != "P1" and served[0].floor == 27)
