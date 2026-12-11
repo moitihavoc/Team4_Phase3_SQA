@@ -33,6 +33,7 @@ A `/door` request for an empty car is refused; a client outside a car cannot kee
 
 ## Evidence
 - `qa/evidence/F-43-door-any-car.txt`
+- `qa/evidence/F-43-fleet-view-P1-held.jpg` (live UI at t = 46.1 s), `qa/evidence/F-41-F-43-screenshots.txt`
 
 ## Team 3 review
 - Sent: _not yet_ (send once *Checked*; Felix coordinates the channel)

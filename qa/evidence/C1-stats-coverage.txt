@@ -1,0 +1,20 @@
+role_matrix              exit 0
+role_claims              exit 0
+malformed_input          exit 0
+f40_negative_weight      exit 0
+f41_infinite_load        exit 0
+f42_self_declared_role   exit 0
+f43_door_any_car         exit 0
+f44_unknown_car          exit 0
+f45_replay_any_path      exit 0
+
+Team 3's API layer (api/), exercised by the 9 C1 probes
+file                     statements       branches    functions
+__init__.py              2/2    (100%)    0/0    (  - )   0/0   (  - )
+app.py                 151/160  ( 94%)   15/18   ( 83%)  21/23  ( 91%)
+audit.py                20/20   (100%)    0/0    (  - )   3/3   (100%)
+commands.py             99/105  ( 94%)   36/42   ( 86%)  12/12  (100%)
+stream.py               15/17   ( 88%)    1/2    ( 50%)   3/4   ( 75%)
+total                  287/304  ( 94%)   52/62   ( 84%)  39/42  ( 93%)
+
+functions never entered: app.py:create_app.get_scenarios, app.py:create_app.snapshot_stream.push, stream.py:ClientFeed.pending
