@@ -1,0 +1,12 @@
+# AT-01 event-log check on macOS (macOS 27.0.1, Darwin 27.0.0, arm64, Apple M3, 16 GB RAM, Python 3.12.6)
+# command: python -m app.headless --scenario AT-01
+# expected (Linux qa/evidence/B-AT/AT-01.txt, Linux qa/evidence/C2-baseline-at01.txt, Windows qa/evidence/D0-baseline.txt): log sha256 c97858644329b12c180c3a31bb9e9efb844624543477c411d9e8968b47b8f979
+
+dispatch: real | cabin: real | cc: real
+scenario AT-01 (seed 0): P1 idle at 31; 27 DOWN at t=0; destination 5. Expect 8 / 58 / 64 s.
+     8.0  P1  HALL_CALL_SERVED       floor 27  HC-0001
+    14.0  P1  DOOR_CLOSED_LOCKED     floor 27
+    58.0  P1  DEST_SERVED            floor 5   PAX-0001
+    64.0  P1  DOOR_CLOSED_LOCKED     floor 5
+metrics: mean_wait=8.0, median_wait=8.0, p95_wait=8.0, max_wait=8.0, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=80; log sha256 c97858644329b12c180c3a31bb9e9efb844624543477c411d9e8968b47b8f979

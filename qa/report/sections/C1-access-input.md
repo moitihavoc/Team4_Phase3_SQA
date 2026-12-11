@@ -28,12 +28,36 @@ Lifecycle abuse, the WebSocket stream and the UI belong to WS-C2 (Nhan).
    `qa/evidence/`.
 
 ## Results
-| Probe | Requests | Result |
-|---|---|---|
-| Role matrix | 81 (21 endpoints) | **0 deviations**: every missing / unknown / wrong role refused before the simulation, every 403 in `/audit` |
-| Role claims | 5 checks | Self-declared roles grant MEDICAL missions, recovery, fire recall (F-42); `/door` from anywhere (F-43); CC correctly rejects BUILDING_STAFF → MEDICAL; freight material not exposed in snapshots |
-| Malformed sweep | 143 (every endpoint) | All refused (422/403/409 with reason) except `/optimization/run` without `method`, which defaults to SATSA (minor, not filed) |
-| Targeted | 12 | Pass: base fields ignored, duplicate keys read consistently, deep nesting refused, speed clamped to 0.1..50, odd seeds handled, UI escapes all rendered text. Fail: no size limit (F-44), range of weights (F-40, F-41), car_id (F-44), replay path (F-45) |
+| Test set | Cases | Passed | Failed | Notes |
+|---|---|---|---|---|
+| Role matrix | 82 (21 endpoints; the 2 public ones have no wrong role) | 82 | 0 | Every missing / unknown / wrong role refused before the simulation, every 403 in `/audit` |
+| Role claims | 6 (A, B, C, D, D2, E) | 2 | 4 | Self-declared roles grant MEDICAL missions and recovery (F-42); `/door` from anywhere (F-43). Pass: CC rejects BUILDING_STAFF → MEDICAL; freight material not exposed |
+| Malformed sweep | 148 (every endpoint) | 147 | 1 | All refused (422/403/409 with reason) except `/optimization/run` without `method`, which defaults to SATSA (minor, not filed) |
+| Targeted checks | 12 | 11 | 1 | Pass: base fields ignored, duplicate keys read consistently, deep nesting refused, speed clamped to 0.1..50, odd seeds handled. Fail: no size limit (F-44) |
+| Edge values | 14 | 3 | 11 | Weights −1000 / 0 / 1e308 (F-40, F-41); car_id `P9`, `""`, `p1`, 2 MB; floors 0 / 41 / −3 (F-44); replay paths (F-45; `/etc/hosts` and `README.md` refused without leaking) |
+| **Total** | **262** | **245 (93.5%)** | **17** | 16 failures are F-40..F-45; 1 minor, not filed |
+
+### Coverage and requirements
+Measured with coverage.py 7.18 (branch mode) over the nine C1 probes:
+`python qa/probes/api/c1_stats.py` → `qa/evidence/C1-stats-coverage.txt`.
+
+| Measure | Result |
+|---|---|
+| POST endpoints | 21 / 21 (100%), each with ≥1 wrong-role and ≥1 malformed request |
+| Functions in `api/` | 39 / 42 (93%); not reached: `GET /scenarios`, the live `/ws` push loop (needs a running server) |
+| Statements in `api/` | 287 / 304 (94%) |
+| Condition branches in `api/` | 52 / 62 (84%) |
+| SRS IDs checked | 13 / 89 (15%), the ones where access or input is involved |
+
+- **Met (2):** CC-01, SYS-03.
+- **Partly met (1):** SIM-03: replay works, but it opens any file (F-45).
+- **Not met (10):** FRT-01, CC-04, EMG-04 (F-42); DOOR-03 (F-43); SEN-03, SEN-06, CB-02 (F-40);
+  UI-01, UI-05 (F-41); SEN-01 (F-44). "Not met" means we found an input that breaks it, not
+  that it fails in normal use.
+
+Platform check: on macOS 27.0.1 (Apple M3, 16 GB) Team 3's suite gives 671 passed, 1 skipped
+and AT-01's log sha256 is `c9785864…f979`, the same as on Linux and Windows
+(`qa/evidence/C1-baseline-pytest-macos.txt`, `qa/evidence/C1-baseline-at01-macos.txt`).
 
 ## Findings
 | ID | Title | Severity | Requirement | Location | Derivation | Team 3 verdict |
@@ -65,5 +89,5 @@ trusted. The most serious consequence is F-40, an invalid weight that lets a car
 ## Slide notes
 - F-40: the three-row table (no ghost / −1000 kg / 0 kg), P2 at floor 14 in AUTO with 1120 kg
   aboard. Live: `python qa/probes/api/f40_negative_weight.py`.
-- F-42: one anonymous client gets a MEDICAL mission and recovers a faulted car. Show the 0/81
+- F-42: one anonymous client gets a MEDICAL mission and recovers a faulted car. Show the 0/82
   role-matrix result next to it: the gate works, but it trusts the body.

@@ -1,0 +1,5 @@
+# Team 3's test suite on macOS (macOS 27.0.1, Darwin 27.0.0, arm64, Apple M3, 16 GB RAM, Python 3.12.6)
+# command: pytest -q -p no:cacheprovider
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+671 passed, 1 skipped, 2 warnings in 50.72s
