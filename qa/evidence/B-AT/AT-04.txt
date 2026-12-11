@@ -1,0 +1,22 @@
+dispatch: real | cabin: real | cc: real
+scenario AT-04 (seed 0): P1 carries 27->5, then freight 1->30. Expect 44 / 50 / 58 / 64 / 122 s.
+     0.0  MS-0001 APPROVED
+     0.0  MS-0001 DRAINING car P1
+     0.0  MS-0001 RESERVED car P1
+            P1: ETA 58 s
+            P2: excluded: STALE_TELEMETRY
+            P3: excluded: STALE_TELEMETRY
+            P4: excluded: STALE_TELEMETRY
+            G1: excluded: MAINTENANCE
+    44.0  P1  DEST_SERVED            floor 5   PAX-0001
+    45.0  P1  HANDOFF_OK             floor 5   MS-0001
+    50.0  P1  DOOR_CLOSED_LOCKED     floor 5
+    60.0  P1  MISSION_PICKUP_DONE    floor 1   MS-0001
+    60.0  MS-0001 IN_PROGRESS car P1
+    64.0  P1  DOOR_CLOSED_LOCKED     floor 1
+   122.0  P1  MISSION_DELIVERY_DONE  floor 30  MS-0001
+   124.0  MS-0001 COMPLETED car P1
+   128.0  P1  DOOR_CLOSED_LOCKED     floor 30
+metrics: mean_wait=None, median_wait=None, p95_wait=None, max_wait=None, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=130; log sha256 389f81d2325fc89b67523072575b431ed2aaf1101df91516cf432c9a679a869e
+log: /tmp/claude-1000/s/684095411090/scratchpad/AT-04.jsonl

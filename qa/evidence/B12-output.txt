@@ -1,0 +1,57 @@
+CHECK ok         all four passenger cars are moving at t=10
+CHECK ok         both calls accepted with a request id
+   at t=10.5: [('HC-0001', 20, 'UP', 'ASSIGNED', 'P2'), ('HC-0002', 20, 'DOWN', 'ASSIGNED', 'P4')]
+== B-12: P1-P4 all moving; 20/UP and 20/DOWN pressed at t=10
+    10.0  hall 20/UP accepted id=HC-0001
+    10.0  hall 20/DOWN accepted id=HC-0002
+    36.0  P2  CAR_ARRIVED          floor 20  
+    36.0  P2  HALL_CALL_SERVED     floor 20  HC-0001
+    37.0  P2  DOOR_OPENED          floor 20  
+    38.0  P4  CAR_ARRIVED          floor 20  
+    38.0  P4  HALL_CALL_SERVED     floor 20  HC-0002
+    39.0  P4  DOOR_OPENED          floor 20  
+    41.0  P2  DOOR_CLOSING         floor 20  
+    42.0  P2  DOOR_CLOSED_LOCKED   floor 20  
+    43.0  P4  DOOR_CLOSING         floor 20  
+    44.0  P4  DOOR_CLOSED_LOCKED   floor 20  
+    78.0  P1  CAR_ARRIVED          floor 40  
+    78.0  P1  DEST_SERVED          floor 40  X-P1
+    78.0  P3  CAR_ARRIVED          floor 1   
+    78.0  P3  DEST_SERVED          floor 1   X-P3
+    79.0  P1  DOOR_OPENED          floor 40  
+    79.0  P3  DOOR_OPENED          floor 1   
+    79.0  P1  PASSENGER_EXITED     floor 40  X-P1
+    79.0  P3  PASSENGER_EXITED     floor 1   X-P3
+    82.0  P2  CAR_ARRIVED          floor 40  
+    82.0  P2  DEST_SERVED          floor 40  X-P2
+    82.0  P4  CAR_ARRIVED          floor 1   
+    82.0  P4  DEST_SERVED          floor 1   X-P4
+    83.0  P1  DOOR_CLOSING         floor 40  
+    83.0  P3  DOOR_CLOSING         floor 1   
+    83.0  P2  DOOR_OPENED          floor 40  
+    83.0  P4  DOOR_OPENED          floor 1   
+    83.0  P2  PASSENGER_EXITED     floor 40  X-P2
+    83.0  P4  PASSENGER_EXITED     floor 1   X-P4
+    84.0  P1  DOOR_CLOSED_LOCKED   floor 40  
+    84.0  P1  CAR_IDLE             floor 40  
+    84.0  P3  DOOR_CLOSED_LOCKED   floor 1   
+    84.0  P3  CAR_IDLE             floor 1   
+    87.0  P2  DOOR_CLOSING         floor 40  
+    87.0  P4  DOOR_CLOSING         floor 1   
+    88.0  P2  DOOR_CLOSED_LOCKED   floor 40  
+    88.0  P2  CAR_IDLE             floor 40  
+    88.0  P4  DOOR_CLOSED_LOCKED   floor 1   
+    88.0  P4  CAR_IDLE             floor 1   
+-- end state at t=240
+car   P1  floor 40  AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P2  floor 40  AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P3  floor 1   AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P4  floor 1   AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   G1  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+call  HC-0001 20/UP SERVED owner P2 created 10
+call  HC-0002 20/DOWN SERVED owner P4 created 10
+metrics: mean_wait=27.0, median_wait=26.0, p95_wait=28.0, max_wait=28.0, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=240; log sha256 b883390b01128e8519fda7191efc37d7a91c24b0cd50a76b77869b455d11067e
+event log: /home/moiti/Personal_Projects/PycharmProjects/Soft_Con_Debugging/Team4_Phase3_SQA/qa/evidence/B-12-log.jsonl
+CHECK ok         both calls served
+== 3/3 checks as expected

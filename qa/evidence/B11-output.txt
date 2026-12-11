@@ -1,0 +1,66 @@
+== B-11a: P2 only: two MEDICAL at t=0 (2->30, 5->20)
+     0.0  MS-0001 APPROVED
+     0.0  P2  DRAIN_COMPLETE       floor 12  MS-0001
+     0.0  P2  HANDOFF_OK           floor 12  MS-0001
+     0.0  MS-0001 RESERVED car P2
+     0.0  MS-0002 APPROVED
+     0.0  MS-0002 UNAVAILABLE
+    20.0  P2  CAR_ARRIVED          floor 2   
+    21.0  P2  DOOR_OPENED          floor 2   
+    22.0  P2  MISSION_PICKUP_DONE  floor 2   MS-0001
+    22.0  MS-0001 IN_PROGRESS car P2
+    25.0  P2  DOOR_CLOSING         floor 2   
+    26.0  P2  DOOR_CLOSED_LOCKED   floor 2   
+    82.0  P2  CAR_ARRIVED          floor 30  
+    82.0  P2  MISSION_DELIVERY_DONE floor 30  MS-0001
+    83.0  P2  DOOR_OPENED          floor 30  
+    84.0  MS-0001 COMPLETED car P2
+    84.0  P2  DRAIN_COMPLETE       floor 30  MS-0002
+    84.0  P2  HANDOFF_OK           floor 30  MS-0002
+    84.0  MS-0002 RESERVED car P2
+    87.0  P2  DOOR_CLOSING         floor 30  
+    88.0  P2  DOOR_CLOSED_LOCKED   floor 30  
+   138.0  P2  CAR_ARRIVED          floor 5   
+   139.0  P2  DOOR_OPENED          floor 5   
+-- end state at t=200
+car   P1  floor 36  MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   P2  floor 5   MISSION_EXCLUSIVE door OPEN     load 0kg faults - mission MS-0002 stops [{'floor': 5, 'kind': 'MISSION_PICKUP', 'ref_id': 'MS-0002', 'direction': None}, {'floor': 20, 'kind': 'MISSION_DROPOFF', 'ref_id': 'MS-0002', 'direction': None}]
+car   P3  floor 5   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   P4  floor 28  MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   G1  floor 3   AUTO              door CLOSED   load 0kg faults - mission - stops []
+miss  MS-0001 MEDICAL 2->30 COMPLETED car P2
+miss  MS-0002 MEDICAL 5->20 RESERVED car P2
+alert UNAVAILABLE car=None No eligible car for MS-0002 t=0
+metrics: mean_wait=None, median_wait=None, p95_wait=None, max_wait=None, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=200; log sha256 9bf3480856b35e08963c7da09fc882a5ca09460b6dc6388198dedfa9371cd007
+event log: /home/moiti/Personal_Projects/PycharmProjects/Soft_Con_Debugging/Team4_Phase3_SQA/qa/evidence/B-11a-log.jsonl
+   RESERVED: [(0.0, 'MS-0001', 'P2'), (84.0, 'MS-0002', 'P2')]  MS-0001 completed at 84.0
+CHECK ok         (a) MS-0001 reserved on P2 first
+CHECK ok         (a) MS-0002 never on P2 while MS-0001 is active
+CHECK ok         (a) MS-0002 UNAVAILABLE with an alert
+CHECK ok         (a) MS-0002 reserved on P2 after MS-0001 completes
+== B-11b: P1 at 36 and P2 at 12: two MEDICAL at t=0
+     0.0  MS-0001 APPROVED
+     0.0  P2  DRAIN_COMPLETE       floor 12  MS-0001
+     0.0  P2  HANDOFF_OK           floor 12  MS-0001
+     0.0  MS-0001 RESERVED car P2
+     0.0  MS-0002 APPROVED
+     0.0  P1  DRAIN_COMPLETE       floor 36  MS-0002
+     0.0  P1  HANDOFF_OK           floor 36  MS-0002
+     0.0  MS-0002 RESERVED car P1
+    20.0  P2  CAR_ARRIVED          floor 2   
+    21.0  P2  DOOR_OPENED          floor 2   
+-- end state at t=60
+car   P1  floor 6   MISSION_EXCLUSIVE door CLOSED   load 0kg faults - mission MS-0002 stops [{'floor': 5, 'kind': 'MISSION_PICKUP', 'ref_id': 'MS-0002', 'direction': None}, {'floor': 20, 'kind': 'MISSION_DROPOFF', 'ref_id': 'MS-0002', 'direction': None}]
+car   P2  floor 2   MISSION_EXCLUSIVE door OPEN     load 0kg faults - mission MS-0001 stops [{'floor': 2, 'kind': 'MISSION_PICKUP', 'ref_id': 'MS-0001', 'direction': None}, {'floor': 30, 'kind': 'MISSION_DROPOFF', 'ref_id': 'MS-0001', 'direction': None}]
+car   P3  floor 5   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   P4  floor 28  MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   G1  floor 3   AUTO              door CLOSED   load 0kg faults - mission - stops []
+miss  MS-0001 MEDICAL 2->30 RESERVED car P2
+miss  MS-0002 MEDICAL 5->20 RESERVED car P1
+metrics: mean_wait=None, median_wait=None, p95_wait=None, max_wait=None, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=60; log sha256 56014199f77fe734686b85154eee350911c7b2c2325b7e5e206fe809ab7d88bd
+event log: /home/moiti/Personal_Projects/PycharmProjects/Soft_Con_Debugging/Team4_Phase3_SQA/qa/evidence/B-11b-log.jsonl
+   RESERVED: {'MS-0001': 'P2', 'MS-0002': 'P1'}
+CHECK ok         (b) both missions reserved, on two different cars
+== 5/5 checks as expected

@@ -1,0 +1,51 @@
+== B-13: P1 at 1 with 900 kg to 30, P2 idle at 1; 15/UP at t=2
+     2.0  hall 15/UP accepted id=HC-0001
+    30.0  P2  CAR_ARRIVED          floor 15  
+    30.0  P2  HALL_CALL_SERVED     floor 15  HC-0001
+    31.0  P2  DOOR_OPENED          floor 15  
+    35.0  P2  DOOR_CLOSING         floor 15  
+    36.0  P2  DOOR_CLOSED_LOCKED   floor 15  
+    36.0  P2  CAR_IDLE             floor 15  
+    58.0  P1  CAR_ARRIVED          floor 30  
+    58.0  P1  DEST_SERVED          floor 30  F-00
+    58.0  P1  DEST_SERVED          floor 30  F-01
+    58.0  P1  DEST_SERVED          floor 30  F-02
+    58.0  P1  DEST_SERVED          floor 30  F-03
+    58.0  P1  DEST_SERVED          floor 30  F-04
+    58.0  P1  DEST_SERVED          floor 30  F-05
+    58.0  P1  DEST_SERVED          floor 30  F-06
+    58.0  P1  DEST_SERVED          floor 30  F-07
+    58.0  P1  DEST_SERVED          floor 30  F-08
+    58.0  P1  DEST_SERVED          floor 30  F-09
+    58.0  P1  DEST_SERVED          floor 30  F-10
+    58.0  P1  DEST_SERVED          floor 30  F-11
+    59.0  P1  DOOR_OPENED          floor 30  
+    59.0  P1  PASSENGER_EXITED     floor 30  F-00
+    59.0  P1  PASSENGER_EXITED     floor 30  F-01
+    59.0  P1  PASSENGER_EXITED     floor 30  F-02
+    59.0  P1  PASSENGER_EXITED     floor 30  F-03
+    59.0  P1  PASSENGER_EXITED     floor 30  F-04
+    59.0  P1  PASSENGER_EXITED     floor 30  F-05
+    59.0  P1  PASSENGER_EXITED     floor 30  F-06
+    59.0  P1  PASSENGER_EXITED     floor 30  F-07
+    59.0  P1  PASSENGER_EXITED     floor 30  F-08
+    59.0  P1  PASSENGER_EXITED     floor 30  F-09
+    59.0  P1  PASSENGER_EXITED     floor 30  F-10
+    59.0  P1  PASSENGER_EXITED     floor 30  F-11
+    63.0  P1  DOOR_CLOSING         floor 30  
+    64.0  P1  DOOR_CLOSED_LOCKED   floor 30  
+    64.0  P1  CAR_IDLE             floor 30  
+-- end state at t=150
+car   P1  floor 30  AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P2  floor 15  AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P3  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   P4  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   G1  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+call  HC-0001 15/UP SERVED owner P2 created 2
+metrics: mean_wait=28.0, median_wait=28.0, p95_wait=28.0, max_wait=28.0, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=150; log sha256 f0d3e97f7fcac03579e11aab1b2239b3b1ce4a56466982b5042f6eba40a84b93
+event log: /home/moiti/Personal_Projects/PycharmProjects/Soft_Con_Debugging/Team4_Phase3_SQA/qa/evidence/B-13-log.jsonl
+CHECK ok         P1 does not stop at 15
+CHECK ok         15/UP served by P2
+CHECK ok         all 12 delivered at 30
+== 3/3 checks as expected

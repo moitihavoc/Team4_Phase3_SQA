@@ -1,0 +1,45 @@
+P1 closing at t=5: pressing 20/UP and 20/DOWN
+== B-15: P1 at 20 takes A to 30; 20/UP and 20/DOWN pressed while P1 is closing
+     0.0  hall 20/UP accepted id=HC-0001
+     0.0  P1  HALL_CALL_SERVED     floor 20  HC-0001
+     1.0  P1  DOOR_OPENED          floor 20  
+     1.0  P1  PASSENGER_BOARDED    floor 20  A
+     1.0  P1  DEST_ACCEPTED        floor 30  A
+     5.0  P1  DOOR_CLOSING         floor 20  
+     5.0  hall 20/UP accepted id=HC-0002
+     5.0  P1  HALL_CALL_SERVED     floor 20  HC-0002
+     5.0  P1  DOOR_REOPENED        floor 20  
+     5.0  hall 20/DOWN accepted id=HC-0003
+     6.0  P1  DOOR_OPENED          floor 20  
+    10.0  P1  DOOR_CLOSING         floor 20  
+    11.0  P1  DOOR_CLOSED_LOCKED   floor 20  
+    31.0  P1  CAR_ARRIVED          floor 30  
+    31.0  P1  DEST_SERVED          floor 30  A
+    32.0  P1  DOOR_OPENED          floor 30  
+    32.0  P1  PASSENGER_EXITED     floor 30  A
+    36.0  P1  DOOR_CLOSING         floor 30  
+    37.0  P1  DOOR_CLOSED_LOCKED   floor 30  
+    37.0  P1  CAR_IDLE             floor 30  
+    43.0  P2  CAR_ARRIVED          floor 20  
+    43.0  P2  HALL_CALL_SERVED     floor 20  HC-0003
+    44.0  P2  DOOR_OPENED          floor 20  
+    48.0  P2  DOOR_CLOSING         floor 20  
+    49.0  P2  DOOR_CLOSED_LOCKED   floor 20  
+    49.0  P2  CAR_IDLE             floor 20  
+-- end state at t=150
+car   P1  floor 30  AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P2  floor 20  AUTO              door CLOSED   load 0kg faults - mission - stops []
+car   P3  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   P4  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+car   G1  floor 1   MAINTENANCE       door CLOSED   load 0kg faults - mission - stops []
+call  HC-0001 20/UP SERVED owner P1 created 0
+call  HC-0002 20/UP SERVED owner P1 created 5
+call  HC-0003 20/DOWN SERVED owner P2 created 5
+metrics: mean_wait=12.67, median_wait=0.0, p95_wait=38.0, max_wait=38.0, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=150; log sha256 15e648369844122613b5e032a6d930ca5d4ab10449e1164408613bcf7ebd8e58
+event log: /home/moiti/Personal_Projects/PycharmProjects/Soft_Con_Debugging/Team4_Phase3_SQA/qa/evidence/B-15-log.jsonl
+CHECK ok         both presses accepted
+CHECK ok         both calls served
+   20/DOWN served by P2 at 43.0; A at 30 at [31.0]
+CHECK ok         20/DOWN not completed by P1 on its way up
+== 3/3 checks as expected

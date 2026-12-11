@@ -1,0 +1,53 @@
+dispatch: real | cabin: real | cc: real
+scenario DEMO (seed 0): Five cars, a dozen passengers over two minutes. For the UI.
+     2.0  P1  HALL_CALL_SERVED       floor 1   HC-0001
+     8.0  P1  DOOR_CLOSED_LOCKED     floor 1
+    14.0  P2  HALL_CALL_SERVED       floor 12  HC-0003
+    16.0  P3  HALL_CALL_SERVED       floor 25  HC-0002
+    20.0  P2  DOOR_CLOSED_LOCKED     floor 12
+    22.0  P3  DOOR_CLOSED_LOCKED     floor 25
+    35.0  P4  HALL_CALL_SERVED       floor 40  HC-0004
+    41.0  P4  DOOR_CLOSED_LOCKED     floor 40
+    42.0  P1  DEST_SERVED            floor 18  PAX-0001
+    48.0  P1  DOOR_CLOSED_LOCKED     floor 18
+    61.0  P4  HALL_CALL_SERVED       floor 30  HC-0006
+    62.0  P2  DEST_SERVED            floor 33  PAX-0003
+    66.0  P3  DEST_SERVED            floor 3   PAX-0002
+    67.0  P4  DOOR_CLOSED_LOCKED     floor 30
+    68.0  P2  DOOR_CLOSED_LOCKED     floor 33
+    72.0  P3  DOOR_CLOSED_LOCKED     floor 3
+    82.0  P1  HALL_CALL_SERVED       floor 1   HC-0007
+    88.0  P1  DOOR_CLOSED_LOCKED     floor 1
+    90.0  P2  HALL_CALL_SERVED       floor 22  HC-0008
+    92.0  P1  HALL_CALL_SERVED       floor 3   HC-0011
+    96.0  P2  DOOR_CLOSED_LOCKED     floor 22
+    98.0  P3  HALL_CALL_SERVED       floor 16  HC-0009
+    98.0  P1  DOOR_CLOSED_LOCKED     floor 3
+   104.0  P3  DOOR_CLOSED_LOCKED     floor 16
+   107.0  P4  DEST_SERVED            floor 10  PAX-0006
+   113.0  P4  DOOR_CLOSED_LOCKED     floor 10
+   119.0  P4  HALL_CALL_SERVED       floor 7   HC-0005
+   125.0  P4  DOOR_CLOSED_LOCKED     floor 7
+   126.0  P3  HALL_CALL_SERVED       floor 27  HC-0012
+   132.0  P3  DOOR_CLOSED_LOCKED     floor 27
+   134.0  P1  DEST_SERVED            floor 21  PAX-0011
+   136.0  P2  DEST_SERVED            floor 2   PAX-0008
+   137.0  P4  DEST_SERVED            floor 1   PAX-0004
+   140.0  P1  DOOR_CLOSED_LOCKED     floor 21
+   142.0  P2  DOOR_CLOSED_LOCKED     floor 2
+   143.0  P4  DOOR_CLOSED_LOCKED     floor 1
+   148.0  P3  DEST_SERVED            floor 35  PAX-0009
+   154.0  P3  DOOR_CLOSED_LOCKED     floor 35
+   166.0  P1  HALL_CALL_SERVED       floor 34  HC-0010
+   172.0  P1  DOOR_CLOSED_LOCKED     floor 34
+   180.0  P1  DEST_SERVED            floor 38  PAX-0007
+   186.0  P1  DOOR_CLOSED_LOCKED     floor 38
+   199.0  P4  DEST_SERVED            floor 29  PAX-0005
+   205.0  P4  DOOR_CLOSED_LOCKED     floor 29
+   214.0  P3  DEST_SERVED            floor 5   PAX-0012
+   220.0  P3  DOOR_CLOSED_LOCKED     floor 5
+   246.0  P1  DEST_SERVED            floor 8   PAX-0010
+   252.0  P1  DOOR_CLOSED_LOCKED     floor 8
+metrics: mean_wait=36.92, median_wait=31.0, p95_wait=101.0, max_wait=101.0, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=3600; log sha256 33bb9ac2a826c7afacf26cfc81761856d8f960143d2fdc1c93d4b17493f9e345
+log: /tmp/claude-1000/s/684095411090/scratchpad/DEMO.jsonl

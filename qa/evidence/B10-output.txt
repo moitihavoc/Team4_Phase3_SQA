@@ -1,0 +1,9 @@
+(a) after reset: t=0.0 calls=0 P1 floor=31
+CHECK ok         (a) snapshot after reset is the initial state
+(a) fresh AT-02 116fd02b3bc3651296b2704a06d7d9fa86f9a38af1a4688816f9b48463cbe08c
+    after reset 116fd02b3bc3651296b2704a06d7d9fa86f9a38af1a4688816f9b48463cbe08c
+CHECK ok         (a) same sha256 as a fresh AT-02 run
+(b) fresh AT-01 c97858644329b12c180c3a31bb9e9efb844624543477c411d9e8968b47b8f979
+    after reset c97858644329b12c180c3a31bb9e9efb844624543477c411d9e8968b47b8f979
+CHECK ok         (b) same sha256 as a fresh AT-01 run
+== 3/3 checks as expected

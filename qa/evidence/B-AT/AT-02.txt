@@ -1,0 +1,13 @@
+dispatch: real | cabin: real | cc: real
+scenario AT-02 (seed 0): 27 DOWN at 0, 29 DOWN at 2. Expect 29 picked up at 4 s, 27 at 14 s.
+     4.0  P1  HALL_CALL_SERVED       floor 29  HC-0002
+    10.0  P1  DOOR_CLOSED_LOCKED     floor 29
+    14.0  P1  HALL_CALL_SERVED       floor 27  HC-0001
+    20.0  P1  DOOR_CLOSED_LOCKED     floor 27
+    64.0  P1  DEST_SERVED            floor 5   PAX-0001
+    70.0  P1  DOOR_CLOSED_LOCKED     floor 5
+    74.0  P1  DEST_SERVED            floor 3   PAX-0002
+    80.0  P1  DOOR_CLOSED_LOCKED     floor 3
+metrics: mean_wait=8.0, median_wait=2.0, p95_wait=14.0, max_wait=14.0, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=100; log sha256 116fd02b3bc3651296b2704a06d7d9fa86f9a38af1a4688816f9b48463cbe08c
+log: /tmp/claude-1000/s/684095411090/scratchpad/AT-02.jsonl

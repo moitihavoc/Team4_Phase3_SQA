@@ -1,0 +1,23 @@
+dispatch: real | cabin: real | cc: real
+scenario AT-03 (seed 0): MEDICAL at floor 2. Expect P1=90, P2=20, P4=58; P2 chosen; P3/G1 excluded.
+     0.0  MS-0001 APPROVED
+     0.0  P2  HANDOFF_OK             floor 12  MS-0001
+     0.0  MS-0001 RESERVED car P2
+            P1: ETA 90 s
+            P2: ETA 20 s
+            P3: excluded: MAINTENANCE
+            P4: ETA 58 s
+            G1: excluded: NOT_CAPABLE
+     8.0  P1  DEST_SERVED            floor 40  A
+    12.0  P4  DEST_SERVED            floor 22  B
+    14.0  P1  DOOR_CLOSED_LOCKED     floor 40
+    18.0  P4  DOOR_CLOSED_LOCKED     floor 22
+    22.0  P2  MISSION_PICKUP_DONE    floor 2   MS-0001
+    22.0  MS-0001 IN_PROGRESS car P2
+    26.0  P2  DOOR_CLOSED_LOCKED     floor 2
+    82.0  P2  MISSION_DELIVERY_DONE  floor 30  MS-0001
+    84.0  MS-0001 COMPLETED car P2
+    88.0  P2  DOOR_CLOSED_LOCKED     floor 30
+metrics: mean_wait=None, median_wait=None, p95_wait=None, max_wait=None, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=100; log sha256 884d5fcfcd77a8a51b877e982b1938ba587b7f4759a8b468d4f530642f2f6b7a
+log: /tmp/claude-1000/s/684095411090/scratchpad/AT-03.jsonl
