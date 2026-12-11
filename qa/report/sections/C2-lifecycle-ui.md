@@ -2,58 +2,62 @@
 
 ## Scope
 
-First C-3 case: two consecutive operator resets to a declared fleet (SRS v1.1
-SIM-03). SIM-01 provides the vocabulary for the observed session states.
+This section covers operator reset under SRS v1.1 SIM-03. Two probes tested reset from all three session states listed in SIM-01: RUNNING, PAUSED and STOPPED.
 
 ## Method
 
-Product revision `b05f50b`, Team 4 base `a7109d5`, Python 3.12.16, Linux x86_64.
-The [expected results](../../probes/lifecycle/C3-reset-expected.md) were recorded before execution.
-OpenAI Codex (GPT-6) assisted with interpreting the SRS, selecting the inputs, writing
-and executing the probe, and drafting this section. The probe sends HTTP requests through
-the FastAPI ASGI app to the real dispatch, cabin and control-center modules. A single
-deterministic runner tick sets up a running session at simulated time 1 s.
+The product revision was `b05f50b`, and the Team 4 review branch was based on `a7109d5`. Both probes sent HTTP requests through the FastAPI application using the real dispatch, cabin and control-center modules. The expected results were recorded before each run.
 
-From the repository root in the setup environment:
+**Probe 1 — consecutive resets from RUNNING and PAUSED.** The baseline and first probe ran on Linux x86_64 with Python 3.12.16. The probe started AT-03 with seed 3 and advanced the simulation to 1 s. It then reset to AT-01 with seed 7, read the snapshot and immediately repeated the same reset. [Expected results](../../probes/lifecycle/C3-reset-expected.md)
+
+**Probe 2 — reset from STOPPED.** Nhan ran this probe on Windows with Python 3.12. Within one session, the probe ran AT-01 with seed 0 to completion, verified that P1 was at floor 5 and the simulation was STOPPED at 80 s, then reset to AT-01 with seed 7 and read the new snapshot. [Expected result](../../probes/lifecycle/C3-reset-from-stopped-expected.md)
+
+OpenAI Codex (GPT-6) helped interpret the SRS, select the inputs, draft both probes and prepare this report. Codex executed the first probe. Nhan executed the second probe on Windows.
+
+Run each probe from the repository root in the project environment:
 
 ```bash
 python -m qa.probes.lifecycle.reset_twice
+python -m qa.probes.lifecycle.reset_from_stopped
 ```
 
 ## Results
 
-Baseline checks from the repository root:
+### Baseline
 
-| Command | Actual result |
+| Command | Observed result |
 |---|---|
-| `python -m pytest -q` | [671 passed, 1 skipped](../../evidence/C2-baseline-pytest.txt) |
-| `python -m app.headless --scenario AT-01` | [8 s pickup, 58 s destination, 64 s door closed](../../evidence/C2-baseline-at01.txt) |
-| `ruff check .` | [24 pre-existing lint diagnostics](../../evidence/C2-baseline-ruff.txt), all in Team 4's scenario probes |
-| `ruff check --extend-exclude qa .` | [Clean for the product](../../evidence/C2-baseline-product-ruff.txt). Product paths were also compared with b05f50b using git diff and matched. |
+| `python -m pytest -q` | 671 passed, 1 skipped. [Test output](../../evidence/C2-baseline-pytest.txt) |
+| `python -m app.headless --scenario AT-01` | Hall call served at 8 s, destination reached at 58 s, doors closed at 64 s. [Scenario output](../../evidence/C2-baseline-at01.txt) |
+| `ruff check .` | 24 pre-existing lint diagnostics, all in Team 4's scenario probes. [Repository lint output](../../evidence/C2-baseline-ruff.txt) |
+| `ruff check --extend-exclude qa .` | All product checks passed. A separate `git diff` confirmed that product files matched `b05f50b`. [Product lint output](../../evidence/C2-baseline-product-ruff.txt) |
 
-The whole-repository lint result differs from SETUP §2. The baseline checkbox stays open.
+The whole-repository lint result differs from the expectation in SETUP §2, so the baseline checkbox remains open.
 
-| Action | Expected | Observed | Verdict |
+### Reset tests
+
+For each reset, the expected result was an accepted request, simulated time 0, seed 7, P1 at floor 31, and P2, P3, P4 and G1 at floor 1. SIM-03 requires restoration of the declared fleet. The probes also recorded the resulting session state as an observation.
+
+| Starting state | Action | Observed result | Verdict |
 |---|---|---|---|
-| Reset a running AT-03 session (seed 3) to AT-01 (seed 7) | Accepted. Time 0, seed 7, P1 at 31, P2–P4 and G1 at 1. | HTTP 200, ok. All five positions, seed and clock matched. State PAUSED. | Pass |
-| Repeat the same reset immediately while PAUSED | Same acceptance, initial positions, seed and clock. | HTTP 200, ok. All five positions, seed and clock matched again. State PAUSED. | Pass |
+| RUNNING | Reset AT-03 at 1 s, seed 3, to AT-01 with seed 7. | HTTP 200, `ok: true`. All five positions, seed and clock matched. State: PAUSED. | Pass |
+| PAUSED | Repeat the same reset immediately after the first. | HTTP 200, `ok: true`. All five positions, seed and clock matched again. State: PAUSED. | Pass |
+| STOPPED | Reset completed AT-01 at 80 s, seed 0, with P1 at floor 5, to AT-01 with seed 7. | HTTP 200, `ok: true`. P1 returned to floor 31, the other four cabins were at floor 1, the seed changed to 7 and the clock returned to 0. State: PAUSED. | Pass |
 
-[Raw output for the two resets](../../evidence/C3-reset-twice.txt)
+[Run log for RUNNING and PAUSED](../../evidence/C3-reset-twice.txt) · [Run log for STOPPED](../../evidence/C3-reset-from-stopped.txt)
 
 ## Findings
 
-No deviation was observed for this case.
+Neither probe showed a deviation from the SIM-03 reset expectation.
 
 ## What we could not test, and why
 
-This first pass covers reset from RUNNING and PAUSED. Reset from STOPPED, other lifecycle
-commands, WebSocket client behaviour and browser UI are outside this run.
+This round covered the reset command. The remaining lifecycle commands, WebSocket behaviour and browser UI are pending.
 
 ## Verdict on this area
 
-Both resets restored the checked AT-01 fields. A workstream-wide verdict is pending.
+Reset restored the expected AT-01 cabin positions, seed and clock from all three session states. A verdict on the full WS-C2 workstream is pending.
 
 ## Slide notes
 
-If this control case is needed for context, show the before/after snapshots in the raw
-output. A finding for presentation has yet to be selected.
+For a reset example, show the before-and-after snapshots from the STOPPED run: P1 returned from floor 5 to floor 31 and the clock returned from 80 s to 0. A finding for presentation has yet to be selected.
