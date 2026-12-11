@@ -1,0 +1,29 @@
+# Screenshots of F-41 and F-43 in Team 3's web UI (live server, not in-process)
+# macOS 27.0.1, Apple M3, Python 3.12.6, pinned requirements.txt
+# server: python -m app --scenario AT-01 --dispatch real --cabin real --cc real   (http://localhost:8000)
+# browser: Claude Code's built-in browser, viewport 1280x1000, image saved at 800x625
+# note: with the pinned packages uvicorn has no WebSocket library ("GET /ws 404"), so the UI
+#       falls back to polling GET /snapshot every 0.5 s (web/app.js:174-186).
+
+## F-43  qa/evidence/F-43-fleet-view-P1-held.jpg
+Driver: POST /sim/start, then POST /door {"role":"PASSENGER","car_id":"P1","open":true}
+every 3 s of simulated time from t=10 to t=70 (same as qa/probes/api/role_claims.py check D2).
+start {'ok': True, 'id': None, 'reason': None}
+t=10.1 /door P1 -> {'ok': True, 'id': 'MSG-000142', 'reason': None}
+t=13.2 /door P1 -> {'ok': True, 'id': 'MSG-000174', 'reason': None}
+t=16.1 /door P1 -> {'ok': True, 'id': 'MSG-000206', 'reason': None}
+...
+Screenshot at t = 46.1 s: P1 at floor 27, door "open unlocked", 75 kg / 1 aboard, route v3 to 5.
+In plain AT-01 P1 closes its doors at 14 s and serves floor 5 at 58 s.
+
+## F-41  qa/evidence/F-41-ui-frozen.jpg
+reset / start / POST /door P2 open / two POST /passenger/board weight_kg=1e308 (all answered ok: true)
+GET /snapshot before boarding: 200; after: 500
+Server log, every poll after boarding:
+  File "api/app.py", line 96, in get_snapshot
+    return JSONResponse(control.snapshot())
+  ValueError: Out of range float values are not JSON compliant: inf
+Browser console, every poll: "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+Screenshot: the header shows "Server not reachable" and the clock stays at t = 3.1 s (checked again
+8 s later: still 3.1 s) although the simulation keeps running; the fleet view still shows the last
+good snapshot (P2 0 kg).

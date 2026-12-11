@@ -32,9 +32,11 @@ GET /snapshot keeps answering 200 with standard JSON after any accepted input.
 - Both requests: `200 ok: true`. P2's modeled `load_kg` becomes `inf`.
 - `GET /snapshot` → **HTTP 500** ("Out of range float values are not JSON compliant: inf"), and still 500 thirty simulated seconds later.
 - `/ws` keeps pushing, but the text contains the token `Infinity`; the UI parses it with `JSON.parse` (`web/app.js:153`), which throws, so the control room stops updating for every client until `/sim/reset`.
+- Live server with Team 3's pinned packages (`python -m app`): uvicorn has no WebSocket library, so the UI polls `GET /snapshot` instead (`web/app.js:174-186`). Every poll gets 500, the header shows "Server not reachable" and the clock stays frozen at t = 3.1 s while the simulation keeps running (screenshot). The effect is the same: the control room stops updating until `/sim/reset`.
 
 ## Evidence
 - `qa/evidence/F-41-infinite-load.txt`
+- `qa/evidence/F-41-ui-frozen.jpg` (live UI), `qa/evidence/F-41-F-43-screenshots.txt`
 
 ## Team 3 review
 - Sent: _not yet_ (send once *Checked*; Felix coordinates the channel)
