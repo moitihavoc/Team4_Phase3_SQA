@@ -1,0 +1,10 @@
+$ python qa/probes/conformance/f04_privileged_roles_are_self_declared.py
+# commit b05f50b + qa/, Python 3.13.18, Linux x86_64, 2026-12-08
+request headers sent: {'accept': '*/*', 'accept-encoding': 'gzip, deflate', 'connection': 'keep-alive', 'user-agent': 'testclient'}
+refused t=0.0 /mission role=PASSENGER status=403 reason=UNAUTHORIZED_ROLE
+POST /mission   role=PASSENGER            -> 403 {'ok': False, 'id': None, 'reason': 'UNAUTHORIZED_ROLE'}
+POST /mission   role=MEDICAL_COORDINATOR  -> 200 {'ok': True, 'id': 'MSG-000009', 'reason': None}
+POST /mission   role=BUILDING_STAFF       -> 200 {'ok': True, 'id': 'MSG-000010', 'reason': None}
+POST /fault     role=OPERATOR             -> 200 {'ok': True, 'id': 'MSG-000011', 'reason': None}
+POST /recovery  role=SUPERVISOR           -> 200 {'ok': True, 'id': 'MSG-000012', 'reason': None}
+GET /audit -> [{'t_sim': 0.0, 'command': '/mission', 'role': 'PASSENGER', 'status': 403, 'reason': 'UNAUTHORIZED_ROLE'}]

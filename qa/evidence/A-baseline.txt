@@ -1,0 +1,13 @@
+# A-baseline, 2026-12-08, Python 3.13.18, Linux x86_64, commit b05f50b
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+671 passed, 1 skipped, 2 warnings in 65.38s (0:01:05)
+All checks passed!
+    14.0  P1  DOOR_CLOSED_LOCKED     floor 27
+    58.0  P1  DEST_SERVED            floor 5   PAX-0001
+    64.0  P1  DOOR_CLOSED_LOCKED     floor 5
+metrics: mean_wait=8.0, median_wait=8.0, p95_wait=8.0, max_wait=8.0, unserved=0, delay_violations=0, fault_reassigned=0
+state STOPPED at t=80; log sha256 c97858644329b12c180c3a31bb9e9efb844624543477c411d9e8968b47b8f979
+pytest -q: 671 passed, 1 skipped, 2 warnings in 62.76s
+ruff check .: All checks passed!
+python -m app.headless --scenario AT-01: HALL_CALL_SERVED 8.0, DEST_SERVED 58.0, DOOR_CLOSED_LOCKED 64.0; log sha256 c97858644329b12c180c3a31bb9e9efb844624543477c411d9e8968b47b8f979

@@ -1,0 +1,5 @@
+$ python qa/probes/conformance/f02_wear_penalty_overrides_earliest_eta.py
+# commit b05f50b + qa/, Python 3.13.18, Linux x86_64, 2026-12-08
+Run A (equal wear): 9 UP served by P1 at t=7.0 s (wait 6.0 s)
+Run B (P1 more worn): 9 UP served by P2 at t=9.0 s (wait 8.0 s)
+SRS DC-05 oracle: P1 (ETA 6 s) in both runs. Any other car or a longer wait is a deviation.
